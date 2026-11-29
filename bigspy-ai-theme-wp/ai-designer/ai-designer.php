@@ -64,9 +64,6 @@ function bst_aid_tabs() {
 			continue;
 		}
 		$label = esc_html( $p[0] );
-		if ( 'bst-ai-about' === $slug ) {
-			$label = str_replace( esc_html__( 'About', 'bigspy-ai-theme-wp' ), $label, bst_welcome_label( 'designer' ) ); // Keeps the "new" badge.
-		}
 		$out .= '<a href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '" class="nav-tab' . ( $slug === $cur ? ' nav-tab-active' : '' ) . '"' . ( $slug === $cur ? ' aria-current="page"' : '' ) . '>' . $label . '</a>';
 	}
 	echo $out . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while built.
