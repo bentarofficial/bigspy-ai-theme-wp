@@ -15,6 +15,9 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.114.2 =
+* Popups: the "When the visitor is about to leave" popup now also opens on the Back button or a back swipe (phones and browsers), after the visitor's first tap. When it opened from Back, closing it leaves the page.
+
 = 1.114.1 =
 * Admin: the "Design" menu group is now called "Theme Options" (tabs: Theme Options, Theme Builder, UX Blocks).
 
