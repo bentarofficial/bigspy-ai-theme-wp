@@ -53,7 +53,7 @@ function bst_admin_tab_groups() {
 			),
 		),
 		'design'   => array(
-			'label' => __( 'Design', 'bigspy-ai-theme-wp' ),
+			'label' => __( 'Theme Options', 'bigspy-ai-theme-wp' ),
 			'items' => array(
 				'bigspy-options'                => __( 'Theme Options', 'bigspy-ai-theme-wp' ),
 				'edit.php?post_type=bst_layout' => __( 'Theme Builder', 'bigspy-ai-theme-wp' ),
