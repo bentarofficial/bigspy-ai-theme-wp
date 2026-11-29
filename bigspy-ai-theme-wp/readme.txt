@@ -15,6 +15,9 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.114.1 =
+* Admin: the "Design" menu group is now called "Theme Options" (tabs: Theme Options, Theme Builder, UX Blocks).
+
 = 1.114.0 =
 * Admin: the BIGSPY AI Theme menu is grouped into Studio, Design, Customize, Popups, Forms and Settings. Pages of a group are tabs inside it (for example Popups | Timelines, Settings | Tracking codes | Features | Auto detect | System status). Page addresses are unchanged.
 
