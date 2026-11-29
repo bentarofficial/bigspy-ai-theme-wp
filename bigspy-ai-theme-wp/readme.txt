@@ -15,6 +15,10 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.113.2 =
+* Admin: BIGSPY AI Designer is its own menu again, with no sub-items. Inside it, tabs switch between AI Designer, Guidelines, Settings and About.
+* Admin: softer look on every BIGSPY screen: pill-shaped tabs and buttons, rounded fields and boxes. Other WordPress screens are unchanged.
+
 = 1.113.1 =
 * Admin: everything the theme adds now sits in the BIGSPY AI Theme menu: Popups, Popup timelines, Form entries and the AI Designer pages (AI Designer, AI Guidelines, AI Settings, About AI Designer).
 * Admin: UX Blocks no longer shows twice (it stays in the BIGSPY AI Theme menu).
