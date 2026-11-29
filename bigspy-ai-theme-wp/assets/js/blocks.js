@@ -1130,6 +1130,7 @@
 			if (lastFocus && lastFocus.focus) {
 				lastFocus.focus();
 			}
+			pop.dispatchEvent(new CustomEvent('bs-popup-closed'));
 		};
 		doc.querySelectorAll('[data-bs-popup]').forEach(function (pop) {
 			var id = pop.getAttribute('data-bs-popup');
@@ -1221,6 +1222,51 @@
 				}
 			});
 		});
+		/* Popup timeline (Popups > Timelines): one after another, carried across pages in the visit. */
+		var plan = doc.getElementById('bs-popup-timeline');
+		if (plan) {
+			var steps = [];
+			try { steps = JSON.parse(plan.textContent) || []; } catch (err) { steps = []; }
+			var skey = 'bsPopupTimeline:' + plan.getAttribute('data-key');
+			var state = null;
+			try { state = JSON.parse(sessionStorage.getItem(skey) || 'null'); } catch (err) { state = null; }
+			var save = function (s) { try { sessionStorage.setItem(skey, JSON.stringify(s)); } catch (err) { /* private mode */ } };
+			var runStep = function (i, since) {
+				while (i < steps.length) {
+					var pop = doc.querySelector('[data-bs-popup="' + steps[i].id + '"]');
+					var days = pop ? parseFloat(pop.getAttribute('data-frequency') || '0') : 0;
+					var seen = pop ? store(steps[i].id) : 0;
+					if (pop && (!days || !seen || Date.now() - seen > days * 864e5)) {
+						break;
+					}
+					i++;
+				}
+				if (i >= steps.length) {
+					save({ next: i, at: Date.now() });
+					return;
+				}
+				var pop2 = doc.querySelector('[data-bs-popup="' + steps[i].id + '"]');
+				var wait = Math.max(0, steps[i].wait * 1000 - (Date.now() - since));
+				setTimeout(function () {
+					var other = doc.querySelector('.bs-popup.is-open');
+					if (other) { // Another popup is open: start counting again once it closes.
+						other.addEventListener('bs-popup-closed', function () { runStep(i, Date.now()); }, { once: true });
+						return;
+					}
+					pop2.addEventListener('bs-popup-closed', function () {
+						save({ next: i + 1, at: Date.now() });
+						runStep(i + 1, Date.now());
+					}, { once: true });
+					save({ next: i + 1, at: Date.now(), open: true });
+					openPopup(pop2);
+				}, wait);
+			};
+			if (state && typeof state.next === 'number') {
+				runStep(state.next, state.open ? Date.now() : state.at);
+			} else {
+				runStep(0, Date.now() - (window.performance && performance.now ? performance.now() : 0)); // Counted from when the page started loading.
+			}
+		}
 		doc.addEventListener('click', function (e) {
 			var btn = e.target.closest('[data-bs-popup-open], a[href^="#popup-"]');
 			if (!btn) {

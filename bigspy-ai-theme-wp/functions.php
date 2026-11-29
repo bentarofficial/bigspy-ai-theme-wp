@@ -61,6 +61,7 @@ $bst_includes = array(
 	'inc/form-quote.php',
 	'inc/form-distance.php',
 	'inc/form-native.php',
+	'inc/popups.php',
 	'inc/form-migrate.php',
 	'inc/block-shapes.php',
 	'inc/code-bg.php',

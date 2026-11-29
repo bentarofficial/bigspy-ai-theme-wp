@@ -24,7 +24,7 @@ foreach ( array( 'dateFrom' => 1, 'dateTo' => -1 ) as $dk => $dir ) {
 		return;
 	}
 }
-$trigger  = bst_choice( $a['trigger'] ?? 'button', array( 'button', 'link', 'delay', 'scroll', 'exit', 'selector', 'idle', 'end' ), 'button' );
+$trigger  = bst_choice( $a['trigger'] ?? 'button', array( 'button', 'link', 'delay', 'scroll', 'exit', 'selector', 'idle', 'end', 'timeline' ), 'button' );
 $size     = bst_choice( $a['size'] ?? 'md', array( 'sm', 'md', 'lg', 'full' ), 'md' );
 $position = bst_choice( $a['position'] ?? 'center', array( 'center', 'bottom-right', 'bottom-left', 'side-right', 'side-left', 'top', 'bar-top', 'bar-bottom', 'fullscreen' ), 'center' );
 $shadows  = array( 'none' => 'none', 'sm' => '0 8px 24px rgba(0,0,0,.18)', 'lg' => '0 40px 100px rgba(0,0,0,.5)' );
