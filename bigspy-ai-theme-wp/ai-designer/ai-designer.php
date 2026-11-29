@@ -42,18 +42,71 @@ function bst_aid_cap() {
 	return 'edit_pages';
 }
 
-/** Admin menu: the AI Designer pages sit inside the BIGSPY AI Theme menu, after the theme's own pages. */
+/**
+ * Admin menu: its own "BIGSPY AI Designer" menu with no sub-items. Guidelines, Settings and
+ * About are tabs at the top of the AI Designer screens (registered as hidden pages, same URLs).
+ */
+function bst_aid_tab_pages() {
+	return array(
+		'bst-ai-designer'   => array( __( 'AI Designer', 'bigspy-ai-theme-wp' ), bst_aid_cap(), 'bst_aid_workspace_page', __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ) ),
+		'bst-ai-guidelines' => array( __( 'Guidelines', 'bigspy-ai-theme-wp' ), bst_aid_cap(), 'bst_aid_guidelines_page', __( 'AI Designer guidelines', 'bigspy-ai-theme-wp' ) ),
+		'bst-ai-settings'   => array( __( 'Settings', 'bigspy-ai-theme-wp' ), 'manage_options', 'bst_aid_settings_page', __( 'AI Designer settings', 'bigspy-ai-theme-wp' ) ),
+		'bst-ai-about'      => array( __( 'About', 'bigspy-ai-theme-wp' ), 'edit_theme_options', 'bst_aid_about_page', __( 'About BIGSPY AI Designer', 'bigspy-ai-theme-wp' ) ),
+	);
+}
+
+/** Tab bar shown above every AI Designer screen. */
+function bst_aid_tabs() {
+	$cur = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$out = '<nav class="nav-tab-wrapper bst-aid-tabs" aria-label="' . esc_attr__( 'AI Designer', 'bigspy-ai-theme-wp' ) . '">';
+	foreach ( bst_aid_tab_pages() as $slug => $p ) {
+		if ( ! current_user_can( $p[1] ) ) {
+			continue;
+		}
+		$label = esc_html( $p[0] );
+		if ( 'bst-ai-about' === $slug ) {
+			$label = str_replace( esc_html__( 'About', 'bigspy-ai-theme-wp' ), $label, bst_welcome_label( 'designer' ) ); // Keeps the "new" badge.
+		}
+		$out .= '<a href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '" class="nav-tab' . ( $slug === $cur ? ' nav-tab-active' : '' ) . '"' . ( $slug === $cur ? ' aria-current="page"' : '' ) . '>' . $label . '</a>';
+	}
+	echo $out . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while built.
+}
+
 add_action(
 	'admin_menu',
 	function () {
-		$cap = bst_aid_cap();
-		$top = 'bigspy-ai-theme-wp';
-		add_submenu_page( $top, __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), __( 'AI Designer', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-designer', 'bst_aid_workspace_page' );
-		add_submenu_page( $top, __( 'AI Designer guidelines', 'bigspy-ai-theme-wp' ), __( 'AI Guidelines', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-guidelines', 'bst_aid_guidelines_page' );
-		add_submenu_page( $top, __( 'AI Designer settings', 'bigspy-ai-theme-wp' ), __( 'AI Settings', 'bigspy-ai-theme-wp' ), 'manage_options', 'bst-ai-settings', 'bst_aid_settings_page' );
-		add_submenu_page( $top, __( 'About BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), str_replace( esc_html__( 'About', 'bigspy-ai-theme-wp' ), esc_html__( 'About AI Designer', 'bigspy-ai-theme-wp' ), bst_welcome_label( 'designer' ) ), 'edit_theme_options', 'bst-ai-about', 'bst_aid_about_page' );
+		$top = 'bst-ai-designer';
+		foreach ( bst_aid_tab_pages() as $slug => $p ) {
+			$cb   = $p[2];
+			$page = function () use ( $cb ) {
+				bst_aid_tabs();
+				call_user_func( $cb );
+			};
+			if ( $slug === $top ) {
+				add_menu_page( $p[3], __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), $p[1], $top, $page, 'dashicons-art', 0.9 );
+			} else {
+				add_submenu_page( $top, $p[3], $p[0], $p[1], $slug, $page );
+			}
+		}
 	},
-	30
+	9
+);
+
+/* No fly-out list under the AI Designer menu: the same pages are tabs inside it. */
+add_action(
+	'admin_head',
+	function () {
+		echo '<style>#adminmenu #toplevel_page_bst-ai-designer .wp-submenu{display:none!important}#adminmenu #toplevel_page_bst-ai-designer .wp-menu-arrow,#adminmenu #toplevel_page_bst-ai-designer.wp-has-current-submenu>a:after{display:none}</style>';
+	}
+);
+
+/* Keep the AI Designer menu highlighted on the Guidelines, Settings and About tabs. */
+add_filter(
+	'parent_file',
+	function ( $file ) {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		return in_array( $page, array( 'bst-ai-guidelines', 'bst-ai-settings', 'bst-ai-about' ), true ) ? 'bst-ai-designer' : $file;
+	}
 );
 
 /**

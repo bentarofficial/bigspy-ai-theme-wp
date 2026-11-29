@@ -175,7 +175,9 @@
 .bst-aid-test-ok p { margin: 0 0 6px; }
 
 /* Leave room at the bottom for floating chat buttons of other plugins (e.g. a host's AI helper). */
-.bst-aid-ws { height: calc(100vh - 32px - 36px - 64px); }
+.bst-aid-ws { height: calc(100vh - 32px - 36px - 64px - 48px); }
+.bst-aid-tabs { margin: 8px 0 12px; }
+.bst-aid-tabs .update-plugins { margin-left: 4px; }
 
 .bst-aid-approval pre{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.bst-aid-approval button{margin:4px}
 .bst-aid-files{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
