@@ -1,0 +1,91 @@
+/*
+ * Soft, rounded controls on every BIGSPY admin screen (theme pages, AI Designer, Popups,
+ * Form entries, UX Blocks, Theme Builder): pill tabs and buttons, rounded fields.
+ * Loaded only on those screens (inc/admin/admin-ui.php), never on the rest of wp-admin.
+ */
+
+/* Tabs: a soft pill bar instead of WordPress's square folder tabs. */
+.bst-admin-ui .nav-tab-wrapper,
+.bst-admin-ui h2.nav-tab-wrapper {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	margin: 8px 0 16px;
+	border: 1px solid #e2e4e9;
+	border-radius: 999px;
+	background: #f3f4f6;
+}
+
+.bst-admin-ui .nav-tab {
+	margin: 0;
+	padding: 7px 16px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: #50575e;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+	transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.bst-admin-ui .nav-tab:hover,
+.bst-admin-ui .nav-tab:focus {
+	background: #fff;
+	color: #1d2327;
+}
+
+.bst-admin-ui .nav-tab-active,
+.bst-admin-ui .nav-tab-active:hover,
+.bst-admin-ui .nav-tab-active:focus {
+	background: #fff;
+	color: var(--wp-admin-theme-color, #3858e9);
+	box-shadow: 0 1px 2px rgba(16, 24, 40, .08), 0 2px 8px rgba(16, 24, 40, .06);
+}
+
+.bst-admin-ui .nav-tab:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.bst-admin-ui .nav-tab .update-plugins {
+	margin-left: 4px;
+}
+
+/* Buttons: pill shaped. */
+.bst-admin-ui .wrap .button,
+.bst-admin-ui .wrap .button-primary,
+.bst-admin-ui .wrap .button-secondary,
+.bst-admin-ui .wrap .page-title-action,
+.bst-admin-ui .wrap input[type="submit"].button {
+	border-radius: 999px;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.bst-admin-ui .wrap .button-small {
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
+/* Fields and boxes: rounded corners. */
+.bst-admin-ui .wrap input[type="text"],
+.bst-admin-ui .wrap input[type="number"],
+.bst-admin-ui .wrap input[type="email"],
+.bst-admin-ui .wrap input[type="url"],
+.bst-admin-ui .wrap input[type="search"],
+.bst-admin-ui .wrap input[type="password"],
+.bst-admin-ui .wrap select,
+.bst-admin-ui .wrap textarea {
+	border-radius: 8px;
+}
+
+.bst-admin-ui .wrap .notice,
+.bst-admin-ui .wrap .postbox {
+	border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bst-admin-ui .nav-tab { transition: none; }
+}

@@ -80,6 +80,7 @@ $bst_includes = array(
 
 	'inc/admin/dashboard.php',
 	'inc/admin/theme-panel.php',
+	'inc/admin/admin-ui.php',
 );
 
 foreach ( $bst_includes as $bst_file ) {
