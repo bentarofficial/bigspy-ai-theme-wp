@@ -15,6 +15,10 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.113.1 =
+* Admin: everything the theme adds now sits in the BIGSPY AI Theme menu: Popups, Popup timelines, Form entries and the AI Designer pages (AI Designer, AI Guidelines, AI Settings, About AI Designer).
+* Admin: UX Blocks no longer shows twice (it stays in the BIGSPY AI Theme menu).
+
 = 1.113.0 =
 * New Popups menu: build each popup from any blocks (add with +), name it as you like.
 * Popups > Timelines: show popups one after another. The first opens N seconds after the visitor arrives, each next one N seconds after the previous one is closed, also across pages. Choose where each timeline runs; add as many popups and timelines as you need.

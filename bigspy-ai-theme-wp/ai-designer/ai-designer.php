@@ -42,18 +42,18 @@ function bst_aid_cap() {
 	return 'edit_pages';
 }
 
-/** Admin menu: BIGSPY AI Designer, placed right above the BIGSPY menu (position 1). */
+/** Admin menu: the AI Designer pages sit inside the BIGSPY AI Theme menu, after the theme's own pages. */
 add_action(
 	'admin_menu',
 	function () {
 		$cap = bst_aid_cap();
-		add_menu_page( __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-designer', 'bst_aid_workspace_page', 'dashicons-art', 0.9 );
-		add_submenu_page( 'bst-ai-designer', __( 'Workspace', 'bigspy-ai-theme-wp' ), __( 'Workspace', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-designer', 'bst_aid_workspace_page' );
-		add_submenu_page( 'bst-ai-designer', __( 'Guidelines', 'bigspy-ai-theme-wp' ), __( 'Guidelines', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-guidelines', 'bst_aid_guidelines_page' );
-		add_submenu_page( 'bst-ai-designer', __( 'AI Designer settings', 'bigspy-ai-theme-wp' ), __( 'Settings', 'bigspy-ai-theme-wp' ), 'manage_options', 'bst-ai-settings', 'bst_aid_settings_page' );
-		add_submenu_page( 'bst-ai-designer', __( 'About BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), bst_welcome_label( 'designer' ), 'edit_theme_options', 'bst-ai-about', 'bst_aid_about_page' );
+		$top = 'bigspy-ai-theme-wp';
+		add_submenu_page( $top, __( 'BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), __( 'AI Designer', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-designer', 'bst_aid_workspace_page' );
+		add_submenu_page( $top, __( 'AI Designer guidelines', 'bigspy-ai-theme-wp' ), __( 'AI Guidelines', 'bigspy-ai-theme-wp' ), $cap, 'bst-ai-guidelines', 'bst_aid_guidelines_page' );
+		add_submenu_page( $top, __( 'AI Designer settings', 'bigspy-ai-theme-wp' ), __( 'AI Settings', 'bigspy-ai-theme-wp' ), 'manage_options', 'bst-ai-settings', 'bst_aid_settings_page' );
+		add_submenu_page( $top, __( 'About BIGSPY AI Designer', 'bigspy-ai-theme-wp' ), str_replace( esc_html__( 'About', 'bigspy-ai-theme-wp' ), esc_html__( 'About AI Designer', 'bigspy-ai-theme-wp' ), bst_welcome_label( 'designer' ) ), 'edit_theme_options', 'bst-ai-about', 'bst_aid_about_page' );
 	},
-	9
+	30
 );
 
 /**
@@ -65,7 +65,7 @@ add_action(
 	'in_admin_header',
 	function () {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || 'toplevel_page_bst-ai-designer' !== $screen->id ) {
+		if ( ! $screen || false === strpos( (string) $screen->id, '_page_bst-ai-designer' ) ) {
 			return;
 		}
 		remove_all_actions( 'admin_notices' );
