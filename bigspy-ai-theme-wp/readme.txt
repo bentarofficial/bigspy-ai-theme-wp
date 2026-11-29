@@ -15,6 +15,11 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.113.3 =
+* Popups: shown on every visit by default ("Show again after" is now 0; set days to space them out).
+* Popup timelines: a "Show on" menu beside the timeline name picks an area or a single page, post or product. The timeline runs only there, from the first popup every time the page is opened.
+* AI Designer: the About tab shows just "About".
+
 = 1.113.2 =
 * Admin: BIGSPY AI Designer is its own menu again, with no sub-items. Inside it, tabs switch between AI Designer, Guidelines, Settings and About.
 * Admin: softer look on every BIGSPY screen: pill-shaped tabs and buttons, rounded fields and boxes. Other WordPress screens are unchanged.
