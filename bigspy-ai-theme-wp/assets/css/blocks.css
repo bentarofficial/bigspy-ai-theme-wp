@@ -309,8 +309,12 @@ input[type="submit"]:hover,
 .bs-row--valign-center { align-items: center; }
 .bs-row--valign-bottom { align-items: end; }
 
-.bs-row--justify-center { justify-content: center; }
-.bs-row--justify-end { justify-content: end; }
+/* Center / right: the 12 grid tracks always fill the row, so these rows lay columns out with flex at their span width. */
+.bs-row--justify-center,
+.bs-row--justify-end { display: flex; flex-wrap: wrap; justify-content: center; }
+.bs-row--justify-end { justify-content: flex-end; }
+.bs-row--justify-center > .bs-column,
+.bs-row--justify-end > .bs-column { --bs-span: var(--bs-span-d, 6); flex: 0 0 auto; width: calc(var(--bs-span) / 12 * (100% + var(--bs-row-gap)) - var(--bs-row-gap)); }
 
 .bs-row > * {
 	min-width: 0;
@@ -347,6 +351,9 @@ input[type="submit"]:hover,
 	.bs-column {
 		grid-column: span var(--bs-span-t, 6);
 	}
+
+	.bs-row--justify-center > .bs-column,
+	.bs-row--justify-end > .bs-column { --bs-span: var(--bs-span-t, 6); }
 }
 
 @media (max-width: 549px) {
@@ -357,6 +364,9 @@ input[type="submit"]:hover,
 	.bs-column {
 		grid-column: span var(--bs-span-m, 12);
 	}
+
+	.bs-row--justify-center > .bs-column,
+	.bs-row--justify-end > .bs-column { --bs-span: var(--bs-span-m, 12); }
 
 	.bs-row--reverse-mobile > .bs-column {
 		order: 1;
