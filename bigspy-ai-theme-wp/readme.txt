@@ -15,6 +15,11 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.113.0 =
+* New Popups menu: build each popup from any blocks (add with +), name it as you like.
+* Popups > Timelines: show popups one after another. The first opens N seconds after the visitor arrives, each next one N seconds after the previous one is closed, also across pages. Choose where each timeline runs; add as many popups and timelines as you need.
+* Fix: Row "Horizontal align" Center/Right now moves columns that do not fill 12, on desktop, tablet, mobile and in the editor.
+
 = 1.112.0 =
 * Form block: every built-in form shows its shortcode [bst_form id="..."] under Form name. Paste it in a Shortcode or Code block, post or product to show the same form anywhere; entries and emails use the original form.
 * Form block: new Import form panel. Paste a form shortcode and press Import to copy its fields, emails, messages and price into this block as a new, separately editable form with its own shortcode.
