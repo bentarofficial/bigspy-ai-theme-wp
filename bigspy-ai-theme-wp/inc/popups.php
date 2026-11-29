@@ -65,8 +65,16 @@ function bst_popup_timelines() {
 				$steps[] = array( 'popup' => absint( $s['popup'] ), 'wait' => min( 3600, absint( $s['wait'] ?? 0 ) ) );
 			}
 		}
+		$where = (string) ( $t['where'] ?? '' );
+		if ( ! preg_match( '/^page:\d+$/', $where ) && ! isset( bst_tb_rule_choices()[ $where ] ) ) {
+			// Timelines saved before the page menu: first area or first ID, else the front page.
+			$rules = (array) ( $t['rules'] ?? array() );
+			$ids   = array_filter( array_map( 'absint', explode( ',', (string) ( $t['ids'] ?? '' ) ) ) );
+			$where = $rules && isset( bst_tb_rule_choices()[ $rules[0] ] ) ? $rules[0] : ( $ids ? 'page:' . reset( $ids ) : 'front' );
+		}
 		$out[] = array(
 			'name'        => sanitize_text_field( (string) ( $t['name'] ?? '' ) ),
+			'where'       => $where,
 			'on'          => ! empty( $t['on'] ),
 			'rules'       => array_values( array_intersect( (array) ( $t['rules'] ?? array() ), array_keys( bst_tb_rule_choices() ) ) ),
 			'ids'         => implode( ',', array_filter( array_map( 'absint', explode( ',', (string) ( $t['ids'] ?? '' ) ) ) ) ),
@@ -122,21 +130,36 @@ function bst_popup_step_row( $ti, $step, $choices, $first ) {
 
 /** One timeline box. */
 function bst_popup_timeline_box( $ti, $t, $choices ) {
-	$rules = '';
+	$opts = '<optgroup label="' . esc_attr__( 'Areas', 'bigspy-ai-theme-wp' ) . '">';
 	foreach ( bst_tb_rule_choices() as $k => $label ) {
-		$rules .= '<label><input type="checkbox" name="t[' . esc_attr( $ti ) . '][rules][]" value="' . esc_attr( $k ) . '"' . checked( in_array( $k, $t['rules'], true ), true, false ) . '> ' . esc_html( $label ) . '</label> ';
+		$opts .= '<option value="' . esc_attr( $k ) . '"' . selected( $t['where'], $k, false ) . '>' . esc_html( $label ) . '</option>';
+	}
+	$opts .= '</optgroup>';
+	foreach ( array( 'page' => __( 'Pages', 'bigspy-ai-theme-wp' ), 'post' => __( 'Posts', 'bigspy-ai-theme-wp' ), 'product' => __( 'Products', 'bigspy-ai-theme-wp' ) ) as $type => $group ) {
+		if ( ! post_type_exists( $type ) ) {
+			continue;
+		}
+		$items = get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'numberposts' => 300, 'orderby' => 'title', 'order' => 'ASC' ) );
+		if ( ! $items ) {
+			continue;
+		}
+		$opts .= '<optgroup label="' . esc_attr( $group ) . '">';
+		foreach ( $items as $p ) {
+			$opts .= '<option value="page:' . (int) $p->ID . '"' . selected( $t['where'], 'page:' . $p->ID, false ) . '>' . esc_html( '' !== $p->post_title ? $p->post_title : '#' . $p->ID ) . '</option>';
+		}
+		$opts .= '</optgroup>';
 	}
 	$steps = '';
 	foreach ( $t['steps'] as $i => $s ) {
 		$steps .= bst_popup_step_row( $ti, $s, $choices, 0 === $i );
 	}
 	return '<div class="bst-pt-box" data-ti="' . esc_attr( $ti ) . '">'
-		. '<p class="bst-pt-head"><input type="text" class="regular-text" name="t[' . esc_attr( $ti ) . '][name]" value="' . esc_attr( $t['name'] ) . '" placeholder="' . esc_attr__( 'Timeline name', 'bigspy-ai-theme-wp' ) . '"> <label><input type="checkbox" name="t[' . esc_attr( $ti ) . '][on]" value="1"' . checked( $t['on'], true, false ) . '> ' . esc_html__( 'On', 'bigspy-ai-theme-wp' ) . '</label> <button type="button" class="button-link button-link-delete" data-pt="remove-timeline">' . esc_html__( 'Delete timeline', 'bigspy-ai-theme-wp' ) . '</button></p>'
+		. '<p class="bst-pt-head"><input type="text" class="regular-text" name="t[' . esc_attr( $ti ) . '][name]" value="' . esc_attr( $t['name'] ) . '" placeholder="' . esc_attr__( 'Timeline name', 'bigspy-ai-theme-wp' ) . '"> '
+		. '<label class="bst-pt-where">' . esc_html__( 'Show on', 'bigspy-ai-theme-wp' ) . ' <select name="t[' . esc_attr( $ti ) . '][where]">' . $opts . '</select></label> '
+		. '<label><input type="checkbox" name="t[' . esc_attr( $ti ) . '][on]" value="1"' . checked( $t['on'], true, false ) . '> ' . esc_html__( 'On', 'bigspy-ai-theme-wp' ) . '</label> <button type="button" class="button-link button-link-delete" data-pt="remove-timeline">' . esc_html__( 'Delete timeline', 'bigspy-ai-theme-wp' ) . '</button></p>'
 		. '<ol class="bst-pt-steps">' . $steps . '</ol>'
 		. '<p><button type="button" class="button" data-pt="add-step">+ ' . esc_html__( 'Add popup', 'bigspy-ai-theme-wp' ) . '</button></p>'
-		. '<details' . ( $t['rules'] || $t['ids'] ? '' : ' open' ) . '><summary>' . esc_html__( 'Where it runs', 'bigspy-ai-theme-wp' ) . '</summary><p>' . $rules . '</p>'
-		. '<p><label>' . esc_html__( 'Also on these page/post IDs', 'bigspy-ai-theme-wp' ) . ' <input type="text" name="t[' . esc_attr( $ti ) . '][ids]" value="' . esc_attr( $t['ids'] ) . '" placeholder="12, 34"></label> '
-		. '<label>' . esc_html__( 'Never on these IDs', 'bigspy-ai-theme-wp' ) . ' <input type="text" name="t[' . esc_attr( $ti ) . '][exclude_ids]" value="' . esc_attr( $t['exclude_ids'] ) . '"></label></p></details>'
+		. '<details' . ( $t['exclude_ids'] ? ' open' : '' ) . '><summary>' . esc_html__( 'More', 'bigspy-ai-theme-wp' ) . '</summary><p><label>' . esc_html__( 'Never on these page/post IDs', 'bigspy-ai-theme-wp' ) . ' <input type="text" name="t[' . esc_attr( $ti ) . '][exclude_ids]" value="' . esc_attr( $t['exclude_ids'] ) . '" placeholder="12, 34"></label></p></details>'
 		. '</div>';
 }
 
@@ -144,14 +167,14 @@ function bst_popup_timelines_page() {
 	$choices   = bst_popup_choices();
 	$timelines = bst_popup_timelines();
 	if ( ! $timelines ) {
-		$timelines[] = array( 'name' => '', 'on' => true, 'rules' => array( 'entire' ), 'ids' => '', 'exclude_ids' => '', 'steps' => array( array( 'popup' => 0, 'wait' => 3 ) ) );
+		$timelines[] = array( 'name' => '', 'on' => true, 'where' => 'front', 'rules' => array(), 'ids' => '', 'exclude_ids' => '', 'steps' => array( array( 'popup' => 0, 'wait' => 3 ) ) );
 	}
-	$blank = array( 'name' => '', 'on' => true, 'rules' => array( 'entire' ), 'ids' => '', 'exclude_ids' => '', 'steps' => array( array( 'popup' => 0, 'wait' => 3 ) ) );
+	$blank = array( 'name' => '', 'on' => true, 'where' => 'front', 'rules' => array(), 'ids' => '', 'exclude_ids' => '', 'steps' => array( array( 'popup' => 0, 'wait' => 3 ) ) );
 	echo '<div class="wrap bst-pt"><h1 class="wp-heading-inline">' . esc_html__( 'Popup timelines', 'bigspy-ai-theme-wp' ) . '</h1> <a class="page-title-action" href="' . esc_url( admin_url( 'post-new.php?post_type=bst_popup' ) ) . '">' . esc_html__( 'Add popup', 'bigspy-ai-theme-wp' ) . '</a>';
 	if ( isset( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Timelines saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
 	}
-	echo '<p class="description">' . esc_html__( 'Show popups one after another. The first opens some seconds after the visitor arrives; each next one opens some seconds after the previous one is closed, also when the visitor moves to another page. A popup already seen within its "Show again after" days is skipped. When several timelines match a page, only the first one runs.', 'bigspy-ai-theme-wp' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Choose the page in "Show on", then the popups in order. Every time a visitor opens that page, the first popup opens some seconds after the page loads and each next one some seconds after the previous one is closed. A popup set to "Show again after" N days is skipped if the visitor saw it within N days (0 = every visit). When several timelines match a page, only the first one runs.', 'bigspy-ai-theme-wp' ) . '</p>';
 	if ( ! $choices ) {
 		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Create and publish a popup first: BIGSPY AI Theme > Popups > Add popup, then add any blocks inside it with +.', 'bigspy-ai-theme-wp' ) . '</p></div>';
 	}
@@ -167,7 +190,7 @@ function bst_popup_timelines_page() {
 	echo '<template id="bst-pt-step">' . bst_popup_step_row( '__T__', array( 'popup' => 0, 'wait' => 5 ), $choices, false ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo '<template id="bst-pt-box">' . bst_popup_timeline_box( '__T__', $blank, $choices ) . '</template></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	?>
-	<style>.bst-pt-box{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 16px;margin:12px 0;max-width:960px}.bst-pt-steps{margin:8px 0 0 0;list-style:none;counter-reset:s}.bst-pt-step{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0f0f1}.bst-pt-step:first-child{border-top:0}.bst-pt-n{counter-increment:s;font-weight:600;min-width:24px}.bst-pt-n:before{content:counter(s) "."}.bst-pt-step select{min-width:240px}.bst-pt-step input[type=number]{width:80px}.bst-pt details label{margin-right:12px;display:inline-block}</style>
+	<style>.bst-pt-box{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 16px;margin:12px 0;max-width:960px}.bst-pt-steps{margin:8px 0 0 0;list-style:none;counter-reset:s}.bst-pt-step{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0f0f1}.bst-pt-step:first-child{border-top:0}.bst-pt-n{counter-increment:s;font-weight:600;min-width:24px}.bst-pt-n:before{content:counter(s) "."}.bst-pt-step select{min-width:240px}.bst-pt-step input[type=number]{width:80px}.bst-pt details label{margin-right:12px;display:inline-block}.bst-pt-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.bst-pt-where select{min-width:220px;max-width:320px}</style>
 	<script>
 	(function () {
 		var list = document.querySelector('.bst-pt-list');
@@ -238,8 +261,12 @@ add_action(
 			if ( ! $t['on'] || ! $t['steps'] ) {
 				continue;
 			}
-			$m = array( 'users' => '', 'exclude' => '', 'exclude_ids' => $t['exclude_ids'], 'rules' => implode( ',', $t['rules'] ), 'ids' => $t['ids'], 'cats' => '' );
-			if ( ! bst_tb_matches( $m ) ) {
+			$id = is_singular() ? get_queried_object_id() : ( is_front_page() ? (int) get_option( 'page_on_front' ) : 0 );
+			if ( $id && in_array( $id, array_map( 'absint', explode( ',', $t['exclude_ids'] ) ), true ) ) {
+				continue;
+			}
+			$hit = 0 === strpos( $t['where'], 'page:' ) ? ( $id && (int) substr( $t['where'], 5 ) === $id ) : bst_tb_rule_hit( $t['where'] );
+			if ( ! $hit ) {
 				continue;
 			}
 			$html  = '';

@@ -50,7 +50,7 @@ $data     = array(
 	'data-trigger'          => $trigger,
 	'data-delay'            => (string) bst_block_num( $a, 'delay', 5, 0, 120 ),
 	'data-scroll'           => (string) bst_block_num( $a, 'scroll', 50, 0, 100 ),
-	'data-frequency'        => (string) bst_block_num( $a, 'frequency', 1, 0, 365 ),
+	'data-frequency'        => (string) bst_block_num( $a, 'frequency', 0, 0, 365 ),
 	'data-close-outside'    => ! empty( $a['closeOutside'] ) ? '1' : '0',
 );
 if ( 'selector' === $trigger ) {
