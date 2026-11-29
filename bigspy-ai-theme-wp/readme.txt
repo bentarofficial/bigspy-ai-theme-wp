@@ -15,6 +15,10 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.113.4 =
+* Popup timelines: no name to type any more; each timeline starts with the page menu.
+* Popup timelines: tick "When the visitor is about to leave" on one popup per timeline to open it when the mouse leaves the page (computers). Only that popup's seconds are locked; other popups keep their timing.
+
 = 1.113.3 =
 * Popups: shown on every visit by default ("Show again after" is now 0; set days to space them out).
 * Popup timelines: a "Show on" menu beside the timeline name picks an area or a single page, post or product. The timeline runs only there, from the first popup every time the page is opened.
