@@ -1228,21 +1228,57 @@
 			var all = [];
 			try { all = JSON.parse(plan.textContent) || []; } catch (err) { all = []; }
 			var steps = all.filter(function (st) { return !st.exit; });
-			/* Popups ticked "When the visitor is about to leave": one per exit, in order, when no other popup is open. */
-			var leaving = all.filter(function (st) { return st.exit; });
-			if (leaving.length && matchMedia('(pointer:fine)').matches) {
-				doc.addEventListener('mouseout', function (e) {
-					if (e.relatedTarget || e.clientY > 0 || !leaving.length || doc.querySelector('.bs-popup.is-open')) {
-						return;
+			/* The popup ticked "When the visitor is about to leave" (one per timeline), once per page view:
+			   - computers: the mouse leaves the page towards the tabs or address bar;
+			   - phones and any browser: the Back button or back swipe. A history entry is added after the
+			     visitor's first tap or key (browsers skip entries added without one), so Back shows the
+			     popup instead of leaving; Back again leaves as usual. */
+			var leaving = all.filter(function (st) { return st.exit; })[0];
+			if (leaving) {
+				var leavePop = doc.querySelector('[data-bs-popup="' + leaving.id + '"]');
+				var leaveDays = leavePop ? parseFloat(leavePop.getAttribute('data-frequency') || '0') : 0;
+				var leaveSeen = leavePop ? store(leaving.id) : 0;
+				if (leavePop && (!leaveDays || !leaveSeen || Date.now() - leaveSeen > leaveDays * 864e5)) {
+					var leaveDone = false;
+					var showLeave = function () {
+						if (leaveDone || doc.querySelector('.bs-popup.is-open')) {
+							return false;
+						}
+						leaveDone = true;
+						openPopup(leavePop);
+						return true;
+					};
+					if (matchMedia('(pointer:fine)').matches) {
+						doc.addEventListener('mouseout', function (e) {
+							if (!e.relatedTarget && e.clientY <= 0) {
+								showLeave();
+							}
+						});
 					}
-					var st = leaving.shift();
-					var lp = doc.querySelector('[data-bs-popup="' + st.id + '"]');
-					var ld = lp ? parseFloat(lp.getAttribute('data-frequency') || '0') : 0;
-					var ls = lp ? store(st.id) : 0;
-					if (lp && (!ld || !ls || Date.now() - ls > ld * 864e5)) {
-						openPopup(lp);
+					if (window.history && history.pushState) {
+						var armed = false;
+						var arm = function () {
+							if (armed || leaveDone) {
+								return;
+							}
+							armed = true;
+							history.pushState({ bsLeave: 1 }, '', location.href);
+						};
+						['pointerdown', 'keydown', 'touchend'].forEach(function (ev) { doc.addEventListener(ev, arm, { once: true, passive: true }); });
+						addEventListener('popstate', function (e) {
+							if (!armed || (e.state && e.state.bsLeave)) { // Back from an in-page #link lands on our entry: not leaving.
+								return;
+							}
+							armed = false; // The extra entry is used up.
+							if (showLeave()) {
+								// The visitor already chose to leave: closing this popup (X, Esc, outside) finishes leaving.
+								leavePop.addEventListener('bs-popup-closed', function () { history.back(); }, { once: true });
+							} else {
+								history.back();
+							}
+						});
 					}
-				});
+				}
 			}
 			var runStep = function (i, since) {
 				while (i < steps.length) {
