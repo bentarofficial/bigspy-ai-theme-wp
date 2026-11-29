@@ -15,6 +15,10 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.114.3 =
+* Popups: long popups fit the phone screen and scroll inside, so the close button always stays visible.
+* Popups: pressing Back while another popup is open now shows the "about to leave" popup instead of leaving at once.
+
 = 1.114.2 =
 * Popups: the "When the visitor is about to leave" popup now also opens on the Back button or a back swipe (phones and browsers), after the visitor's first tap. When it opened from Back, closing it leaves the page.
 
