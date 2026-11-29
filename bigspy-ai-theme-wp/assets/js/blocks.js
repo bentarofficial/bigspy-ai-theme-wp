@@ -1225,8 +1225,25 @@
 		/* Popup timeline (BIGSPY AI Theme > Popup timelines): one after another on the chosen page, from the start on every visit. */
 		var plan = doc.getElementById('bs-popup-timeline');
 		if (plan) {
-			var steps = [];
-			try { steps = JSON.parse(plan.textContent) || []; } catch (err) { steps = []; }
+			var all = [];
+			try { all = JSON.parse(plan.textContent) || []; } catch (err) { all = []; }
+			var steps = all.filter(function (st) { return !st.exit; });
+			/* Popups ticked "When the visitor is about to leave": one per exit, in order, when no other popup is open. */
+			var leaving = all.filter(function (st) { return st.exit; });
+			if (leaving.length && matchMedia('(pointer:fine)').matches) {
+				doc.addEventListener('mouseout', function (e) {
+					if (e.relatedTarget || e.clientY > 0 || !leaving.length || doc.querySelector('.bs-popup.is-open')) {
+						return;
+					}
+					var st = leaving.shift();
+					var lp = doc.querySelector('[data-bs-popup="' + st.id + '"]');
+					var ld = lp ? parseFloat(lp.getAttribute('data-frequency') || '0') : 0;
+					var ls = lp ? store(st.id) : 0;
+					if (lp && (!ld || !ls || Date.now() - ls > ld * 864e5)) {
+						openPopup(lp);
+					}
+				});
+			}
 			var runStep = function (i, since) {
 				while (i < steps.length) {
 					var cand = doc.querySelector('[data-bs-popup="' + steps[i].id + '"]');

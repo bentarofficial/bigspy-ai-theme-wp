@@ -62,7 +62,8 @@ function bst_popup_timelines() {
 		$steps = array();
 		foreach ( (array) ( $t['steps'] ?? array() ) as $s ) {
 			if ( ! empty( $s['popup'] ) ) {
-				$steps[] = array( 'popup' => absint( $s['popup'] ), 'wait' => min( 3600, absint( $s['wait'] ?? 0 ) ) );
+				$exit    = ! empty( $s['exit'] ) && ! array_filter( array_column( $steps, 'exit' ) ); // One leave popup per timeline.
+			$steps[] = array( 'popup' => absint( $s['popup'] ), 'wait' => min( 3600, absint( $s['wait'] ?? 0 ) ), 'exit' => $exit );
 			}
 		}
 		$where = (string) ( $t['where'] ?? '' );
@@ -105,7 +106,7 @@ add_action(
 		foreach ( array_values( $in ) as $t ) {
 			$steps = array();
 			foreach ( (array) ( $t['popup'] ?? array() ) as $i => $pid ) {
-				$steps[] = array( 'popup' => absint( $pid ), 'wait' => absint( $t['wait'][ $i ] ?? 0 ) );
+				$steps[] = array( 'popup' => absint( $pid ), 'wait' => absint( $t['wait'][ $i ] ?? 0 ), 'exit' => '1' === (string) ( $t['exit'][ $i ] ?? '' ) );
 			}
 			$t['steps'] = $steps;
 			$out[]      = $t;
@@ -119,12 +120,14 @@ add_action(
 
 /** One step row of a timeline. */
 function bst_popup_step_row( $ti, $step, $choices, $first ) {
+	$exit = ! empty( $step['exit'] );
 	$opts = '<option value="">' . esc_html__( '— Choose a popup —', 'bigspy-ai-theme-wp' ) . '</option>';
 	foreach ( $choices as $id => $title ) {
 		$opts .= '<option value="' . (int) $id . '"' . selected( (int) $step['popup'], (int) $id, false ) . '>' . esc_html( $title ) . '</option>';
 	}
 	return '<li class="bst-pt-step"><span class="bst-pt-n"></span><select name="t[' . esc_attr( $ti ) . '][popup][]">' . $opts . '</select>'
-		. '<label><input type="number" min="0" max="3600" name="t[' . esc_attr( $ti ) . '][wait][]" value="' . (int) $step['wait'] . '"> <span class="bst-pt-when" data-first="' . esc_attr__( 'seconds after the visitor arrives', 'bigspy-ai-theme-wp' ) . '" data-next="' . esc_attr__( 'seconds after the previous popup is closed', 'bigspy-ai-theme-wp' ) . '">' . ( $first ? esc_html__( 'seconds after the visitor arrives', 'bigspy-ai-theme-wp' ) : esc_html__( 'seconds after the previous popup is closed', 'bigspy-ai-theme-wp' ) ) . '</span></label>'
+		. '<label class="bst-pt-wait"><input type="number" min="0" max="3600" name="t[' . esc_attr( $ti ) . '][wait][]" value="' . (int) $step['wait'] . '"' . ( $exit ? ' readonly aria-disabled="true"' : '' ) . '> <span class="bst-pt-when" data-first="' . esc_attr__( 'seconds after the visitor arrives', 'bigspy-ai-theme-wp' ) . '" data-next="' . esc_attr__( 'seconds after the previous popup is closed', 'bigspy-ai-theme-wp' ) . '">' . ( $first ? esc_html__( 'seconds after the visitor arrives', 'bigspy-ai-theme-wp' ) : esc_html__( 'seconds after the previous popup is closed', 'bigspy-ai-theme-wp' ) ) . '</span></label>'
+		. '<label class="bst-pt-exit"><input type="hidden" name="t[' . esc_attr( $ti ) . '][exit][]" value="' . ( $exit ? '1' : '0' ) . '"><input type="checkbox" data-pt-exit' . checked( $exit, true, false ) . '> ' . esc_html__( 'When the visitor is about to leave', 'bigspy-ai-theme-wp' ) . '</label>'
 		. '<button type="button" class="button-link" data-pt="up" aria-label="' . esc_attr__( 'Move up', 'bigspy-ai-theme-wp' ) . '">↑</button><button type="button" class="button-link" data-pt="down" aria-label="' . esc_attr__( 'Move down', 'bigspy-ai-theme-wp' ) . '">↓</button><button type="button" class="button-link button-link-delete" data-pt="remove">' . esc_html__( 'Remove', 'bigspy-ai-theme-wp' ) . '</button></li>';
 }
 
@@ -154,8 +157,7 @@ function bst_popup_timeline_box( $ti, $t, $choices ) {
 		$steps .= bst_popup_step_row( $ti, $s, $choices, 0 === $i );
 	}
 	return '<div class="bst-pt-box" data-ti="' . esc_attr( $ti ) . '">'
-		. '<p class="bst-pt-head"><input type="text" class="regular-text" name="t[' . esc_attr( $ti ) . '][name]" value="' . esc_attr( $t['name'] ) . '" placeholder="' . esc_attr__( 'Timeline name', 'bigspy-ai-theme-wp' ) . '"> '
-		. '<label class="bst-pt-where">' . esc_html__( 'Show on', 'bigspy-ai-theme-wp' ) . ' <select name="t[' . esc_attr( $ti ) . '][where]">' . $opts . '</select></label> '
+		. '<p class="bst-pt-head"><label class="bst-pt-where"><span>' . esc_html__( 'Show on', 'bigspy-ai-theme-wp' ) . '</span> <select name="t[' . esc_attr( $ti ) . '][where]">' . $opts . '</select></label> '
 		. '<label><input type="checkbox" name="t[' . esc_attr( $ti ) . '][on]" value="1"' . checked( $t['on'], true, false ) . '> ' . esc_html__( 'On', 'bigspy-ai-theme-wp' ) . '</label> <button type="button" class="button-link button-link-delete" data-pt="remove-timeline">' . esc_html__( 'Delete timeline', 'bigspy-ai-theme-wp' ) . '</button></p>'
 		. '<ol class="bst-pt-steps">' . $steps . '</ol>'
 		. '<p><button type="button" class="button" data-pt="add-step">+ ' . esc_html__( 'Add popup', 'bigspy-ai-theme-wp' ) . '</button></p>'
@@ -174,7 +176,7 @@ function bst_popup_timelines_page() {
 	if ( isset( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Timelines saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
 	}
-	echo '<p class="description">' . esc_html__( 'Choose the page in "Show on", then the popups in order. Every time a visitor opens that page, the first popup opens some seconds after the page loads and each next one some seconds after the previous one is closed. A popup set to "Show again after" N days is skipped if the visitor saw it within N days (0 = every visit). When several timelines match a page, only the first one runs.', 'bigspy-ai-theme-wp' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Choose the page, add the popups in order and set their seconds. Every time a visitor opens that page, the first popup opens some seconds after the page loads and each next one some seconds after the previous one is closed. A popup ticked "When the visitor is about to leave" (one per timeline) ignores the seconds and opens when the mouse heads out of the page to close the tab or type an address (computers only). A popup set to "Show again after" N days is skipped if the visitor saw it within N days (0 = every visit). When several timelines match a page, only the first one runs.', 'bigspy-ai-theme-wp' ) . '</p>';
 	if ( ! $choices ) {
 		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Create and publish a popup first: BIGSPY AI Theme > Popups > Add popup, then add any blocks inside it with +.', 'bigspy-ai-theme-wp' ) . '</p></div>';
 	}
@@ -190,16 +192,39 @@ function bst_popup_timelines_page() {
 	echo '<template id="bst-pt-step">' . bst_popup_step_row( '__T__', array( 'popup' => 0, 'wait' => 5 ), $choices, false ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo '<template id="bst-pt-box">' . bst_popup_timeline_box( '__T__', $blank, $choices ) . '</template></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	?>
-	<style>.bst-pt-box{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 16px;margin:12px 0;max-width:960px}.bst-pt-steps{margin:8px 0 0 0;list-style:none;counter-reset:s}.bst-pt-step{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0f0f1}.bst-pt-step:first-child{border-top:0}.bst-pt-n{counter-increment:s;font-weight:600;min-width:24px}.bst-pt-n:before{content:counter(s) "."}.bst-pt-step select{min-width:240px}.bst-pt-step input[type=number]{width:80px}.bst-pt details label{margin-right:12px;display:inline-block}.bst-pt-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.bst-pt-where select{min-width:220px;max-width:320px}</style>
+	<style>.bst-pt-box{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:12px 16px;margin:12px 0;max-width:960px}.bst-pt-steps{margin:8px 0 0 0;list-style:none;counter-reset:s}.bst-pt-step{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0f0f1}.bst-pt-step:first-child{border-top:0}.bst-pt-n{counter-increment:s;font-weight:600;min-width:24px}.bst-pt-n:before{content:counter(s) "."}.bst-pt-step select{min-width:240px}.bst-pt-step input[type=number]{width:80px}.bst-pt-step input[type=number][readonly]{background:#f0f0f1;color:#a7aaad;cursor:not-allowed}.bst-pt-step input[readonly]+.bst-pt-when{color:#a7aaad;text-decoration:line-through}.bst-pt-exit{font-weight:600}.bst-pt-exit:has(input:disabled){color:#a7aaad;cursor:not-allowed}.bst-pt details label{margin-right:12px;display:inline-block}.bst-pt-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.bst-pt-where{display:flex;align-items:center;gap:8px;font-weight:600}.bst-pt-where select{min-width:280px;max-width:420px;font-weight:400}</style>
 	<script>
 	(function () {
 		var list = document.querySelector('.bst-pt-list');
 		var next = list.children.length;
+		/* One "about to leave" popup per timeline: once one is ticked, the other ticks are locked. */
+		var lockExit = function (box) {
+			var boxes = box ? [box] : list.querySelectorAll('.bst-pt-box');
+			[].forEach.call(boxes, function (b) {
+				var ticks = b.querySelectorAll('[data-pt-exit]');
+				var taken = [].some.call(ticks, function (c) { return c.checked; });
+				[].forEach.call(ticks, function (c) {
+					c.disabled = taken && !c.checked;
+					c.closest('.bst-pt-exit').title = c.disabled ? <?php echo wp_json_encode( __( 'Only one popup per timeline can open when the visitor leaves.', 'bigspy-ai-theme-wp' ) ); ?> : '';
+				});
+			});
+		};
 		var renumber = function () {
 			list.querySelectorAll('.bst-pt-steps').forEach(function (ol) {
 				ol.querySelectorAll('.bst-pt-when').forEach(function (w, i) { w.textContent = w.getAttribute(i ? 'data-next' : 'data-first'); });
 			});
+			lockExit();
 		};
+		lockExit();
+		document.querySelector('.bst-pt').addEventListener('change', function (e) {
+			if (!e.target.matches('[data-pt-exit]')) { return; }
+			var row = e.target.closest('.bst-pt-step');
+			var num = row.querySelector('.bst-pt-wait input');
+			row.querySelector('.bst-pt-exit input[type=hidden]').value = e.target.checked ? '1' : '0';
+			num.readOnly = e.target.checked;
+			num.setAttribute('aria-disabled', e.target.checked ? 'true' : 'false');
+			lockExit(row.closest('.bst-pt-box'));
+		});
 		document.querySelector('.bst-pt').addEventListener('click', function (e) {
 			var b = e.target.closest('[data-pt]');
 			if (!b) { return; }
@@ -275,7 +300,7 @@ add_action(
 				$one = bst_popup_timeline_html( $s['popup'] );
 				if ( '' !== $one ) {
 					$html   .= $one;
-					$steps[] = array( 'id' => 'bs-pop-' . $s['popup'], 'wait' => $s['wait'] );
+					$steps[] = array( 'id' => 'bs-pop-' . $s['popup'], 'wait' => $s['wait'], 'exit' => $s['exit'] );
 				}
 			}
 			if ( $steps ) {
