@@ -89,3 +89,7 @@
 @media (prefers-reduced-motion: reduce) {
 	.bst-admin-ui .nav-tab { transition: none; }
 }
+
+/* Group tabs printed above the page (inc/admin/admin-ui.php). */
+.bst-group-tabs { margin-bottom: 0; }
+.bst-group-tabs .nav-tab-wrapper { margin-bottom: 4px; }

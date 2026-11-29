@@ -94,6 +94,8 @@ add_action(
 	}
 );
 
+/* Popups and Timelines are tabs of one "Popups" menu item: see bst_admin_tab_groups() in inc/admin/admin-ui.php. */
+
 add_action(
 	'admin_post_bst_popup_timelines',
 	function () {
