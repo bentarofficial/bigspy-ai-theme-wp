@@ -1235,14 +1235,20 @@
 			     popup instead of leaving; Back again leaves as usual. */
 			var leaving = all.filter(function (st) { return st.exit; })[0];
 			if (leaving) {
-				var leavePop = doc.querySelector('[data-bs-popup="' + leaving.id + '"]');
+				var leaveAll = doc.querySelectorAll('[data-bs-popup="' + leaving.id + '"]');
+				var leavePop = leaveAll[leaveAll.length - 1]; // Its own copy, also when the same popup is a timed step.
 				var leaveDays = leavePop ? parseFloat(leavePop.getAttribute('data-frequency') || '0') : 0;
 				var leaveSeen = leavePop ? store(leaving.id) : 0;
 				if (leavePop && (!leaveDays || !leaveSeen || Date.now() - leaveSeen > leaveDays * 864e5)) {
 					var leaveDone = false;
-					var showLeave = function () {
-						if (leaveDone || doc.querySelector('.bs-popup.is-open')) {
+					var showLeave = function (fromBack) {
+						var open = doc.querySelector('.bs-popup.is-open');
+						if (leaveDone || (open && !fromBack) || open === leavePop) {
 							return false;
+						}
+						if (open) { // Back while another popup is open: swap it for the leave popup.
+							open.classList.remove('is-open');
+							open.hidden = true;
 						}
 						leaveDone = true;
 						openPopup(leavePop);
@@ -1270,7 +1276,7 @@
 								return;
 							}
 							armed = false; // The extra entry is used up.
-							if (showLeave()) {
+							if (showLeave(true)) {
 								// The visitor already chose to leave: closing this popup (X, Esc, outside) finishes leaving.
 								leavePop.addEventListener('bs-popup-closed', function () { history.back(); }, { once: true });
 							} else {
