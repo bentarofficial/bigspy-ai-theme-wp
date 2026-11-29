@@ -1222,7 +1222,7 @@
 				}
 			});
 		});
-		/* Popup timeline (Popups > Timelines): one after another, carried across pages in the visit. */
+		/* Popup timeline (BIGSPY AI Theme > Popup timelines): one after another, carried across pages in the visit. */
 		var plan = doc.getElementById('bs-popup-timeline');
 		if (plan) {
 			var steps = [];

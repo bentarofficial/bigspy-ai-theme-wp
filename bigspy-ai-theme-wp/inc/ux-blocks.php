@@ -30,7 +30,7 @@ function bst_legacy_register_block_post_type() {
 			'show_in_nav_menus'   => false,
 			'show_in_rest'        => true,
 			'rest_base'           => 'ux-blocks',
-			'menu_icon'           => 'dashicons-screenoptions',
+			'show_in_menu'        => false, // Listed under BIGSPY AI Theme > UX Blocks (inc/admin/theme-panel.php).
 			'supports'            => array( 'title', 'editor', 'revisions' ),
 			'rewrite'             => array( 'slug' => 'blocks' ),
 		)

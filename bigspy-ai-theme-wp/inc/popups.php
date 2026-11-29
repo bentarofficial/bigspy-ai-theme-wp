@@ -3,7 +3,7 @@
  * Popups menu: popups designed with any blocks, shown one after another on a timeline.
  *
  * Each popup is a post (bst_popup) built in the block editor around one Popup block,
- * so every look option of that block applies. Timelines (Popups > Timelines) list the
+ * so every look option of that block applies. Timelines (BIGSPY AI Theme > Popup timelines) list the
  * popups in order: the first opens N seconds after the visitor arrives, each next one
  * N seconds after the previous one is closed. Progress carries across pages in the visit.
  *
@@ -26,13 +26,11 @@ add_action(
 					'add_new'       => __( 'Add popup', 'bigspy-ai-theme-wp' ),
 					'add_new_item'  => __( 'Add new popup', 'bigspy-ai-theme-wp' ),
 					'edit_item'     => __( 'Edit popup', 'bigspy-ai-theme-wp' ),
-					'all_items'     => __( 'All popups', 'bigspy-ai-theme-wp' ),
+					'all_items'     => __( 'Popups', 'bigspy-ai-theme-wp' ),
 				),
 				'public'              => false,
 				'show_ui'             => true,
-				'show_in_menu'        => true,
-				'menu_position'       => 59,
-				'menu_icon'           => 'dashicons-format-chat',
+				'show_in_menu'        => 'bigspy-ai-theme-wp',
 				'show_in_rest'        => true,
 				'exclude_from_search' => true,
 				'capability_type'     => 'page',
@@ -83,7 +81,7 @@ function bst_popup_timelines() {
 add_action(
 	'admin_menu',
 	function () {
-		add_submenu_page( 'edit.php?post_type=bst_popup', __( 'Popup timelines', 'bigspy-ai-theme-wp' ), __( 'Timelines', 'bigspy-ai-theme-wp' ), 'edit_theme_options', 'bst-popup-timelines', 'bst_popup_timelines_page' );
+		add_submenu_page( 'bigspy-ai-theme-wp', __( 'Popup timelines', 'bigspy-ai-theme-wp' ), __( 'Popup timelines', 'bigspy-ai-theme-wp' ), 'edit_theme_options', 'bst-popup-timelines', 'bst_popup_timelines_page' );
 	}
 );
 
@@ -106,7 +104,7 @@ add_action(
 		}
 		update_option( BST_POPUP_TIMELINES, $out, false );
 		update_option( BST_POPUP_TIMELINES, bst_popup_timelines(), false );
-		wp_safe_redirect( admin_url( 'edit.php?post_type=bst_popup&page=bst-popup-timelines&saved=1' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=bst-popup-timelines&saved=1' ) );
 		exit;
 	}
 );
@@ -155,7 +153,7 @@ function bst_popup_timelines_page() {
 	}
 	echo '<p class="description">' . esc_html__( 'Show popups one after another. The first opens some seconds after the visitor arrives; each next one opens some seconds after the previous one is closed, also when the visitor moves to another page. A popup already seen within its "Show again after" days is skipped. When several timelines match a page, only the first one runs.', 'bigspy-ai-theme-wp' ) . '</p>';
 	if ( ! $choices ) {
-		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Create and publish a popup first: Popups > Add popup, then add any blocks inside it with +.', 'bigspy-ai-theme-wp' ) . '</p></div>';
+		echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Create and publish a popup first: BIGSPY AI Theme > Popups > Add popup, then add any blocks inside it with +.', 'bigspy-ai-theme-wp' ) . '</p></div>';
 	}
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="bst_popup_timelines">';
 	wp_nonce_field( 'bst_popup_timelines' );

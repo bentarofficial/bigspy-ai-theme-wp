@@ -100,7 +100,7 @@
 		return el(Fragment, null,
 			el(be.InspectorControls, null,
 				el(c.PanelBody, { title: __('Open the popup', T) },
-					wp.data.select('core/editor') && wp.data.select('core/editor').getCurrentPostType && wp.data.select('core/editor').getCurrentPostType() === 'bst_popup' ? el(c.Notice, { status: 'info', isDismissible: false }, __('In Popups > Timelines this popup opens at the time set there; the Trigger below is not used. It still applies when you copy this block into a page.', T)) : null,
+					wp.data.select('core/editor') && wp.data.select('core/editor').getCurrentPostType && wp.data.select('core/editor').getCurrentPostType() === 'bst_popup' ? el(c.Notice, { status: 'info', isDismissible: false }, __('In BIGSPY AI Theme > Popup timelines this popup opens at the time set there; the Trigger below is not used. It still applies when you copy this block into a page.', T)) : null,
 					choice(props, __('Trigger', T), 'trigger', [['button', __('Button here', T)], ['link', __('Any link to #popup-id', T)], ['delay', __('After a delay', T)], ['scroll', __('After scrolling', T)], ['exit', __('When leaving the page (desktop)', T)], ['selector', __('Click on any element (CSS selector)', T)], ['idle', __('After no activity', T)], ['end', __('When this spot is reached (place at the end of the post)', T)]]),
 					trig === 'button' ? text(props, __('Button text', T), 'buttonText') : null,
 					trig === 'delay' ? range(props, __('Delay (seconds)', T), 'delay', 0, 120) : null,
