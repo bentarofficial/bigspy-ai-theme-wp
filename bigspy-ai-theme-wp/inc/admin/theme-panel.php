@@ -252,12 +252,19 @@ add_action(
 		if ( ! isset( $tabs[ $tab ] ) ) {
 			wp_die( esc_html__( 'Unknown options tab.', 'bigspy-ai-theme-wp' ) );
 		}
+		$rejected = array();
 		$input = isset( $_POST['bst'] ) && is_array( $_POST['bst'] ) ? $_POST['bst'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field.
 		foreach ( bst_panel_fields_for( $tabs[ $tab ][1] ) as $field ) {
 			if ( 'heading' === ( $field['type'] ?? '' ) || empty( $field['id'] ) ) {
 				continue;
 			}
-			set_theme_mod( $field['id'], bst_panel_sanitize( $field, $input[ $field['id'] ] ?? '' ) );
+			$raw   = $input[ $field['id'] ] ?? '';
+			$clean = bst_panel_sanitize( $field, $raw );
+			// An ID the theme could not read is dropped; remember it so the page can say which box.
+			if ( 'tracking' === ( $field['type'] ?? '' ) && '' === $clean && is_string( $raw ) && '' !== trim( $raw ) ) {
+				$rejected[] = $field['id'];
+			}
+			set_theme_mod( $field['id'], $clean );
 		}
 		// BIGSPY AI List mode switch on the Settings page; same state as the Features page.
 		if ( 'settings' === $tab && isset( $_POST['bst_listing_mode_shown'] ) && current_user_can( 'manage_options' ) && function_exists( 'bst_feature_set' ) ) {
@@ -265,7 +272,11 @@ add_action(
 		}
 		$pages = array( 'settings' => 'bigspy-settings', 'tracking' => 'bigspy-tracking' );
 		$page  = $pages[ $tab ] ?? 'bigspy-options';
-		wp_safe_redirect( add_query_arg( array( 'page' => $page, 'tab' => $tab, 'saved' => 1 ), admin_url( 'admin.php' ) ) );
+		$args  = array( 'page' => $page, 'tab' => $tab, 'saved' => 1 );
+		if ( $rejected ) {
+			$args['bst_rejected'] = implode( ',', $rejected );
+		}
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php' ) ) );
 		exit;
 	}
 );
@@ -357,6 +368,18 @@ function bst_panel_tracking_page() {
 	bst_panel_header( __( 'Tracking codes', 'bigspy-ai-theme-wp' ), __( 'Enter only the IDs; the theme adds the official code to every page. IDs in the wrong format are ignored. Other scripts go in Theme Options → Scripts & code.', 'bigspy-ai-theme-wp' ) );
 	if ( ! empty( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
+	}
+	$rejected = isset( $_GET['bst_rejected'] ) ? array_map( 'sanitize_key', explode( ',', sanitize_text_field( wp_unslash( $_GET['bst_rejected'] ) ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$labels   = bst_tracking_fields();
+	$names    = array();
+	foreach ( $rejected as $key ) {
+		if ( isset( $labels[ $key ] ) ) {
+			$names[] = $labels[ $key ][0];
+		}
+	}
+	if ( $names ) {
+		/* translators: %s: list of field names. */
+		echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Could not find a valid ID in: %s. These boxes were left empty — check the example under each box.', 'bigspy-ai-theme-wp' ), implode( ', ', $names ) ) ) . '</p></div>';
 	}
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'bst_panel_save' );

@@ -30,7 +30,23 @@ function bst_tracking_clean( $value, $key ) {
 	if ( preg_match( '/content\s*=\s*["\']([^"\']+)["\']/i', $value, $m ) ) {
 		$value = $m[1];
 	}
+	// A pasted vendor snippet: pull the ID out before tags are stripped (script bodies would vanish).
+	// Google Ads "AW-123/label" conversion IDs keep only the AW- part the Google tag needs.
+	$finders = array(
+		'gtag_ga4'       => '/\b(G-[A-Z0-9]{4,20})\b/i',
+		'gtag_ads'       => '/\b(AW-[0-9]{5,20})\b/i',
+		'gtag_gtm'       => '/\b(GTM-[A-Z0-9]{4,12})\b/i',
+		'pixel_meta'     => '/fbq\(\s*["\']init["\']\s*,\s*["\']([0-9]{10,20})["\']/i',
+		'pixel_tiktok'   => '/ttq\.load\(\s*["\']([A-Z0-9]{10,30})["\']/i',
+		'pixel_clarity'  => '/(?:["\']clarity["\']\s*,\s*["\']script["\']\s*,\s*["\']|clarity\.ms\/tag\/)([a-z0-9]{6,20})/i',
+		'pixel_bing'     => '/\bti\s*["\']?\s*[:=]\s*["\']?([0-9]{5,15})/i',
+		'pixel_linkedin' => '/(?:partner_id\s*=\s*["\']?|partner_ids\.push\(\s*["\']?|[?&]pid=)([0-9]{4,12})/i',
+	);
+	if ( isset( $finders[ $key ] ) && preg_match( $finders[ $key ], $value, $m ) ) {
+		$value = $m[1];
+	}
 	$value  = trim( wp_strip_all_tags( $value ) );
+	$value  = preg_replace( '/\s+/', '', $value );
 	$fields = bst_tracking_fields();
 	if ( in_array( $key, array( 'pixel_tiktok', 'gtag_ga4', 'gtag_ads', 'gtag_gtm' ), true ) ) {
 		$value = strtoupper( $value );
