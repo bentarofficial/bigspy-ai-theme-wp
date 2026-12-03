@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'bst_feature_fields',
 	function ( $fields ) {
-		$fields['listing']['category_dir']  = array( 'type' => 'checkbox', 'label' => __( 'Category directory on the Categories page (when the page has no content)', 'bigspy-ai-theme-wp' ), 'default' => 1 );
+		$fields['listing']['category_dir']  = array( 'type' => 'checkbox', 'label' => __( 'Category directory on the Categories page (below the page content)', 'bigspy-ai-theme-wp' ), 'default' => 1 );
 		$fields['listing']['shop_toolbar']  = array( 'type' => 'checkbox', 'label' => __( 'Search, category and sort toolbar on listing archives', 'bigspy-ai-theme-wp' ), 'default' => 1 );
 		$fields['listing']['popular_source'] = array(
 			'type'    => 'select',
@@ -107,13 +107,26 @@ function bst_category_directory_html() {
 add_filter(
 	'the_content',
 	function ( $content ) {
-		if ( 'categories' !== bst_collection_context() || ! in_the_loop() || ! is_main_query() || ! bst_feature_get( 'listing', 'category_dir', 1 ) || '' !== trim( wp_strip_all_tags( (string) $content ) ) ) {
+		$context = bst_collection_context();
+		if ( ! in_array( $context, array( 'categories', 'featured', 'popular' ), true ) || ! in_the_loop() || ! is_main_query() ) {
 			return $content;
 		}
-		return $content . bst_category_directory_html();
+		// The page's own content (a hero, an intro) stays above the directory instead of replacing it.
+		if ( 'categories' === $context && bst_feature_get( 'listing', 'category_dir', 1 ) && false === strpos( (string) $content, 'bst-catdir' ) ) {
+			$content .= bst_category_directory_html();
+		}
+		return bst_collection_h1( $content );
 	},
 	30
 );
+
+/** Exactly one H1 on collection pages: the page title, when neither the title bar nor the content has one. */
+function bst_collection_h1( $content ) {
+	if ( bst_mod( 'page_title_h1' ) || preg_match( '/<h1[\s>]/i', (string) $content ) ) {
+		return $content;
+	}
+	return '<h1 class="bst-collection-title">' . esc_html( get_the_title() ) . '</h1>' . $content;
+}
 
 /** [bigspy_category_directory]: the category directory placed by hand, so the Categories page can have its own hero above it. */
 add_shortcode(

@@ -160,6 +160,19 @@ try {
 	bst_test( 1 === substr_count( $toc, 'bst-listing-divider' ) && false !== strpos( $toc, 'class="bs-toc"' ) && false !== strpos( $toc, 'href="#two"' ), 'listing: description TOC and H2 dividers' );
 	$nodes = bst_listing_schema_nodes( $a1 );
 	bst_test( 'ItemPage' === $nodes['bigspy_listing_webpage']['@type'] && 'Writing AI' === $nodes['bigspy_listing_breadcrumb']['itemListElement'][2]['name'], 'listing: schema breadcrumb through the category' );
+	$app = $nodes['bigspy_listing_software'] ?? array();
+	bst_test( 'SoftwareApplication' === ( $app['@type'] ?? '' ) && 'Writing AI' === ( $app['applicationCategory'] ?? '' ) && $nodes['bigspy_listing_webpage']['mainEntity']['@id'] === $app['@id'] && ! isset( $app['aggregateRating'] ) && ! isset( $app['offers'] ), 'listing: SoftwareApplication schema, no offer or rating without real data' );
+	update_post_meta( $a1, 'starting_price', '$19' );
+	update_post_meta( $a1, 'price_currency', 'usd' );
+	$offer = bst_listing_schema_offer( $a1 );
+	update_post_meta( $a1, 'price_currency', '' );
+	delete_post_meta( $a1, 'starting_price' );
+	update_post_meta( $a1, 'pricing_model', 'Free' );
+	$free = bst_listing_schema_offer( $a1 );
+	update_post_meta( $a1, 'pricing_model', 'Free trial' );
+	bst_test( '19' === ( $offer['price'] ?? '' ) && 'USD' === ( $offer['priceCurrency'] ?? '' ) && array() === bst_listing_schema_offer( $a1 ) && '0' === ( $free['price'] ?? 'x' ), 'listing: offer only from a real price with currency' );
+	delete_post_meta( $a1, 'starting_price' );
+	delete_post_meta( $a1, 'pricing_model' );
 	update_post_meta( $a2, '_bigspy_ad', '1' );
 	update_option( 'bst_feature_listing', array( 'sponsored_on' => 1 ) );
 	bst_test( 'blend' === bst_popular_source_default(), 'popular: site default ranks by clicks + website traffic' );
@@ -244,6 +257,7 @@ try {
 	}
 	$dir = bst_category_directory_html();
 	bst_test( '' === $dir || ( str_contains( $dir, 'bst-catdir__nav' ) && str_contains( $dir, 'bst-catdir__section' ) ), 'listing: category directory renders navigation and sections' );
+	bst_test( str_contains( bst_collection_h1( '<p>Intro</p>' ), 'class="bst-collection-title"' ) && '<h1>Own</h1>' === bst_collection_h1( '<h1>Own</h1>' ), 'listing: collection pages get one H1 unless the content has one' );
 	bst_test( 'rand' === bst_category_featured_order(), 'listing: Categories Featured changes order on every load by default' );
 	bst_test( do_shortcode( '[bigspy_category_directory]' ) === $dir, 'listing: [bigspy_category_directory] places the directory under a hero' );
 	$hs = do_shortcode( '[bigspy_home_sponsor]' );

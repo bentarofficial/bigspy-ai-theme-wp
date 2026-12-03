@@ -1,7 +1,7 @@
 <?php
 /**
- * Listing page schema: ItemPage, BreadcrumbList, the listed brand as Organization and
- * FAQPage. No Product schema: listings are directory entries without offers.
+ * Listing page schema: ItemPage, BreadcrumbList, the listed brand as Organization, the tool as
+ * SoftwareApplication (offers only from real price fields, never a self-made rating) and FAQPage.
  * Added to Rank Math's graph when it is active, printed on its own otherwise.
  *
  * @package BigspyTheme
@@ -77,6 +77,31 @@ function bst_listing_schema_nodes( $post_id ) {
 
 	$description = (string) get_post_meta( $post_id, 'rank_math_description', true );
 	$description = '' !== $description ? $description : wp_strip_all_tags( get_post_field( 'post_excerpt', $post_id ) );
+
+	// The listed tool itself (G-217). No aggregateRating or review: a directory must not rate itself into rich results.
+	$app = array(
+		'@type'               => 'SoftwareApplication',
+		'@id'                 => $link . '#software',
+		'name'                => $title,
+		'operatingSystem'     => 'Web',
+		'applicationCategory' => $category ? html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ) : 'BusinessApplication',
+		'publisher'           => array( '@id' => $link . '#listed-organization' ),
+	);
+	if ( '' !== $brand_url ) {
+		$app['url'] = $brand_url;
+	}
+	if ( '' !== $description ) {
+		$app['description'] = $description;
+	}
+	$thumb = get_the_post_thumbnail_url( $post_id, 'full' );
+	if ( $thumb ) {
+		$app['image'] = $thumb;
+	}
+	$offer = bst_listing_schema_offer( $post_id );
+	if ( $offer ) {
+		$app['offers'] = $offer;
+	}
+	$nodes['bigspy_listing_software'] = apply_filters( 'bst_listing_software_schema', $app, $post_id );
 	$page        = array(
 		'@type'         => 'ItemPage',
 		'@id'           => $link . '#webpage',
@@ -86,6 +111,7 @@ function bst_listing_schema_nodes( $post_id ) {
 		'isPartOf'      => array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => get_bloginfo( 'name' ) ),
 		'breadcrumb'    => array( '@id' => $link . '#breadcrumb' ),
 		'about'         => array( '@id' => $link . '#listed-organization' ),
+		'mainEntity'    => array( '@id' => $link . '#software' ),
 		'datePublished' => get_post_time( DATE_W3C, true, $post_id ),
 		'dateModified'  => get_post_modified_time( DATE_W3C, true, $post_id ),
 	);
@@ -98,6 +124,33 @@ function bst_listing_schema_nodes( $post_id ) {
 	}
 	$nodes['bigspy_listing_webpage'] = $page;
 	return $nodes;
+}
+
+/**
+ * Offer from the listing's own price fields, only when the owner entered real numbers:
+ * a price (or range) with a currency, or a plan marked free. Otherwise nothing.
+ */
+function bst_listing_schema_offer( $post_id ) {
+	$num = function ( $v ) {
+		$v = preg_replace( '/[^0-9.]/', '', str_replace( ',', '.', (string) $v ) );
+		return is_numeric( $v ) ? (float) $v : null;
+	};
+	$currency = strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) bst_listing_field( 'price_currency', $post_id, '' ) ) );
+	$min      = $num( bst_listing_field( 'price_min', $post_id, '' ) );
+	$max      = $num( bst_listing_field( 'price_max', $post_id, '' ) );
+	$start    = $num( bst_listing_field( 'starting_price', $post_id, '' ) );
+	$model    = strtolower( (string) bst_listing_field( 'pricing_model', $post_id, '' ) );
+	if ( null === $min && null === $start && in_array( trim( $model ), array( 'free', 'free plan', '100% free' ), true ) ) {
+		return array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => '' !== $currency && 3 === strlen( $currency ) ? $currency : 'USD' );
+	}
+	if ( 3 !== strlen( $currency ) ) {
+		return array();
+	}
+	if ( null !== $min && null !== $max && $max > $min ) {
+		return array( '@type' => 'AggregateOffer', 'lowPrice' => (string) $min, 'highPrice' => (string) $max, 'priceCurrency' => $currency );
+	}
+	$price = null !== $min ? $min : $start;
+	return null === $price ? array() : array( '@type' => 'Offer', 'price' => (string) $price, 'priceCurrency' => $currency );
 }
 
 /** FAQPage for the FAQ shown on the page. */
@@ -128,8 +181,13 @@ add_filter(
 			$data['bigspy_listing_faq'] = $faq;
 		}
 		// Keep richer page or breadcrumb schema Rank Math already made.
+		$nodes = bst_listing_schema_nodes( $post_id );
 		if ( ! array_intersect( array( 'WebPage', 'ItemPage', 'BreadcrumbList' ), $present ) ) {
-			$data = array_merge( $data, bst_listing_schema_nodes( $post_id ) );
+			$data = array_merge( $data, $nodes );
+		} elseif ( ! array_intersect( array( 'SoftwareApplication', 'WebApplication' ), $present ) ) {
+			// Rank Math kept its own page: still add the tool and its publisher.
+			$data['bigspy_listing_software']     = $nodes['bigspy_listing_software'];
+			$data['bigspy_listing_organization'] = $nodes['bigspy_listing_organization'];
 		}
 		return $data;
 	},

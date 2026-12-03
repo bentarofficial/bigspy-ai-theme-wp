@@ -187,6 +187,7 @@
 @media (max-width:600px){.bst-ls-hero{grid-template-columns:minmax(0,1fr);padding:20px}.bst-ls-hero__visual{width:88px;height:88px}}
 
 /* Collection pages */
+.bst-collection-title{margin:0 0 24px;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.2}
 .bst-catdir{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start}
 .bst-catdir__nav{position:sticky;top:90px}
 .bst-catdir__nav ul{margin:0;padding:0;list-style:none}
