@@ -18,6 +18,7 @@ $bst_includes = array(
 	'inc/css-presets.php',
 	'inc/setup.php',
 	'inc/tracking.php',
+	'inc/seo.php',
 	'inc/updater.php',
 	'inc/welcome/welcome.php',
 	'inc/fonts.php',

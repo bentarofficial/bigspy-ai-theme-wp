@@ -19,6 +19,10 @@ add_filter(
 			'tweak_embeds'      => false,
 			'tweak_dashicons'   => false,
 			'tweak_self_ping'   => true,
+			'sec_headers'       => true,
+			'sec_frame'         => false,
+			'sec_users'         => false,
+			'sec_login_errors'  => false,
 			'site_loader'       => false,
 			'site_loader_color' => '',
 		);
@@ -46,6 +50,11 @@ add_filter(
 		$fields[] = $c( 'tweak_embeds', __( 'Disable oEmbed scripts', 'bigspy-ai-theme-wp' ), __( 'Removes wp-embed. Pasted YouTube links still work through blocks.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = $c( 'tweak_dashicons', __( 'Do not load Dashicons for visitors who are not logged in', 'bigspy-ai-theme-wp' ) );
 		$fields[] = $c( 'tweak_self_ping', __( 'Stop self-pingbacks (links to your own posts)', 'bigspy-ai-theme-wp' ) );
+		$fields[] = array( 'id' => 'bst_g_security', 'section' => $s, 'type' => 'heading', 'label' => __( 'Security', 'bigspy-ai-theme-wp' ) );
+		$fields[] = $c( 'sec_headers', __( 'Send basic security headers', 'bigspy-ai-theme-wp' ), __( 'nosniff, a safe Referrer-Policy and a Permissions-Policy that turns off camera, microphone and location for embedded pages.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = $c( 'sec_frame', __( 'Do not allow other sites to show this site in a frame', 'bigspy-ai-theme-wp' ), __( 'Stops clickjacking. Leave off if another of your sites embeds these pages.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = $c( 'sec_users', __( 'Hide the user list from visitors', 'bigspy-ai-theme-wp' ), __( 'Blocks ?author=1 lookups and the public REST users list, so login names are harder to guess. Author pages still work.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = $c( 'sec_login_errors', __( 'Show one general message when a login fails', 'bigspy-ai-theme-wp' ), __( 'Does not say whether the user name or the password was wrong.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'bst_g_loader', 'section' => $s, 'type' => 'heading', 'label' => __( 'Site loader', 'bigspy-ai-theme-wp' ) );
 		$fields[] = $c( 'site_loader', __( 'Show a loading screen until the page is ready', 'bigspy-ai-theme-wp' ), __( 'Hidden automatically after at most 3 seconds.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'site_loader_color', 'section' => $s, 'type' => 'color', 'label' => __( 'Loader color (empty = primary color)', 'bigspy-ai-theme-wp' ) );
@@ -69,6 +78,53 @@ add_action(
 			remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 			remove_action( 'wp_head', 'wp_oembed_add_host_js' );
 		}
+	}
+);
+
+/* Security hardening (Customizer > WordPress tweaks > Security). */
+add_action(
+	'send_headers',
+	function () {
+		if ( headers_sent() || is_admin() ) {
+			return;
+		}
+		if ( bst_mod( 'sec_headers' ) ) {
+			header( 'X-Content-Type-Options: nosniff' );
+			header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+			header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()' );
+		}
+		if ( bst_mod( 'sec_frame' ) && ! is_customize_preview() ) {
+			header( 'X-Frame-Options: SAMEORIGIN' );
+		}
+	}
+);
+
+add_action(
+	'template_redirect',
+	function () {
+		// ?author=N on a site without pretty author links reveals the login slug: send visitors home.
+		if ( bst_mod( 'sec_users' ) && ! is_user_logged_in() && isset( $_GET['author'] ) && is_numeric( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	},
+	0
+);
+
+add_filter(
+	'rest_endpoints',
+	function ( $endpoints ) {
+		if ( bst_mod( 'sec_users' ) && ! is_user_logged_in() ) {
+			unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $endpoints;
+	}
+);
+
+add_filter(
+	'login_errors',
+	function ( $message ) {
+		return bst_mod( 'sec_login_errors' ) ? __( 'The login details are not correct.', 'bigspy-ai-theme-wp' ) : $message;
 	}
 );
 

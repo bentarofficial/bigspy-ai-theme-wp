@@ -69,11 +69,71 @@ function bst_ai_profile_url() {
 	return rest_url( 'bigspy/v1/ai-profile' );
 }
 
+/** One Markdown link line for llms.txt. */
+function bst_llms_line( $title, $url, $desc = '' ) {
+	$title = trim( str_replace( array( '[', ']', "\n" ), array( '(', ')', ' ' ), wp_strip_all_tags( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) ) );
+	$desc  = function_exists( 'bst_seo_clip' ) ? bst_seo_clip( $desc, 160 ) : '';
+	return '- [' . $title . '](' . esc_url_raw( $url ) . ')' . ( '' !== $desc ? ': ' . $desc : '' ) . "\n";
+}
+
+/**
+ * /llms.txt (llmstxt.org): what this site is and its key pages, so AI answer engines describe it
+ * correctly (GEO). Add or change lines with the 'bst_llms_txt' filter.
+ */
 function bst_ai_profile_text() {
+	$name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$t    = '# ' . $name . "\n\n";
+	$tag  = wp_specialchars_decode( get_bloginfo( 'description' ), ENT_QUOTES );
+	$t   .= '> ' . ( '' !== $tag ? $tag : $name ) . "\n\n";
+	$t   .= 'Website: ' . home_url( '/' ) . "\nLanguage: " . get_bloginfo( 'language' ) . "\n\n";
+
+	$pages = get_pages( array( 'sort_column' => 'menu_order,post_title', 'number' => 30, 'post_status' => 'publish' ) );
+	$lines = '';
+	foreach ( $pages as $p ) {
+		if ( post_password_required( $p ) ) {
+			continue;
+		}
+		$lines .= bst_llms_line( get_the_title( $p ), get_permalink( $p ), has_excerpt( $p ) ? $p->post_excerpt : excerpt_remove_blocks( $p->post_content ) );
+	}
+	if ( $lines ) {
+		$t .= "## Pages\n\n" . $lines . "\n";
+	}
+
+	$posts = get_posts( array( 'numberposts' => 20, 'post_status' => 'publish', 'has_password' => false ) );
+	$lines = '';
+	foreach ( $posts as $p ) {
+		$lines .= bst_llms_line( get_the_title( $p ), get_permalink( $p ), has_excerpt( $p ) ? $p->post_excerpt : excerpt_remove_blocks( $p->post_content ) );
+	}
+	if ( $lines ) {
+		$t .= "## Latest articles\n\n" . $lines . "\n";
+	}
+
+	$lines = '';
+	foreach ( array( 'category', 'product_cat' ) as $tax ) {
+		if ( ! taxonomy_exists( $tax ) ) {
+			continue;
+		}
+		$terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'number' => 20, 'orderby' => 'count', 'order' => 'DESC' ) );
+		foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+			if ( 'uncategorized' !== $term->slug ) {
+				$lines .= bst_llms_line( $term->name, get_term_link( $term ), $term->description );
+			}
+		}
+	}
+	if ( $lines ) {
+		$t .= "## Topics\n\n" . $lines . "\n";
+	}
+
+	$t .= "## Optional\n\n";
+	$t .= bst_llms_line( 'Sitemap', home_url( '/wp-sitemap.xml' ) );
+	$t .= bst_llms_line( 'Page builder profile for AI agents (theme blocks and rules, JSON)', bst_ai_profile_url() );
+	return (string) apply_filters( 'bst_llms_txt', $t );
+}
+
+/** Theme building guide as text (old llms.txt body); still in the JSON profile. */
+function bst_ai_profile_builder_text() {
 	$d = bst_ai_profile_data();
-	$t = '# ' . get_bloginfo( 'name' ) . "\n\n";
-	$t .= '> WordPress site built with ' . $d['theme'] . ' ' . $d['version'] . ". AI tools and coding agents: read this before creating or editing pages.\n\n";
-	$t .= "## Rules\n\n";
+	$t = "## Rules\n\n";
 	foreach ( $d['rules'] as $r ) {
 		$t .= '- ' . $r . "\n";
 	}
@@ -135,7 +195,7 @@ add_action(
 	'wp_head',
 	function () {
 		if ( bst_ai_profile_enabled() ) {
-			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( home_url( '/llms.txt' ) ) . "\" />\n";
+			echo '<link rel="help" type="text/plain" title="llms.txt" href="' . esc_url( home_url( '/llms.txt' ) ) . "\" />\n";
 		}
 	},
 	2

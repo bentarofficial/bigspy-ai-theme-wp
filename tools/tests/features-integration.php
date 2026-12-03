@@ -966,3 +966,41 @@ bst_test( in_array( 'gtag_ga4', $bst_ids, true ) && in_array( 'verify_yandex', $
 foreach ( array( 'gtag_ga4', 'gtag_gtm', 'pixel_clarity', 'verify_google' ) as $bst_k ) {
 	remove_theme_mod( $bst_k );
 }
+
+// SEO fallback (no SEO plugin), llms.txt for the site, security options.
+$bst_cat  = wp_insert_term( 'SEO Topic', 'category' );
+$bst_cat  = is_wp_error( $bst_cat ) ? 1 : (int) $bst_cat['term_id'];
+$bst_seo  = wp_insert_post( array( 'post_title' => 'SEO Check Post', 'post_excerpt' => 'Short answer for search engines.', 'post_content' => 'Body text.', 'post_status' => 'publish', 'post_category' => array( $bst_cat ) ) );
+$GLOBALS['wp_the_query'] = new WP_Query( array( 'p' => $bst_seo ) );
+$GLOBALS['wp_query']     = $GLOBALS['wp_the_query'];
+$GLOBALS['wp_query']->the_post();
+ob_start();
+do_action( 'wp_head' );
+$bst_h = ob_get_clean();
+bst_test( bst_seo_fallback_on() && false !== strpos( $bst_h, '<meta name="description" content="Short answer for search engines."' ) && false !== strpos( $bst_h, 'property="og:type" content="article"' ) && false !== strpos( $bst_h, 'article:modified_time' ), 'seo: meta description and Open Graph without an SEO plugin' );
+preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $bst_h, $bst_m );
+$bst_types = $bst_m ? wp_list_pluck( (array) ( json_decode( $bst_m[1], true )['@graph'] ?? array() ), '@type' ) : array();
+bst_test( ! array_diff( array( 'Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Person', 'BlogPosting' ), $bst_types ), 'seo: JSON-LD graph with breadcrumb, author and article ' . implode( ',', $bst_types ) );
+add_filter( 'bst_seo_fallback', '__return_false' );
+ob_start();
+do_action( 'wp_head' );
+$bst_h = ob_get_clean();
+remove_filter( 'bst_seo_fallback', '__return_false' );
+bst_test( false === strpos( $bst_h, 'og:title' ) && false === strpos( $bst_h, '"BlogPosting"' ), 'seo: steps aside when an SEO plugin is active' );
+wp_reset_postdata();
+$GLOBALS['wp_the_query'] = new WP_Query();
+$GLOBALS['wp_query']     = $GLOBALS['wp_the_query'];
+$bst_llms = bst_ai_profile_text();
+bst_test( false !== strpos( $bst_llms, '## Latest articles' ) && false !== strpos( $bst_llms, '[SEO Check Post](' ) && false !== strpos( $bst_llms, 'Short answer for search engines.' ) && false === strpos( $bst_llms, '## Rules' ) && false !== strpos( $bst_llms, 'ai-profile' ), 'llms.txt: describes the site, theme guide only linked' );
+$bst_uid = get_current_user_id();
+wp_set_current_user( 0 );
+$bst_ep = array( '/wp/v2/users' => 1, '/wp/v2/posts' => 1 );
+$bst_off = apply_filters( 'rest_endpoints', $bst_ep );
+set_theme_mod( 'sec_users', true );
+set_theme_mod( 'sec_login_errors', true );
+$bst_on = apply_filters( 'rest_endpoints', $bst_ep );
+bst_test( isset( $bst_off['/wp/v2/users'] ) && ! isset( $bst_on['/wp/v2/users'] ) && isset( $bst_on['/wp/v2/posts'] ) && 'The login details are not correct.' === apply_filters( 'login_errors', 'Unknown username admin' ), 'security: user list hidden and general login error when enabled' );
+remove_theme_mod( 'sec_users' );
+remove_theme_mod( 'sec_login_errors' );
+wp_set_current_user( $bst_uid );
+wp_delete_post( $bst_seo, true );
