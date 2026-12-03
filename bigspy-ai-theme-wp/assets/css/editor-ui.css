@@ -673,3 +673,10 @@ body.bst-insert-open .block-editor-inserter__preview-container__popover .block-e
 
 /* The hover "+" (hover-adder.js) replaces the square WordPress "+" between blocks. */
 .block-editor-block-list__insertion-point-inserter { display: none !important; }
+
+/* Column width: device pills synced with the preview. */
+.bst-span-control__tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 12px; background: #f0f0f1; border-radius: 999px; }
+.bst-span-control__tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 4px; border: 0; border-radius: 999px; background: transparent; color: #50575e; font-size: 11px; font-weight: 600; cursor: pointer; }
+.bst-span-control__tab:hover { color: #1e1e1e; }
+.bst-span-control__tab.is-active { background: #fff; color: var(--wp-admin-theme-color, #3858e9); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.bst-span-control__val { font-weight: 400; font-size: 10px; opacity: .8; }

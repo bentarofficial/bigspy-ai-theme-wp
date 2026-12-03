@@ -18,7 +18,8 @@ $classes = 'bs-column bs-column--valign-' . $valign . ( $align ? ' has-text-alig
 $style   = bst_style_vars(
 	array(
 		'--bs-span-d' => $desktop,
-		'--bs-span-t' => $tablet ? $tablet : $desktop,
+		// Auto tablet: narrow desktop columns (< 6/12) become two per row.
+		'--bs-span-t' => $tablet ? $tablet : max( $desktop, 6 ),
 		'--bs-span-m' => $mobile,
 	)
 );

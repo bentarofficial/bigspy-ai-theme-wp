@@ -887,8 +887,67 @@
 	function useDevice() {
 		return useSelect(function (select) {
 			var ed = select('core/editor');
-			return ed && ed.getDeviceType ? ed.getDeviceType() : 'Desktop';
+			if (ed && ed.getDeviceType) {
+				return ed.getDeviceType() || 'Desktop';
+			}
+			/* WP < 6.5: device preview lives in edit-post / edit-site stores. */
+			var post = select('core/edit-post');
+			if (post && post.__experimentalGetPreviewDeviceType) {
+				return post.__experimentalGetPreviewDeviceType() || 'Desktop';
+			}
+			var site = select('core/edit-site');
+			if (site && site.__experimentalGetPreviewDeviceType) {
+				return site.__experimentalGetPreviewDeviceType() || 'Desktop';
+			}
+			return 'Desktop';
 		}, []);
+	}
+
+	/* Switch the editor's device preview (WP 6.5+ and older stores). */
+	function useSetDevice() {
+		var editor = useDispatch('core/editor');
+		var post = useDispatch('core/edit-post');
+		return function (d) {
+			if (editor && editor.setDeviceType) {
+				editor.setDeviceType(d);
+			} else if (post && post.__experimentalSetPreviewDeviceType) {
+				post.__experimentalSetPreviewDeviceType(d);
+			}
+		};
+	}
+
+	/**
+	 * Column width: device pills synced with the preview, one slider for the
+	 * device being viewed, plus a summary of all three widths.
+	 */
+	function ColumnSpanControl(props) {
+		var a = props.attributes;
+		var device = useDevice();
+		var setDevice = useSetDevice();
+		var autoT = Math.max(a.spanDesktop || 6, 6);
+		var devices = [
+			{ id: 'Desktop', label: __('Desktop', 'bigspy-ai-theme-wp'), key: 'spanDesktop', min: 1, value: a.spanDesktop || 6 },
+			{ id: 'Tablet', label: __('Tablet', 'bigspy-ai-theme-wp'), key: 'spanTablet', min: 0, value: a.spanTablet || autoT, auto: !a.spanTablet },
+			{ id: 'Mobile', label: __('Mobile', 'bigspy-ai-theme-wp'), key: 'spanMobile', min: 1, value: a.spanMobile || 12 }
+		];
+		var cur = devices.filter(function (d) { return d.id === device; })[0] || devices[0];
+		return el('div', { className: 'bst-span-control' },
+			el('div', { className: 'bst-span-control__tabs', role: 'group' }, devices.map(function (d) {
+				return el('button', {
+					key: d.id,
+					type: 'button',
+					className: 'bst-span-control__tab' + (d.id === cur.id ? ' is-active' : ''),
+					'aria-pressed': d.id === cur.id,
+					onClick: function () { setDevice(d.id); }
+				}, d.label, el('span', { className: 'bst-span-control__val' }, d.value + '/12' + (d.auto ? '*' : '')));
+			})),
+			el(Range, Object.assign({
+				label: cur.id === 'Tablet' ? __('Tablet width (0 = auto)', 'bigspy-ai-theme-wp') : cur.label + ' ' + __('width', 'bigspy-ai-theme-wp'),
+				min: cur.min,
+				max: 12
+			}, props.bind(cur.key))),
+			el('p', { className: 'description' }, __('Each device keeps its own width. Choosing a device also switches the preview. * = automatic.', 'bigspy-ai-theme-wp'))
+		);
 	}
 
 	/**
@@ -898,7 +957,13 @@
 	function ColumnResizer(props) {
 		var device = useDevice();
 		var key = device === 'Tablet' ? 'spanTablet' : (device === 'Mobile' ? 'spanMobile' : 'spanDesktop');
-		var current = props.attributes[key] || props.attributes.spanDesktop;
+		var autoSpan = function (attrs) {
+			var d = attrs.spanDesktop || 6;
+			if (key === 'spanTablet') { return attrs.spanTablet || Math.max(d, 6); }
+			if (key === 'spanMobile') { return attrs.spanMobile || 12; }
+			return d;
+		};
+		var current = autoSpan(props.attributes);
 		var drag = wp.element.useState(null);
 		var ed = useDispatch('core/block-editor');
 		var info = useSelect(function (select) {
@@ -910,7 +975,7 @@
 			return { next: next && next.name === 'bst/column' ? next : null };
 		}, [props.clientId]);
 		var spanOf = function (attrs) {
-			return attrs[key] || attrs.spanDesktop || 12;
+			return autoSpan(attrs);
 		};
 		var onDown = function (e) {
 			if (e.button !== 0) {
@@ -1099,7 +1164,7 @@
 		}, [props.clientId]);
 		var blockProps = useBlockProps({
 			className: 'bs-column bs-column--valign-' + a.verticalAlign + (a.textAlign ? ' has-text-align-' + a.textAlign : ''),
-			style: { '--bs-span-d': a.spanDesktop, '--bs-span-t': a.spanTablet || a.spanDesktop, '--bs-span-m': a.spanMobile }
+			style: { '--bs-span-d': a.spanDesktop, '--bs-span-t': a.spanTablet || Math.max(a.spanDesktop || 6, 6), '--bs-span-m': a.spanMobile }
 		});
 		var innerProps = useInnerBlocksProps({ className: 'bst-column-inner' }, {
 			templateLock: false,
@@ -1108,9 +1173,7 @@
 		return el(Fragment, null,
 			el(Inspector, null,
 				el(Panel, { title: __('Column width (out of 12)', 'bigspy-ai-theme-wp') },
-					el(Range, Object.assign({ label: __('Desktop', 'bigspy-ai-theme-wp'), min: 1, max: 12 }, bind('spanDesktop'))),
-					el(Range, Object.assign({ label: __('Tablet (0 = same as desktop)', 'bigspy-ai-theme-wp'), min: 0, max: 12 }, bind('spanTablet'))),
-					el(Range, Object.assign({ label: __('Mobile', 'bigspy-ai-theme-wp'), min: 1, max: 12 }, bind('spanMobile'))),
+					el(ColumnSpanControl, { attributes: a, bind: bind }),
 					el(Select, Object.assign({ label: __('Vertical align', 'bigspy-ai-theme-wp'), options: { top: __('Top', 'bigspy-ai-theme-wp'), center: __('Middle', 'bigspy-ai-theme-wp'), bottom: __('Bottom', 'bigspy-ai-theme-wp') } }, bind('verticalAlign'))),
 					el(Select, Object.assign({ label: __('Text align', 'bigspy-ai-theme-wp'), options: B.assign({ '': __('Default', 'bigspy-ai-theme-wp') }, ALIGN3) }, bind('textAlign'))),
 					el('p', { className: 'description' }, __('Tip: drag the right edge of the column on the canvas. Switch the preview to Tablet/Mobile to set those widths.', 'bigspy-ai-theme-wp'))
