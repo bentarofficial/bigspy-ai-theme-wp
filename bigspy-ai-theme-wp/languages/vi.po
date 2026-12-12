@@ -11692,3 +11692,19 @@ msgstr "Áp dụng cho ô nhập của mọi khối Form. Form nào đã đặt 
 
 msgid "1.100.0: The Form block is easier to set up. Its sidebar now has a Settings tab for what the form does (form, fields and emails, after sending, heading) and a Styles tab for how it looks (ready-made looks, input fields, button, layout and colors). Add field opens a menu of field types, with new Time and Date and time fields. After sending, show a thank-you message or go to a thank-you page: search your pages, or create one with a click. Global style gets one corner radius for the input fields of every form. Floating contact buttons use the real logos of Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps and Gmail, a clearer hotline icon and a flat look with a light border and soft shadow."
 msgstr "1.100.0: Khối Form dễ thiết lập hơn. Thanh bên có tab Cài đặt cho hoạt động của form (form, trường và email, sau khi gửi, tiêu đề) và tab Giao diện cho thiết kế (mẫu có sẵn, ô nhập, nút, bố cục và màu). Nút Thêm trường mở menu chọn kiểu trường, có thêm trường Giờ và Ngày và giờ. Sau khi gửi, chọn hiện lời cảm ơn hoặc chuyển sang trang cảm ơn: tìm trong các trang của site hoặc tạo trang mới chỉ với một cú bấm. Global style có mục bo góc chung cho ô nhập của mọi form. Nút liên hệ nổi dùng logo thật của Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps và Gmail, icon hotline rõ hơn và kiểu phẳng với viền sáng, bóng đổ nhẹ."
+
+msgid "Show the last updated date on listing pages"
+msgstr "Hiện ngày cập nhật gần nhất trên trang listing"
+
+msgid "Adds \"Updated\" and the date the listing was last edited to the header card, so readers and search engines see how fresh it is."
+msgstr "Thêm chữ \"Cập nhật\" và ngày listing được sửa gần nhất vào thẻ đầu trang, để người đọc và công cụ tìm kiếm thấy nội dung còn mới."
+
+msgid "Show the author box at the end of listing pages"
+msgstr "Hiện hộp tác giả ở cuối trang listing"
+
+msgid "The same author box as on posts (photo, name, bio), after the listing content. Uses the author settings in Blog → Single post."
+msgstr "Cùng hộp tác giả như ở bài viết (ảnh, tên, giới thiệu), đặt sau nội dung listing. Dùng cài đặt tác giả trong Blog → Bài viết đơn."
+
+msgid "Updated %s"
+msgstr "Cập nhật %s"
+

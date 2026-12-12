@@ -368,8 +368,13 @@ function bst_share_buttons( $where = 'bottom' ) {
 	echo '</div>';
 }
 
-function bst_author_box() {
-	if ( ! bst_mod( 'single_author_box' ) ) {
+/**
+ * Author box. $force skips the post setting, for templates with their own switch (listing pages).
+ *
+ * @param bool $force Show even when the single post author box is off.
+ */
+function bst_author_box( $force = false ) {
+	if ( ! $force && ! bst_mod( 'single_author_box' ) ) {
 		return;
 	}
 	$author = bst_author_data();

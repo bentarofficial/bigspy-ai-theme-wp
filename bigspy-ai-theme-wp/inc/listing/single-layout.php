@@ -37,7 +37,11 @@ add_filter(
 add_filter(
 	'bst_defaults',
 	function ( $defaults ) {
-		return $defaults + array( 'listing_single_author' => false );
+		return $defaults + array(
+			'listing_single_author'     => false,
+			'listing_single_updated'    => false,
+			'listing_single_author_box' => false,
+		);
 	}
 );
 
@@ -56,9 +60,25 @@ add_filter(
 			return $fields;
 		}
 		$fields[] = array( 'id' => 'listing_single_author', 'section' => 'bst_listing_single', 'type' => 'checkbox', 'label' => __( 'Show the author on listing pages', 'bigspy-ai-theme-wp' ), 'description' => __( 'Shows the WordPress user who published the listing, with their avatar, in the header card.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = array( 'id' => 'listing_single_updated', 'section' => 'bst_listing_single', 'type' => 'checkbox', 'label' => __( 'Show the last updated date on listing pages', 'bigspy-ai-theme-wp' ), 'description' => __( 'Adds "Updated" and the date the listing was last edited to the header card, so readers and search engines see how fresh it is.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = array( 'id' => 'listing_single_author_box', 'section' => 'bst_listing_single', 'type' => 'checkbox', 'label' => __( 'Show the author box at the end of listing pages', 'bigspy-ai-theme-wp' ), 'description' => __( 'The same author box as on posts (photo, name, bio), after the listing content. Uses the author settings in Blog → Single post.', 'bigspy-ai-theme-wp' ) );
 		return $fields;
 	}
 );
+
+/** "Updated <date>" for the listing header (off by default, Customizer → Layout → Listing page). */
+function bst_listing_updated_html( $post_id ) {
+	if ( ! bst_mod( 'listing_single_updated' ) ) {
+		return '';
+	}
+	$time = (int) get_post_modified_time( 'U', true, $post_id );
+	if ( ! $time ) {
+		return '';
+	}
+	/* translators: %s: date the listing was last updated. */
+	$label = sprintf( __( 'Updated %s', 'bigspy-ai-theme-wp' ), '<time datetime="' . esc_attr( gmdate( 'c', $time ) ) . '">' . esc_html( get_the_modified_date( '', $post_id ) ) . '</time>' );
+	return '<span class="bst-ls-updated">' . $label . '</span>';
+}
 
 /** Author line for the listing header (off by default, Customizer → Layout → Listing page). */
 function bst_listing_author_html( $post_id ) {
@@ -88,7 +108,7 @@ function bst_listing_header_html( $post_id ) {
 	$out    .= '' !== $price ? '<p class="bst-ls-hero__eyebrow">' . esc_html( $price ) . '</p>' : '';
 	$out    .= '<h1 class="bst-ls-hero__title">' . esc_html( get_the_title( $post_id ) ) . '</h1>';
 	$out    .= '' !== $tagline ? '<p class="bst-ls-hero__tagline">' . esc_html( $tagline ) . '</p>' : '';
-	$meta    = bst_listing_rating_html( $post_id ) . ( $cats ? '<a class="bst-ls-chip" href="' . esc_url( get_term_link( $cats[0] ) ) . '">' . esc_html( $cats[0]->name ) . '</a>' : '' ) . bst_listing_author_html( $post_id );
+	$meta    = bst_listing_rating_html( $post_id ) . ( $cats ? '<a class="bst-ls-chip" href="' . esc_url( get_term_link( $cats[0] ) ) . '">' . esc_html( $cats[0]->name ) . '</a>' : '' ) . bst_listing_author_html( $post_id ) . bst_listing_updated_html( $post_id );
 	$out    .= '' !== $meta ? '<div class="bst-ls-hero__meta">' . $meta . '</div>' : '';
 	$out    .= bst_listing_disclosure( $post_id );
 	if ( $url && get_permalink( $post_id ) !== $url ) {

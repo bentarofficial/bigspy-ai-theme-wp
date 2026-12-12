@@ -14198,3 +14198,18 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
+msgid "Show the last updated date on listing pages"
+msgstr ""
+
+msgid "Adds \"Updated\" and the date the listing was last edited to the header card, so readers and search engines see how fresh it is."
+msgstr ""
+
+msgid "Show the author box at the end of listing pages"
+msgstr ""
+
+msgid "The same author box as on posts (photo, name, bio), after the listing content. Uses the author settings in Blog → Single post."
+msgstr ""
+
+msgid "Updated %s"
+msgstr ""
+

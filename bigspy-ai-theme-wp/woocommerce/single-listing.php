@@ -33,7 +33,12 @@ while ( have_posts() ) {
 				}
 				?>
 				<div class="bst-ls-content bs-content"><?php the_content(); ?></div>
-				<?php do_action( 'woocommerce_after_single_product_summary' ); ?>
+				<?php
+				if ( bst_mod( 'listing_single_author_box' ) ) {
+					bst_author_box( true );
+				}
+				do_action( 'woocommerce_after_single_product_summary' );
+				?>
 			</div>
 			<?php echo $bst_sidebar; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped while building. ?>
 		</div>
