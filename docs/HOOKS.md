@@ -76,15 +76,15 @@ Filter chung cho mọi khối `bst/*`: `bst_block_attributes( $attrs, $name, $bl
 | `bst_listing_url` | inc/listing/core.php:72 |
 | `bst_live_search_args` | inc/header-extras.php:214, inc/header-extras.php:217, inc/header-extras.php:222, inc/header-extras.php:223 … |
 | `bst_live_search_cache_ttl` | inc/header-extras.php:189 |
-| `bst_llms_handled_elsewhere` | inc/seo-ai.php:120 |
-| `bst_llms_site_text` | inc/seo-ai.php:239 |
-| `bst_page_h1_fallback` | inc/seo-ai.php:378 |
+| `bst_llms_handled_elsewhere` | inc/seo-ai.php:122 |
+| `bst_llms_site_text` | inc/seo-ai.php:246 |
+| `bst_page_h1_fallback` | inc/seo-ai.php:385 |
 | `bst_product_badges` | inc/woocommerce.php:230 |
 | `bst_products_query_args` | inc/woocommerce-elements.php:191 |
-| `bst_schema_fallback_enabled` | inc/seo-ai.php:245 |
-| `bst_schema_graph` | inc/seo-ai.php:337 |
-| `bst_schema_organization` | inc/seo-ai.php:292 |
-| `bst_seo_plugin_active` | inc/seo-ai.php:111 |
+| `bst_schema_fallback_enabled` | inc/seo-ai.php:252 |
+| `bst_schema_graph` | inc/seo-ai.php:344 |
+| `bst_schema_organization` | inc/seo-ai.php:299 |
+| `bst_seo_plugin_active` | inc/seo-ai.php:113 |
 | `bst_show_title` | inc/template-tags.php:84 |
 | `bst_sidebar_position` | inc/helpers.php:477 |
 | `bst_style_kits` | inc/customizer/style-kits.php:66 |

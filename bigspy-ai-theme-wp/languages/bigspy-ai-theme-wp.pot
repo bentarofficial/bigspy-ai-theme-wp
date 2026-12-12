@@ -14297,3 +14297,9 @@ msgstr ""
 msgid "Last updated date"
 msgstr ""
 
+msgid "Add the theme building guide below the site profile"
+msgstr ""
+
+msgid "For sites that let AI agents edit pages. Off: only a link to the guide."
+msgstr ""
+

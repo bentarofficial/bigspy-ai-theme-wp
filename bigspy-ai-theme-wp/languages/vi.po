@@ -11792,3 +11792,9 @@ msgstr "Nội dung llms.txt"
 msgid "Last updated date"
 msgstr "Ngày cập nhật gần nhất"
 
+msgid "Add the theme building guide below the site profile"
+msgstr "Thêm hướng dẫn dựng trang của theme bên dưới phần giới thiệu website"
+
+msgid "For sites that let AI agents edit pages. Off: only a link to the guide."
+msgstr "Dành cho site cho phép AI agent chỉnh trang. Tắt: chỉ để liên kết tới hướng dẫn."
+

@@ -20,6 +20,7 @@ add_filter(
 			'llms_summary'       => '',
 			'llms_pages'         => '',
 			'llms_posts'         => 10,
+			'llms_append_guide'  => false,
 			'schema_fallback'    => true,
 			'schema_org_type'    => 'Organization',
 			'schema_org_name'    => '',
@@ -77,6 +78,7 @@ add_filter(
 		);
 		$fields[] = array( 'id' => 'llms_summary', 'section' => $s, 'type' => 'html', 'label' => __( 'Site summary', 'bigspy-ai-theme-wp' ), 'description' => __( 'Two to four plain sentences: who you are, what you offer, for whom and where. Empty = the site tagline.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'llms_pages', 'section' => $s, 'type' => 'html', 'label' => __( 'Key pages', 'bigspy-ai-theme-wp' ), 'description' => __( 'One per line: URL | short description. A URL can be full or start with /. Empty = the items of the Main menu.', 'bigspy-ai-theme-wp' ) );
+		$fields[] = array( 'id' => 'llms_append_guide', 'section' => $s, 'type' => 'checkbox', 'label' => __( 'Add the theme building guide below the site profile', 'bigspy-ai-theme-wp' ), 'description' => __( 'For sites that let AI agents edit pages. Off: only a link to the guide.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'llms_posts', 'section' => $s, 'type' => 'number', 'label' => __( 'Latest posts to list (0 = none)', 'bigspy-ai-theme-wp' ), 'input_attrs' => array( 'min' => 0, 'max' => 50 ) );
 
 		$fields[] = array( 'id' => 'bst_g_seo_schema', 'section' => $s, 'type' => 'heading', 'label' => __( 'Structured data', 'bigspy-ai-theme-wp' ) );
@@ -235,6 +237,11 @@ function bst_llms_site_text() {
 	$t .= '- [Sitemap](' . home_url( '/wp-sitemap.xml' ) . "): all public URLs (an SEO plugin may serve /sitemap_index.xml instead)\n";
 	if ( function_exists( 'bst_ai_profile_url' ) && function_exists( 'bst_ai_profile_enabled' ) && bst_ai_profile_enabled() ) {
 		$t .= '- [Page building guide for AI agents](' . bst_ai_profile_url() . "): rules and blocks to use when editing this WordPress site\n";
+	}
+	if ( bst_mod( 'llms_append_guide' ) && function_exists( 'bst_ai_profile_text' ) ) {
+		// The guide starts with its own H1; demote it so the file keeps one H1 (the site name).
+		$guide = preg_replace( '/^# .*\R+/u', '', bst_ai_profile_text(), 1 );
+		$t    .= "\n## Page building guide for AI agents\n\n" . preg_replace( '/^## /mu', '### ', $guide );
 	}
 	return (string) apply_filters( 'bst_llms_site_text', $t );
 }
