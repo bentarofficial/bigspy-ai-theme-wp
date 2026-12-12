@@ -12,6 +12,7 @@ function bst_blog_meta_parts() {
 	return array(
 		'category' => __( 'Category', 'bigspy-ai-theme-wp' ),
 		'date'     => __( 'Date', 'bigspy-ai-theme-wp' ),
+		'updated'  => __( 'Last updated date', 'bigspy-ai-theme-wp' ),
 		'author'   => __( 'Author', 'bigspy-ai-theme-wp' ),
 		'readtime' => __( 'Reading time', 'bigspy-ai-theme-wp' ),
 		'comments' => __( 'Comments', 'bigspy-ai-theme-wp' ),

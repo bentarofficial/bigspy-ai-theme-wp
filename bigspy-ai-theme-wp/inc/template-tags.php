@@ -234,6 +234,12 @@ function bst_post_meta( $parts = array( 'date', 'author', 'comments' ) ) {
 			case 'date':
 				$out[] = '<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 				break;
+			case 'updated':
+				$updated = function_exists( 'bst_seo_updated_html' ) ? bst_seo_updated_html() : '';
+				if ( '' !== $updated ) {
+					$out[] = $updated;
+				}
+				break;
 			case 'author':
 				$out[] = '<span class="bs-meta__author">' . esc_html( get_the_author() ) . '</span>';
 				break;

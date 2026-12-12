@@ -11692,3 +11692,109 @@ msgstr "Áp dụng cho ô nhập của mọi khối Form. Form nào đã đặt 
 
 msgid "1.100.0: The Form block is easier to set up. Its sidebar now has a Settings tab for what the form does (form, fields and emails, after sending, heading) and a Styles tab for how it looks (ready-made looks, input fields, button, layout and colors). Add field opens a menu of field types, with new Time and Date and time fields. After sending, show a thank-you message or go to a thank-you page: search your pages, or create one with a click. Global style gets one corner radius for the input fields of every form. Floating contact buttons use the real logos of Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps and Gmail, a clearer hotline icon and a flat look with a light border and soft shadow."
 msgstr "1.100.0: Khối Form dễ thiết lập hơn. Thanh bên có tab Cài đặt cho hoạt động của form (form, trường và email, sau khi gửi, tiêu đề) và tab Giao diện cho thiết kế (mẫu có sẵn, ô nhập, nút, bố cục và màu). Nút Thêm trường mở menu chọn kiểu trường, có thêm trường Giờ và Ngày và giờ. Sau khi gửi, chọn hiện lời cảm ơn hoặc chuyển sang trang cảm ơn: tìm trong các trang của site hoặc tạo trang mới chỉ với một cú bấm. Global style có mục bo góc chung cho ô nhập của mọi form. Nút liên hệ nổi dùng logo thật của Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps và Gmail, icon hotline rõ hơn và kiểu phẳng với viền sáng, bóng đổ nhẹ."
+
+msgid "About this site: summary, key pages, latest posts (recommended)"
+msgstr "Giới thiệu website: tóm tắt, trang chính, bài mới (khuyên dùng)"
+
+msgid "Add its name as an H1 for search engines and screen readers (layout unchanged)"
+msgstr "Thêm tên trang làm H1 cho công cụ tìm kiếm và trình đọc màn hình (giữ nguyên giao diện)"
+
+msgid "Business or person name (empty = site title)"
+msgstr "Tên doanh nghiệp hoặc cá nhân (để trống = tên website)"
+
+msgid "Checked on the final content, so a Heading block set to H1 always wins and nothing is added."
+msgstr "Kiểm tra trên nội dung cuối cùng, nên nếu đã có khối Tiêu đề đặt H1 thì giữ nguyên, không thêm gì."
+
+msgid "Clinic or medical business"
+msgstr "Phòng khám hoặc cơ sở y tế"
+
+msgid "Do nothing"
+msgstr "Không làm gì"
+
+msgid "Helps search engines and AI answer engines (ChatGPT, Gemini, Perplexity…) understand and cite the site. Contact details and social profiles come from Header > Contact info & social."
+msgstr "Giúp công cụ tìm kiếm và AI (ChatGPT, Gemini, Perplexity…) hiểu và trích dẫn website. Thông tin liên hệ và mạng xã hội lấy từ Header > Thông tin liên hệ & mạng xã hội."
+
+msgid "Key pages"
+msgstr "Trang chính"
+
+msgid "Latest posts to list (0 = none)"
+msgstr "Số bài mới liệt kê (0 = không)"
+
+msgid "Local business"
+msgstr "Doanh nghiệp địa phương"
+
+msgid "One per line: URL | short description. A URL can be full or start with /. Empty = the items of the Main menu."
+msgstr "Mỗi dòng một trang: URL | mô tả ngắn. URL đầy đủ hoặc bắt đầu bằng /. Để trống = các mục của Menu chính."
+
+msgid "Organization (company, brand)"
+msgstr "Tổ chức (công ty, thương hiệu)"
+
+msgid "Organization or business, WebSite and BlogPosting. Turns itself off when Rank Math, Yoast, All in One SEO, SEOPress, The SEO Framework, Slim SEO or a schema plugin is active."
+msgstr "Tổ chức hoặc doanh nghiệp, WebSite và BlogPosting. Tự tắt khi Rank Math, Yoast, All in One SEO, SEOPress, The SEO Framework, Slim SEO hoặc plugin schema đang bật."
+
+msgid "Person (personal brand)"
+msgstr "Cá nhân (thương hiệu cá nhân)"
+
+msgid "Print basic schema when no SEO plugin does"
+msgstr "In schema cơ bản khi chưa có plugin SEO nào in"
+
+msgid "Professional service (agency, studio, consultant)"
+msgstr "Dịch vụ chuyên nghiệp (agency, studio, tư vấn)"
+
+msgid "Restaurant or café"
+msgstr "Nhà hàng hoặc quán cà phê"
+
+msgid "SEO & AI (llms.txt, schema)"
+msgstr "SEO & AI (llms.txt, schema)"
+
+msgid "School or training center"
+msgstr "Trường học hoặc trung tâm đào tạo"
+
+msgid "Served at /llms.txt. A real llms.txt file on the server, or the llms.txt module of Rank Math, takes priority."
+msgstr "Phục vụ tại /llms.txt. File llms.txt thật trên server hoặc module llms.txt của Rank Math được ưu tiên."
+
+msgid "Show its name as a visible H1 above the content"
+msgstr "Hiện tên trang thành H1 phía trên nội dung"
+
+msgid "Site summary"
+msgstr "Tóm tắt website"
+
+msgid "Spa, salon or beauty business"
+msgstr "Spa, salon hoặc cơ sở làm đẹp"
+
+msgid "Structured data"
+msgstr "Dữ liệu có cấu trúc"
+
+msgid "The building guide stays available to AI agents as JSON either way."
+msgstr "Hướng dẫn dựng trang cho AI agent vẫn có ở dạng JSON trong mọi trường hợp."
+
+msgid "The site represents"
+msgstr "Website đại diện cho"
+
+msgid "Theme building guide for AI agents only"
+msgstr "Chỉ hướng dẫn dựng trang bằng theme cho AI agent"
+
+msgid "Two to four plain sentences: who you are, what you offer, for whom and where. Empty = the site tagline."
+msgstr "Hai đến bốn câu đơn giản: bạn là ai, cung cấp gì, cho ai và ở đâu. Để trống = khẩu hiệu website."
+
+msgid "Updated %s"
+msgstr "Cập nhật %s"
+
+msgid "When a page or post has no H1"
+msgstr "Khi trang hoặc bài viết chưa có H1"
+
+msgid "llms.txt (for AI answer engines)"
+msgstr "llms.txt (cho công cụ trả lời AI)"
+
+msgid "llms.txt content"
+msgstr "Nội dung llms.txt"
+
+msgid "Last updated date"
+msgstr "Ngày cập nhật gần nhất"
+
+msgid "Add the theme building guide below the site profile"
+msgstr "Thêm hướng dẫn dựng trang của theme bên dưới phần giới thiệu website"
+
+msgid "For sites that let AI agents edit pages. Off: only a link to the guide."
+msgstr "Dành cho site cho phép AI agent chỉnh trang. Tắt: chỉ để liên kết tới hướng dẫn."
+

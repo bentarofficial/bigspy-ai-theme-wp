@@ -14198,3 +14198,108 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
+msgid "About this site: summary, key pages, latest posts (recommended)"
+msgstr ""
+
+msgid "Add its name as an H1 for search engines and screen readers (layout unchanged)"
+msgstr ""
+
+msgid "Business or person name (empty = site title)"
+msgstr ""
+
+msgid "Checked on the final content, so a Heading block set to H1 always wins and nothing is added."
+msgstr ""
+
+msgid "Clinic or medical business"
+msgstr ""
+
+msgid "Do nothing"
+msgstr ""
+
+msgid "Helps search engines and AI answer engines (ChatGPT, Gemini, Perplexity…) understand and cite the site. Contact details and social profiles come from Header > Contact info & social."
+msgstr ""
+
+msgid "Key pages"
+msgstr ""
+
+msgid "Latest posts to list (0 = none)"
+msgstr ""
+
+msgid "Local business"
+msgstr ""
+
+msgid "One per line: URL | short description. A URL can be full or start with /. Empty = the items of the Main menu."
+msgstr ""
+
+msgid "Organization (company, brand)"
+msgstr ""
+
+msgid "Organization or business, WebSite and BlogPosting. Turns itself off when Rank Math, Yoast, All in One SEO, SEOPress, The SEO Framework, Slim SEO or a schema plugin is active."
+msgstr ""
+
+msgid "Person (personal brand)"
+msgstr ""
+
+msgid "Print basic schema when no SEO plugin does"
+msgstr ""
+
+msgid "Professional service (agency, studio, consultant)"
+msgstr ""
+
+msgid "Restaurant or café"
+msgstr ""
+
+msgid "SEO & AI (llms.txt, schema)"
+msgstr ""
+
+msgid "School or training center"
+msgstr ""
+
+msgid "Served at /llms.txt. A real llms.txt file on the server, or the llms.txt module of Rank Math, takes priority."
+msgstr ""
+
+msgid "Show its name as a visible H1 above the content"
+msgstr ""
+
+msgid "Site summary"
+msgstr ""
+
+msgid "Spa, salon or beauty business"
+msgstr ""
+
+msgid "Structured data"
+msgstr ""
+
+msgid "The building guide stays available to AI agents as JSON either way."
+msgstr ""
+
+msgid "The site represents"
+msgstr ""
+
+msgid "Theme building guide for AI agents only"
+msgstr ""
+
+msgid "Two to four plain sentences: who you are, what you offer, for whom and where. Empty = the site tagline."
+msgstr ""
+
+msgid "Updated %s"
+msgstr ""
+
+msgid "When a page or post has no H1"
+msgstr ""
+
+msgid "llms.txt (for AI answer engines)"
+msgstr ""
+
+msgid "llms.txt content"
+msgstr ""
+
+msgid "Last updated date"
+msgstr ""
+
+msgid "Add the theme building guide below the site profile"
+msgstr ""
+
+msgid "For sites that let AI agents edit pages. Off: only a link to the guide."
+msgstr ""
+
