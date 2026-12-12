@@ -32,8 +32,8 @@ if ( ! empty( $a['faqSchema'] ) && preg_match_all( '#<summary class="bs-accordio
 			$faq[] = array( '@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $answer ) );
 		}
 	}
-	if ( $faq ) {
-		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	if ( $faq && function_exists( 'bst_faq_schema' ) ) {
+		bst_faq_schema( $faq ); // One FAQPage for the whole page, printed in the footer (inc/seo.php).
 	}
 }
 ?>

@@ -14198,3 +14198,36 @@ msgstr ""
 msgid "List view"
 msgstr ""
 
+msgid "Pages"
+msgstr ""
+
+msgid "Posts"
+msgstr ""
+
+msgid "Page building guide for AI agents"
+msgstr ""
+
+msgid "How to edit this site with its theme blocks. Not about the site content."
+msgstr ""
+
+msgid "SEO & AI search"
+msgstr ""
+
+msgid "llms.txt for AI search"
+msgstr ""
+
+msgid "llms.txt tells ChatGPT, Perplexity, Gemini and other AI tools what your site is about and links its main pages and posts. Automatic: the theme serves one only when your SEO plugin (Rank Math, Yoast, All in One SEO) does not. A real llms.txt file on the server always wins."
+msgstr ""
+
+msgid "Automatic (let the SEO plugin serve it)"
+msgstr ""
+
+msgid "Always the theme’s llms.txt"
+msgstr ""
+
+msgid "Last updated date"
+msgstr ""
+
+msgid "Updated %s"
+msgstr ""
+

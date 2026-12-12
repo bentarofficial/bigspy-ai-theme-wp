@@ -11692,3 +11692,37 @@ msgstr "Áp dụng cho ô nhập của mọi khối Form. Form nào đã đặt 
 
 msgid "1.100.0: The Form block is easier to set up. Its sidebar now has a Settings tab for what the form does (form, fields and emails, after sending, heading) and a Styles tab for how it looks (ready-made looks, input fields, button, layout and colors). Add field opens a menu of field types, with new Time and Date and time fields. After sending, show a thank-you message or go to a thank-you page: search your pages, or create one with a click. Global style gets one corner radius for the input fields of every form. Floating contact buttons use the real logos of Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps and Gmail, a clearer hotline icon and a flat look with a light border and soft shadow."
 msgstr "1.100.0: Khối Form dễ thiết lập hơn. Thanh bên có tab Cài đặt cho hoạt động của form (form, trường và email, sau khi gửi, tiêu đề) và tab Giao diện cho thiết kế (mẫu có sẵn, ô nhập, nút, bố cục và màu). Nút Thêm trường mở menu chọn kiểu trường, có thêm trường Giờ và Ngày và giờ. Sau khi gửi, chọn hiện lời cảm ơn hoặc chuyển sang trang cảm ơn: tìm trong các trang của site hoặc tạo trang mới chỉ với một cú bấm. Global style có mục bo góc chung cho ô nhập của mọi form. Nút liên hệ nổi dùng logo thật của Zalo, Messenger, WhatsApp, Telegram, Viber, TikTok, YouTube, Instagram, Google Maps và Gmail, icon hotline rõ hơn và kiểu phẳng với viền sáng, bóng đổ nhẹ."
+
+msgid "Pages"
+msgstr "Trang"
+
+msgid "Posts"
+msgstr "Bài viết"
+
+msgid "Page building guide for AI agents"
+msgstr "Hướng dẫn dựng trang cho AI agent"
+
+msgid "How to edit this site with its theme blocks. Not about the site content."
+msgstr "Cách chỉnh sửa site bằng các khối của theme. Không nói về nội dung site."
+
+msgid "SEO & AI search"
+msgstr "SEO & tìm kiếm AI"
+
+msgid "llms.txt for AI search"
+msgstr "llms.txt cho tìm kiếm AI"
+
+msgid "llms.txt tells ChatGPT, Perplexity, Gemini and other AI tools what your site is about and links its main pages and posts. Automatic: the theme serves one only when your SEO plugin (Rank Math, Yoast, All in One SEO) does not. A real llms.txt file on the server always wins."
+msgstr "llms.txt cho ChatGPT, Perplexity, Gemini và các công cụ AI khác biết site của bạn nói về gì và liệt kê các trang, bài viết chính. Tự động: theme chỉ phục vụ llms.txt khi plugin SEO (Rank Math, Yoast, All in One SEO) không phục vụ. File llms.txt thật trên máy chủ luôn được ưu tiên."
+
+msgid "Automatic (let the SEO plugin serve it)"
+msgstr "Tự động (nhường cho plugin SEO)"
+
+msgid "Always the theme’s llms.txt"
+msgstr "Luôn dùng llms.txt của theme"
+
+msgid "Last updated date"
+msgstr "Ngày cập nhật"
+
+msgid "Updated %s"
+msgstr "Cập nhật %s"
+
