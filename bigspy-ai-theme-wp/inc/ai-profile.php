@@ -1,7 +1,7 @@
 <?php
 /**
  * Public AI profile: tells any AI tool or coding agent that visits the site how to build pages
- * with this theme. Served as /llms.txt, as JSON at /wp-json/bigspy/v1/ai-profile, and linked
+ * with this theme. Served as /llms.txt (or /ai-profile.txt when an SEO plugin owns llms.txt), as JSON at /wp-json/bigspy/v1/ai-profile, and linked
  * from <head>. Same source as AI Designer (ai-designer/knowledge), so both stay in step.
  * Turn off with add_filter( 'bst_ai_profile_enabled', '__return_false' ).
  */
@@ -110,16 +110,39 @@ add_action(
 	}
 );
 
-/** /llms.txt without rewrite rules; a real llms.txt file on the server still wins. */
+/**
+ * Whether the theme answers /llms.txt. /llms.txt belongs to the site: when an SEO plugin
+ * publishes its own llms.txt (Rank Math llms.txt module, Yoast SEO llms.txt), the theme leaves that URL
+ * to the plugin and keeps its profile at /ai-profile.txt and the REST endpoint.
+ * Other plugins: add_filter( 'bst_ai_profile_serve_llms_txt', '__return_false' ).
+ */
+function bst_ai_profile_serves_llms_txt() {
+	$plugin = false;
+	if ( class_exists( '\\RankMath\\Helper' ) && method_exists( '\\RankMath\\Helper', 'is_module_active' ) ) {
+		$plugin = (bool) \RankMath\Helper::is_module_active( 'llms-txt' );
+	}
+	if ( ! $plugin && class_exists( 'WPSEO_Options' ) ) {
+		$plugin = (bool) WPSEO_Options::get( 'enable_llms_txt', false );
+	}
+	return (bool) apply_filters( 'bst_ai_profile_serve_llms_txt', ! $plugin );
+}
+
+/** Public URL of the theme's text profile. */
+function bst_ai_profile_text_url() {
+	return home_url( bst_ai_profile_serves_llms_txt() ? '/llms.txt' : '/ai-profile.txt' );
+}
+
+/** /ai-profile.txt always, /llms.txt unless an SEO plugin owns it; no rewrite rules; a real file on the server still wins. */
 add_action(
 	'parse_request',
 	function () {
 		if ( ! bst_ai_profile_enabled() || empty( $_SERVER['REQUEST_URI'] ) ) {
 			return;
 		}
-		$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$base = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
-		if ( $base . '/llms.txt' !== $path ) {
+		$path  = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$base  = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		$serve = $base . '/ai-profile.txt' === $path || ( $base . '/llms.txt' === $path && bst_ai_profile_serves_llms_txt() );
+		if ( ! $serve ) {
 			return;
 		}
 		status_header( 200 );
@@ -135,7 +158,7 @@ add_action(
 	'wp_head',
 	function () {
 		if ( bst_ai_profile_enabled() ) {
-			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( home_url( '/llms.txt' ) ) . "\" />\n";
+			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( bst_ai_profile_text_url() ) . "\" />\n";
 		}
 	},
 	2
