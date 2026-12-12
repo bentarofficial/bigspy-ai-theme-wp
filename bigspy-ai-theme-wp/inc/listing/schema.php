@@ -73,6 +73,14 @@ function bst_listing_schema_nodes( $post_id ) {
 	if ( '' !== $brand_url ) {
 		$brand['url'] = $brand_url;
 	}
+	$founded = absint( bst_listing_field( 'founded_year', $post_id, '' ) );
+	if ( $founded > 1800 && $founded <= (int) gmdate( 'Y' ) ) {
+		$brand['foundingDate'] = (string) $founded;
+	}
+	$hq = wp_strip_all_tags( (string) bst_listing_field( 'headquarters', $post_id, '' ) );
+	if ( '' !== $hq ) {
+		$brand['address'] = $hq;
+	}
 	$nodes['bigspy_listing_organization'] = $brand;
 
 	$description = (string) get_post_meta( $post_id, 'rank_math_description', true );
@@ -83,7 +91,7 @@ function bst_listing_schema_nodes( $post_id ) {
 		'@type'               => 'SoftwareApplication',
 		'@id'                 => $link . '#software',
 		'name'                => $title,
-		'operatingSystem'     => 'Web',
+		'operatingSystem'     => '' !== bst_listing_platforms_text( $post_id ) ? bst_listing_platforms_text( $post_id ) : 'Web',
 		'applicationCategory' => $category ? html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ) : 'BusinessApplication',
 		'publisher'           => array( '@id' => $link . '#listed-organization' ),
 	);
@@ -128,20 +136,37 @@ function bst_listing_schema_nodes( $post_id ) {
 
 /**
  * Offer from the listing's own price fields, only when the owner entered real numbers:
- * a price (or range) with a currency, or a plan marked free. Otherwise nothing.
+ * a price (or range) with a currency (or a currency sign in the starting price), or a free plan. Otherwise nothing.
  */
 function bst_listing_schema_offer( $post_id ) {
 	$num = function ( $v ) {
-		$v = preg_replace( '/[^0-9.]/', '', str_replace( ',', '.', (string) $v ) );
-		return is_numeric( $v ) ? (float) $v : null;
+		// First number only: "$29 / 10 users" is 29. "1,299" and "1.299,50" drop the thousands mark.
+		$v = preg_replace( '/(\d)[.,](\d{3})(?!\d)/', '$1$2', (string) $v );
+		return preg_match( '/\d+(?:[.,]\d{1,2})?/', $v, $m ) ? (float) str_replace( ',', '.', $m[0] ) : null;
 	};
 	$currency = strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) bst_listing_field( 'price_currency', $post_id, '' ) ) );
 	$min      = $num( bst_listing_field( 'price_min', $post_id, '' ) );
 	$max      = $num( bst_listing_field( 'price_max', $post_id, '' ) );
 	$start    = $num( bst_listing_field( 'starting_price', $post_id, '' ) );
 	$model    = strtolower( (string) bst_listing_field( 'pricing_model', $post_id, '' ) );
-	if ( null === $min && null === $start && in_array( trim( $model ), array( 'free', 'free plan', '100% free' ), true ) ) {
-		return array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => '' !== $currency && 3 === strlen( $currency ) ? $currency : 'USD' );
+	if ( 3 !== strlen( $currency ) ) {
+		// No currency field: read a leading symbol or code from the starting price, e.g. "$29 / month".
+		$raw     = (string) bst_listing_field( 'starting_price', $post_id, '' );
+		$symbols = array( '$' => 'USD', '€' => 'EUR', '£' => 'GBP', '¥' => 'JPY', '₫' => 'VND', '₹' => 'INR' );
+		foreach ( $symbols as $symbol => $code ) {
+			if ( false !== strpos( $raw, $symbol ) ) {
+				$currency = $code;
+				break;
+			}
+		}
+		if ( 3 !== strlen( $currency ) && preg_match( '/\b(USD|EUR|GBP|VND|AUD|CAD|INR|JPY)\b/i', $raw, $code ) ) {
+			$currency = strtoupper( $code[1] );
+		}
+	}
+	$free = in_array( trim( $model ), array( 'free', 'free plan', '100% free', 'freemium' ), true ) || (bool) bst_listing_field( 'free_plan', $post_id, '' );
+	if ( null === $min && $free ) {
+		// A free plan is the lowest price, whatever the paid plans cost.
+		return array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 3 === strlen( $currency ) ? $currency : 'USD' );
 	}
 	if ( 3 !== strlen( $currency ) ) {
 		return array();
@@ -188,6 +213,15 @@ add_filter(
 			// Rank Math kept its own page: still add the tool and its publisher.
 			$data['bigspy_listing_software']     = $nodes['bigspy_listing_software'];
 			$data['bigspy_listing_organization'] = $nodes['bigspy_listing_organization'];
+		}
+		// A listing is not for sale here: an SEO plugin's Product without offers is an invalid
+		// Product rich result in Search Console, and the SoftwareApplication above describes the tool.
+		if ( apply_filters( 'bst_listing_drop_offerless_product', true, $post_id ) ) {
+			foreach ( $data as $key => $node ) {
+				if ( is_array( $node ) && in_array( 'Product', (array) ( $node['@type'] ?? array() ), true ) && empty( $node['offers'] ) ) {
+					unset( $data[ $key ] );
+				}
+			}
 		}
 		return $data;
 	},

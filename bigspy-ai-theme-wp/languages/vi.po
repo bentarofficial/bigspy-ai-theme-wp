@@ -12240,3 +12240,54 @@ msgstr "1.109.0: Thêm khối từ bảng Cấu trúc nội dung nhanh hơn. Sau
 msgid "1.108.0: Forms can quote prices by route, zone and distance, and typing Vietnamese works smoothly in the editor. In the Form block use tier() in a price formula for price bands, start from the new Car booking by route or Delivery by zone and weight templates, turn on Search box for a Dropdown so visitors can type to filter it, and add a Distance (km) field that measures the trip between two address fields with your own free Photon and OSRM servers. Contact Form 7 and other built-in forms line up neatly with matching field heights, choices and button colors. Typing accented letters with Unikey or EVKey (Telex, VNI) in Text blocks no longer jumps to another block, and Undo now shows up while you are still typing in the box."
 msgstr "1.108.0: Form tính giá theo tuyến, khu vực và quãng đường, gõ tiếng Việt mượt trong trình soạn thảo. Trong khối Form dùng tier() trong công thức để tính giá theo bậc, bắt đầu từ mẫu Đặt xe theo tuyến hoặc Giao hàng theo khu vực và cân nặng, bật Ô tìm kiếm cho Dropdown để khách gõ lọc lựa chọn, và thêm trường Quãng đường (km) đo đường đi giữa hai ô địa chỉ bằng máy chủ Photon và OSRM miễn phí của chính bạn. Form Contact Form 7 và các form có sẵn thẳng hàng, ô nhập, lựa chọn và màu nút đồng đều. Gõ chữ có dấu bằng Unikey hoặc EVKey (Telex, VNI) trong khối Text không còn nhảy sang khối khác, và Hoàn tác hiện ngay khi bạn vẫn đang gõ trong ô."
 
+msgid "Default blog sidebar when no widgets are added"
+msgstr "Sidebar blog mặc định khi chưa thêm widget"
+
+msgid "Posts show the tools they link to, latest posts and a sticky \"On this page\" list. Archives show search, latest posts and categories. Adding any widget replaces them."
+msgstr "Bài viết hiện các công cụ được liên kết trong bài, bài mới nhất và danh sách \"Trong bài này\" dính theo khi cuộn. Trang lưu trữ hiện ô tìm kiếm, bài mới nhất và chuyên mục. Thêm bất kỳ widget nào sẽ thay thế chúng."
+
+msgid "Tools in this article"
+msgstr "Công cụ trong bài"
+
+msgid "On this page"
+msgstr "Trong bài này"
+
+msgid "%1$s (as of %2$s)"
+msgstr "%1$s (tính đến %2$s)"
+
+msgid "Fact: free plan"
+msgstr "Thông tin: gói miễn phí"
+
+msgid "Free plan"
+msgstr "Gói miễn phí"
+
+msgid "Fact: headquarters"
+msgstr "Thông tin: trụ sở"
+
+msgid "Headquarters"
+msgstr "Trụ sở"
+
+msgid "Fact: platforms"
+msgstr "Thông tin: nền tảng"
+
+msgid "Platforms"
+msgstr "Nền tảng"
+
+msgid "City, country"
+msgstr "Thành phố, quốc gia"
+
+msgid "Web, iOS, Android, Windows, macOS…"
+msgstr "Web, iOS, Android, Windows, macOS…"
+
+msgid "Price checked on"
+msgstr "Ngày kiểm tra giá"
+
+msgid "Has a free plan"
+msgstr "Có gói miễn phí"
+
+msgid "Quick facts"
+msgstr "Thông tin nhanh"
+
+msgid "Shown in the facts table and the schema, so search and AI answers can quote them. Pricing shows \"as of\" the month you checked it."
+msgstr "Hiện trong bảng thông tin và schema để công cụ tìm kiếm và AI trích dẫn. Giá hiện kèm \"tính đến\" tháng bạn kiểm tra."
+

@@ -275,6 +275,7 @@ function bst_toc_apply( $content, $min = 3 ) {
 			},
 			$content
 		);
+		$GLOBALS['bst_toc_items'] = $items; // Also read by the default sidebar's "On this page" list.
 		if ( count( $items ) < max( 1, (int) $min ) ) {
 			return $content;
 		}

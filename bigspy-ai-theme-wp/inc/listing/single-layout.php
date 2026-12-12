@@ -34,6 +34,27 @@ add_filter(
 	99
 );
 
+/**
+ * The directory layout prints no product gallery or add-to-cart form, so WooCommerce's gallery,
+ * zoom, lightbox and single-product scripts only cost load time there (about 7 files).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() || ! bst_feature_get( 'listing', 'single_layout', 1 ) ) {
+			return;
+		}
+		$handles = apply_filters( 'bst_listing_dequeue_assets', array( 'wc-single-product', 'zoom', 'wc-zoom', 'flexslider', 'wc-flexslider', 'photoswipe', 'wc-photoswipe', 'photoswipe-ui-default', 'wc-photoswipe-ui-default' ) );
+		foreach ( $handles as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+		foreach ( array( 'photoswipe', 'photoswipe-default-skin', 'woocommerce_prettyPhoto_css' ) as $handle ) {
+			wp_dequeue_style( $handle );
+		}
+	},
+	100
+);
+
 add_filter(
 	'bst_defaults',
 	function ( $defaults ) {

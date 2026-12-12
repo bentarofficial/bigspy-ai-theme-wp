@@ -179,7 +179,7 @@ function bst_sponsored_pool_html() {
 		},
 		$items
 	);
-	wp_enqueue_script( 'bst-sponsored', BST_URI . '/assets/js/sponsored.js', array(), bst_asset_version( 'assets/js/sponsored.js' ), true );
+	wp_enqueue_script( 'bst-sponsored', BST_URI . '/assets/js/sponsored.js', array(), bst_asset_version( 'assets/js/sponsored.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	return '<script type="application/json" data-bst-sponsored-pool>' . wp_json_encode( $data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }
 
