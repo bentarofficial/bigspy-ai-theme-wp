@@ -222,6 +222,7 @@ function bst_breadcrumbs() {
 		$items[] = $crumb[0] ? '<a href="' . esc_url( $crumb[0] ) . '">' . esc_html( $crumb[1] ) . '</a>' : '<span aria-current="page">' . esc_html( $crumb[1] ) . '</span>';
 	}
 	echo '<nav class="bs-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'bigspy-ai-theme-wp' ) . '">' . implode( '<span class="bs-breadcrumbs__sep" aria-hidden="true">' . esc_html( bst_breadcrumb_sep() ) . '</span>', $items ) . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo function_exists( 'bst_breadcrumb_schema' ) ? bst_breadcrumb_schema( $crumbs ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON built with wp_json_encode().
 }
 
 /**
@@ -234,6 +235,13 @@ function bst_post_meta( $parts = array( 'date', 'author', 'comments' ) ) {
 			case 'date':
 				$out[] = '<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 				break;
+			case 'updated':
+				// Only when the post really changed later: a visible, dated freshness signal for readers and search.
+				if ( get_the_modified_date( 'Y-m-d' ) > get_the_date( 'Y-m-d' ) ) {
+					/* translators: %s: date the post was last updated */
+					$out[] = '<span class="bs-meta__updated">' . sprintf( esc_html__( 'Updated %s', 'bigspy-ai-theme-wp' ), '<time datetime="' . esc_attr( get_the_modified_date( DATE_W3C ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>' ) . '</span>';
+				}
+				break;
 			case 'author':
 				$out[] = '<span class="bs-meta__author">' . esc_html( get_the_author() ) . '</span>';
 				break;
@@ -244,7 +252,8 @@ function bst_post_meta( $parts = array( 'date', 'author', 'comments' ) ) {
 				}
 				break;
 			case 'readtime':
-				$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', get_the_ID() ) ) );
+				// Split on spaces, not str_word_count(), which only counts ASCII letters and miscounts Vietnamese and other languages.
+				$words = count( preg_split( '/\s+/u', trim( wp_strip_all_tags( (string) get_post_field( 'post_content', get_the_ID() ) ) ), -1, PREG_SPLIT_NO_EMPTY ) );
 				/* translators: %s: minutes */
 				$out[] = '<span class="bs-meta__time">' . esc_html( sprintf( __( '%s min read', 'bigspy-ai-theme-wp' ), max( 1, (int) ceil( $words / 220 ) ) ) ) . '</span>';
 				break;

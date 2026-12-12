@@ -1,9 +1,12 @@
 <?php
 /**
  * Public AI profile: tells any AI tool or coding agent that visits the site how to build pages
- * with this theme. Served as /llms.txt, as JSON at /wp-json/bigspy/v1/ai-profile, and linked
- * from <head>. Same source as AI Designer (ai-designer/knowledge), so both stay in step.
+ * with this theme. Served as /bigspy-ai-profile.txt, as JSON at /wp-json/bigspy/v1/ai-profile, and
+ * linked from <head>. Same source as AI Designer (ai-designer/knowledge), so both stay in step.
  * Turn off with add_filter( 'bst_ai_profile_enabled', '__return_false' ).
+ *
+ * /llms.txt belongs to the site's content, not to the theme: the theme only serves a content
+ * llms.txt (inc/llms-txt.php) when no SEO plugin provides one.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -110,16 +113,16 @@ add_action(
 	}
 );
 
-/** /llms.txt without rewrite rules; a real llms.txt file on the server still wins. */
+/** Path of the builder profile as plain text, relative to the site root. */
+function bst_ai_profile_path() {
+	return 'bigspy-ai-profile.txt';
+}
+
+/** /bigspy-ai-profile.txt without rewrite rules; a real file on the server still wins. */
 add_action(
 	'parse_request',
 	function () {
-		if ( ! bst_ai_profile_enabled() || empty( $_SERVER['REQUEST_URI'] ) ) {
-			return;
-		}
-		$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$base = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
-		if ( $base . '/llms.txt' !== $path ) {
+		if ( ! bst_ai_profile_enabled() || bst_request_path() !== bst_ai_profile_path() ) {
 			return;
 		}
 		status_header( 200 );
@@ -135,7 +138,7 @@ add_action(
 	'wp_head',
 	function () {
 		if ( bst_ai_profile_enabled() ) {
-			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( home_url( '/llms.txt' ) ) . "\" />\n";
+			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( home_url( '/' . bst_ai_profile_path() ) ) . "\" />\n";
 		}
 	},
 	2

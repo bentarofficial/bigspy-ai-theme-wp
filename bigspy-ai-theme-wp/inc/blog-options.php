@@ -12,6 +12,7 @@ function bst_blog_meta_parts() {
 	return array(
 		'category' => __( 'Category', 'bigspy-ai-theme-wp' ),
 		'date'     => __( 'Date', 'bigspy-ai-theme-wp' ),
+		'updated'  => __( 'Last updated date', 'bigspy-ai-theme-wp' ),
 		'author'   => __( 'Author', 'bigspy-ai-theme-wp' ),
 		'readtime' => __( 'Reading time', 'bigspy-ai-theme-wp' ),
 		'comments' => __( 'Comments', 'bigspy-ai-theme-wp' ),
@@ -35,6 +36,7 @@ add_filter(
 				'blog_more_style'       => 'link',
 				'blog_meta_category'    => true,
 				'blog_meta_date'        => true,
+				'blog_meta_updated'     => false,
 				'blog_meta_author'      => false,
 				'blog_meta_readtime'    => false,
 				'blog_meta_comments'    => false,
@@ -44,6 +46,7 @@ add_filter(
 				'single_image_ratio'    => 'auto',
 				'single_meta_category'  => true,
 				'single_meta_date'      => true,
+				'single_meta_updated'   => true,
 				'single_meta_author'    => true,
 				'single_meta_readtime'  => false,
 				'single_meta_comments'  => true,
