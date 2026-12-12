@@ -4,6 +4,8 @@
  * with this theme. Served as /llms.txt, as JSON at /wp-json/bigspy/v1/ai-profile, and linked
  * from <head>. Same source as AI Designer (ai-designer/knowledge), so both stay in step.
  * Turn off with add_filter( 'bst_ai_profile_enabled', '__return_false' ).
+ * /llms.txt follows Customizer > Advanced > SEO & AI (inc/seo-ai.php): by default it describes the
+ * site itself (summary, key pages, latest posts) and links this guide; "theme" serves the guide.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -114,7 +116,14 @@ add_action(
 add_action(
 	'parse_request',
 	function () {
-		if ( ! bst_ai_profile_enabled() || empty( $_SERVER['REQUEST_URI'] ) ) {
+		if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+			return;
+		}
+		$mode = function_exists( 'bst_llms_mode' ) ? bst_llms_mode() : 'theme';
+		if ( 'off' === $mode || ! bst_ai_profile_enabled() ) {
+			return;
+		}
+		if ( function_exists( 'bst_llms_handled_elsewhere' ) && bst_llms_handled_elsewhere() ) {
 			return;
 		}
 		$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -125,7 +134,7 @@ add_action(
 		status_header( 200 );
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
-		echo bst_ai_profile_text(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo 'site' === $mode ? bst_llms_site_text() : bst_ai_profile_text(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		exit;
 	},
 	0
@@ -134,7 +143,8 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		if ( bst_ai_profile_enabled() ) {
+		$mode = function_exists( 'bst_llms_mode' ) ? bst_llms_mode() : 'theme';
+		if ( 'off' !== $mode && bst_ai_profile_enabled() ) {
 			echo '<link rel="help" type="text/plain" title="AI profile" href="' . esc_url( home_url( '/llms.txt' ) ) . "\" />\n";
 		}
 	},

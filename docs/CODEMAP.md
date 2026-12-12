@@ -39,6 +39,9 @@ Theme root: `bigspy-ai-theme-wp/`. Paths below are relative to it unless they st
 ## WooCommerce
 - `inc/woocommerce.php` (loaded only with WooCommerce), `inc/woocommerce-elements.php`, `inc/shop-options.php`, `inc/product-options.php`, `inc/quick-view.php`, `inc/variation-swatches.php`, `inc/checkout-extras.php`; template `woocommerce/content-product.php`; CSS `assets/css/woocommerce.css`; test `node tools/woo-check.cjs`.
 
+## SEO & AI
+- `inc/seo-ai.php`: Customizer → Advanced → SEO & AI (llms.txt summary/key pages, fallback schema), H1 fallback (`page_h1_fallback` in Page title & breadcrumbs), "Last updated" meta part. Schema stays off when an SEO plugin is detected (`bst_seo_plugin_active`). `/llms.txt` routing and the agent JSON profile: `inc/ai-profile.php`.
+
 ## Performance
 - `inc/performance.php`: per-page CSS, self-hosted fonts, generated CSS written to files in `uploads/bigspy/`.
 

@@ -74,6 +74,7 @@ $bst_includes = array(
 	'inc/ux-blocks.php',
 	'inc/features.php',
 	'inc/ai-profile.php',
+	'inc/seo-ai.php',
 
 	'inc/admin/dashboard.php',
 	'inc/admin/theme-panel.php',
