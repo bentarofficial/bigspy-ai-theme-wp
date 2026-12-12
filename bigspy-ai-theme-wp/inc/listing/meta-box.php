@@ -30,6 +30,7 @@ function bst_listing_meta_box( $post ) {
 	echo '<p class="description">' . esc_html__( 'Tick when the company paid for this listing or placement. The listing then shows a "Sponsored" label and a disclosure line.', 'bigspy-ai-theme-wp' ) . '</p>';
 	echo '<p><input type="text" class="widefat" name="_bigspy_sponsor_name" value="' . esc_attr( get_post_meta( $post->ID, '_bigspy_sponsor_name', true ) ) . '" placeholder="' . esc_attr__( 'Sponsor name (optional, defaults to the company name)', 'bigspy-ai-theme-wp' ) . '"></p>';
 	echo '<p><strong>' . esc_html__( 'Listing type', 'bigspy-ai-theme-wp' ) . '</strong><input type="text" class="widefat" name="_bigspy_listing_type" value="' . esc_attr( get_post_meta( $post->ID, '_bigspy_listing_type', true ) ) . '" placeholder="' . esc_attr__( 'AI Tool, Travel, Product, Service…', 'bigspy-ai-theme-wp' ) . '"></p>';
+	bst_listing_entity_fields_html( $post );
 	echo '<p><strong>' . esc_html__( 'Listing information', 'bigspy-ai-theme-wp' ) . '</strong> <span class="description">' . esc_html__( 'Any label and value. Empty rows are ignored.', 'bigspy-ai-theme-wp' ) . '</span></p>';
 	echo '<div data-bst-rows>';
 	foreach ( $attrs ? $attrs : array( array( 'label' => '', 'value' => '' ) ) as $attr ) {
@@ -41,11 +42,34 @@ function bst_listing_meta_box( $post ) {
 	echo "<script>(function(){var r=document.querySelector('[data-bst-rows]'),t=document.querySelector('[data-bst-tpl]');document.querySelector('[data-bst-add]').onclick=function(){r.appendChild(t.content.cloneNode(true))};r.onclick=function(e){var b=e.target.closest('[data-bst-del]');if(b){b.parentNode.remove()}}})();</script>";
 }
 
+/** The entity facts answer engines quote, edited here whether or not ACF holds the older fields. */
+function bst_listing_entity_fields() {
+	return array(
+		'headquarters'  => array( __( 'Headquarters', 'bigspy-ai-theme-wp' ), __( 'City, country', 'bigspy-ai-theme-wp' ) ),
+		'platforms'     => array( __( 'Platforms', 'bigspy-ai-theme-wp' ), __( 'Web, iOS, Android, Windows, macOS…', 'bigspy-ai-theme-wp' ) ),
+		'price_checked' => array( __( 'Price checked on', 'bigspy-ai-theme-wp' ), 'YYYY-MM' ),
+		'free_plan'     => array( __( 'Has a free plan', 'bigspy-ai-theme-wp' ), '' ),
+	);
+}
+
+function bst_listing_entity_fields_html( $post ) {
+	echo '<p><strong>' . esc_html__( 'Quick facts', 'bigspy-ai-theme-wp' ) . '</strong> <span class="description">' . esc_html__( 'Shown in the facts table and the schema, so search and AI answers can quote them. Pricing shows "as of" the month you checked it.', 'bigspy-ai-theme-wp' ) . '</span></p><div class="bst-lfacts">';
+	foreach ( bst_listing_entity_fields() as $key => $field ) {
+		$value = (string) get_post_meta( $post->ID, $key, true );
+		if ( 'free_plan' === $key ) {
+			echo '<label><input type="checkbox" name="bst_ef[free_plan]" value="1"' . checked( '' !== $value, true, false ) . '> ' . esc_html( $field[0] ) . '</label>';
+		} else {
+			echo '<label>' . esc_html( $field[0] ) . '<input type="text" class="widefat" name="bst_ef[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '" placeholder="' . esc_attr( $field[1] ) . '"></label>';
+		}
+	}
+	echo '</div><style>.bst-lfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 12px;align-items:end;margin:0 0 12px}</style>';
+}
+
 function bst_listing_fields_box( $post ) {
 	echo '<table class="form-table" role="presentation">';
 	foreach ( bst_listing_fields() as $key => $type ) {
-		if ( 'faq' === $key ) {
-			continue; // Edited in the "BIGSPY FAQ & FAQ Schema" box.
+		if ( 'faq' === $key || isset( bst_listing_entity_fields()[ $key ] ) ) {
+			continue; // Edited in the FAQ box or with the quick facts.
 		}
 		$value = get_post_meta( $post->ID, $key, true );
 		$name  = 'bst_lf[' . $key . ']';
@@ -100,11 +124,20 @@ function bst_listing_save( $post_id, $post_data ) {
 	} else {
 		delete_post_meta( $post_id, '_bigspy_dynamic_attributes' );
 	}
+	$facts = (array) wp_unslash( $post_data['bst_ef'] ?? array() );
+	foreach ( array_keys( bst_listing_entity_fields() ) as $key ) {
+		$clean = 'free_plan' === $key ? ( empty( $facts[ $key ] ) ? '' : '1' ) : sanitize_text_field( (string) ( $facts[ $key ] ?? '' ) );
+		if ( '' === $clean ) {
+			delete_post_meta( $post_id, $key );
+		} else {
+			update_post_meta( $post_id, $key, $clean );
+		}
+	}
 	if ( isset( $post_data['bst_lf'] ) && is_array( $post_data['bst_lf'] ) ) {
 		$fields = wp_unslash( $post_data['bst_lf'] );
 		foreach ( bst_listing_fields() as $key => $type ) {
-			if ( 'faq' === $key ) {
-				continue; // Saved by the FAQ box.
+			if ( 'faq' === $key || isset( bst_listing_entity_fields()[ $key ] ) ) {
+				continue; // Saved by the FAQ box or with the quick facts.
 			}
 			$raw = $fields[ $key ] ?? '';
 			if ( 'bool' === $type ) {
@@ -193,4 +226,26 @@ add_action(
 		bst_listing_faq_save( $post_id, wp_unslash( $_POST['bigspy_listing_faq_schema_source'] ) ); // phpcs:ignore WordPress.Security.ValidationSanitization -- sanitized in bst_listing_faq_save().
 	},
 	30
+);
+
+// Quick facts are writable over the REST API, so content tools can fill them with the listing.
+add_action(
+	'init',
+	function () {
+		foreach ( array_keys( bst_listing_entity_fields() ) as $key ) {
+			register_post_meta(
+				'product',
+				$key,
+				array(
+					'type'              => 'string',
+					'single'            => true,
+					'show_in_rest'      => true,
+					'sanitize_callback' => 'sanitize_text_field',
+					'auth_callback'     => function () {
+						return current_user_can( 'edit_products' ) || current_user_can( 'edit_posts' );
+					},
+				)
+			);
+		}
+	}
 );
