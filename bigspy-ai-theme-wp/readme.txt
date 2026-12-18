@@ -15,6 +15,12 @@ See README.md in the source repository for the full feature list and the site-bu
 
 == Changelog ==
 
+= 1.116.0 =
+* Create a Web design studio draft with editable sections, original artwork and a built-in enquiry form.
+* Navigate between services, process, FAQ and contact on desktop and mobile before assigning a menu.
+* Keep block content intact when creating drafts and prevent forms from shrinking inside columns.
+* Improve blog cards, dropdowns, footer links, empty search results, 404 pages and mobile product buttons.
+
 = 1.114.3 =
 * Popups: long popups fit the phone screen and scroll inside, so the close button always stays visible.
 * Popups: pressing Back while another popup is open now shows the "about to leave" popup instead of leaving at once.

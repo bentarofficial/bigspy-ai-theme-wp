@@ -4,6 +4,12 @@
 
 ## Updates
 
+### 1.116.0 — Studio homepage and section navigation
+* Create a Web design studio draft with editable sections, original artwork and a built-in enquiry form.
+* Navigate between services, process, FAQ and contact on desktop and mobile before assigning a menu.
+* Keep block content intact when creating drafts and prevent forms from shrinking inside columns.
+* Improve blog cards, dropdowns, footer links, empty search results, 404 pages and mobile product buttons.
+
 Download the installable ZIP from [GitHub Releases](https://github.com/bentarofficial/bigspy-ai-theme-wp/releases/latest). The entries below summarize major changes; see individual releases for their assets and notes.
 
 ### 1.111.0: + on every block edge

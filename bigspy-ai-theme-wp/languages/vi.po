@@ -12342,3 +12342,21 @@ msgstr "Họ và tên"
 msgid "Project details"
 msgstr "Thông tin dự án"
 
+msgid "1.116.0 — Create an editable Web design studio draft in BIGSPY AI Studio. On pages with at least two supported sections, unassigned menus link to Services, How it works, FAQ and Contact in page order. Assigned menus take priority."
+msgstr "1.116.0 — Tạo bản nháp Studio thiết kế web trong BIGSPY AI Studio. Khi trang có ít nhất hai phần được hỗ trợ và chưa gán menu, theme tự tạo liên kết đến Dịch vụ, Quy trình, Câu hỏi thường gặp và Liên hệ theo thứ tự trên trang. Menu đã gán luôn được ưu tiên."
+
+msgid "How to publish your first homepage"
+msgstr "Cách đưa trang chủ đầu tiên lên website"
+
+msgid "Choose a design and name your draft. Your current homepage stays live."
+msgstr "Chọn mẫu và đặt tên bản nháp. Trang chủ hiện tại vẫn hoạt động."
+
+msgid "Edit the headline, image and services. Check the contact form recipient."
+msgstr "Sửa tiêu đề, hình ảnh và dịch vụ. Kiểm tra địa chỉ nhận thư của biểu mẫu."
+
+msgid "Preview on mobile, test the menu and publish when ready."
+msgstr "Xem thử trên điện thoại, kiểm tra menu rồi xuất bản khi đã sẵn sàng."
+
+msgid "In Settings → Reading, choose a static homepage and select your published page."
+msgstr "Vào Cài đặt → Đọc, chọn trang chủ tĩnh và chọn trang vừa xuất bản."
+

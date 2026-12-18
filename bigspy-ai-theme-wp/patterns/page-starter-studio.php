@@ -49,7 +49,7 @@ $bst_t = static function ( $text ) {
 <!-- /wp:bst/column -->
 <!-- /wp:bst/row -->
 <!-- /wp:bst/section -->
-<!-- wp:bst/section {"bgPreset":"gradient-soft"} -->
+<!-- wp:bst/section {"bgPreset":"gradient-soft","anchor":"process"} -->
 <!-- wp:bst/row {"gap":"large","verticalAlign":"center"} -->
 <!-- wp:bst/column {"spanDesktop":5,"spanTablet":12,"spanMobile":12} -->
 <!-- wp:bst/heading {"text":"<?php echo $bst_t( 'From a sketch to a live site' ); ?>","tag":"h2","size":40,"sizeTablet":34,"sizeMobile":28,"balance":true} /-->
@@ -65,7 +65,7 @@ $bst_t = static function ( $text ) {
 <!-- /wp:bst/column -->
 <!-- /wp:bst/row -->
 <!-- /wp:bst/section -->
-<!-- wp:bst/section -->
+<!-- wp:bst/section {"anchor":"faq"} -->
 <!-- wp:bst/row {"gap":"large","verticalAlign":"center"} -->
 <!-- wp:bst/column {"spanDesktop":5,"spanTablet":12,"spanMobile":12} -->
 <!-- wp:bst/heading {"text":"<?php echo $bst_t( 'Before we start' ); ?>","tag":"h2","size":40,"sizeTablet":34,"sizeMobile":28,"balance":true} /-->

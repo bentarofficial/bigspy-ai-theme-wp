@@ -2,6 +2,22 @@
 
 [← Overview](../README.md) · [AI Designer](README-AI-DESIGNER.md) · [Updates](README-UPDATES.md)
 
+## Build your first homepage
+
+1. After [installing the theme](#installation), go to **Appearance → BIGSPY AI Studio**. Choose **Web design studio**, enter a page name and select **Create draft and open editor**. Your current homepage stays live.
+2. Open **List View**. Select the first Heading to replace the headline, then select the Image to replace the illustration. Edit the three service cards and the FAQ answers.
+3. In the last section, select **Form** and review the recipient and required fields. Keep the section anchor **contact** so the enquiry button still works.
+4. Preview on desktop and mobile. Open the mobile menu, follow each link and expand an FAQ answer. If you assign a menu under **Appearance → Menus**, it replaces the automatic section links.
+5. Publish when ready. Under **Settings → Reading**, select **A static page**, choose the published page as your homepage and save. Send one test enquiry and verify delivery.
+
+### If something looks wrong
+
+- **Two page titles** — Select the **Full width** template and keep one H1 in the first section.
+- **Missing section link** — Check the Section anchor in the editor. Automatic menus need two or more of `services`, `process`, `faq` and `contact` on top-level Section blocks.
+- **Wrong header or footer** — Check the active template and the [Customizer settings](#using-the-theme) before editing the page content.
+
+Which step was missing? [Suggest a documentation fix](https://github.com/bentarofficial/bigspy-ai-theme-wp/issues/new) with the step number and your WordPress version. Omit private site details.
+
 ## Requirements
 
 - WordPress 6.5 or later, PHP 7.4 or later.

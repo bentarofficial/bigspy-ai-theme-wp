@@ -268,3 +268,24 @@
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
+
+.bst-studio-guide {
+	box-sizing: border-box;
+	max-width: 1120px;
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	background: #fff;
+	border: 1px solid #dce3ec;
+	border-radius: 12px;
+}
+
+.bst-studio-guide summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: #155671;
+}
+
+.bst-studio-guide ol {
+	margin-block: 14px 0;
+	line-height: 1.65;
+}

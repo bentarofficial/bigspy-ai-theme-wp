@@ -14393,3 +14393,21 @@ msgstr ""
 msgid "Project details"
 msgstr ""
 
+msgid "1.116.0 — Create an editable Web design studio draft in BIGSPY AI Studio. On pages with at least two supported sections, unassigned menus link to Services, How it works, FAQ and Contact in page order. Assigned menus take priority."
+msgstr ""
+
+msgid "How to publish your first homepage"
+msgstr ""
+
+msgid "Choose a design and name your draft. Your current homepage stays live."
+msgstr ""
+
+msgid "Edit the headline, image and services. Check the contact form recipient."
+msgstr ""
+
+msgid "Preview on mobile, test the menu and publish when ready."
+msgstr ""
+
+msgid "In Settings → Reading, choose a static homepage and select your published page."
+msgstr ""
+

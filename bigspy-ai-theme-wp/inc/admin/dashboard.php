@@ -178,6 +178,16 @@ function bst_dashboard_page() {
 			<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=page' ) ); ?>"><?php esc_html_e( 'Build from scratch', 'bigspy-ai-theme-wp' ); ?></a>
 		</section>
 
+		<details class="bst-studio-guide">
+			<summary><?php esc_html_e( 'How to publish your first homepage', 'bigspy-ai-theme-wp' ); ?></summary>
+			<ol>
+				<li><?php esc_html_e( 'Choose a design and name your draft. Your current homepage stays live.', 'bigspy-ai-theme-wp' ); ?></li>
+				<li><?php esc_html_e( 'Edit the headline, image and services. Check the contact form recipient.', 'bigspy-ai-theme-wp' ); ?></li>
+				<li><?php esc_html_e( 'Preview on mobile, test the menu and publish when ready.', 'bigspy-ai-theme-wp' ); ?></li>
+				<li><?php esc_html_e( 'In Settings → Reading, choose a static homepage and select your published page.', 'bigspy-ai-theme-wp' ); ?></li>
+			</ol>
+		</details>
+
 		<div class="bst-studio-grid">
 			<?php
 			$studio_cards = array(

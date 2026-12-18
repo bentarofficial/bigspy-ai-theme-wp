@@ -114,6 +114,51 @@ function bst_header_row_html( $device, $row, $zones ) {
 	return $out;
 }
 
+/** Collect only known, top-level destinations in their current page order. */
+function bst_header_page_sections() {
+	static $pages = array();
+	$page = get_queried_object();
+	if ( ! is_page() || ! ( $page instanceof WP_Post ) || post_password_required( $page ) ) {
+		return array();
+	}
+	if ( isset( $pages[ $page->ID ] ) ) {
+		return $pages[ $page->ID ];
+	}
+	$links = array();
+	if ( has_block( 'bst/section', $page ) ) {
+		$labels = array(
+			'services' => __( 'Services', 'bigspy-ai-theme-wp' ),
+			'process'  => __( 'How it works', 'bigspy-ai-theme-wp' ),
+			'faq'      => __( 'FAQ', 'bigspy-ai-theme-wp' ),
+			'contact'  => __( 'Contact', 'bigspy-ai-theme-wp' ),
+		);
+		foreach ( parse_blocks( $page->post_content ) as $block ) {
+			$id = $block['attrs']['anchor'] ?? '';
+			if ( 'bst/section' === $block['blockName'] && is_string( $id ) && isset( $labels[ $id ] ) ) {
+				$links[ $id ] = $labels[ $id ];
+			}
+		}
+	}
+	$pages[ $page->ID ] = $links;
+	return $links;
+}
+
+/** Short one-page menu for sites that have not assigned a menu yet. */
+function bst_header_section_nav( $mobile = false ) {
+	$links = bst_header_page_sections();
+	if ( count( $links ) < 2 ) {
+		return '';
+	}
+	$nav   = $mobile ? 'bs-offcanvas__nav' : 'bs-nav bs-nav--primary';
+	$list  = $mobile ? 'bs-offcanvas-menu' : 'bs-menu bs-menu--underline';
+	$label = $mobile ? __( 'Mobile menu', 'bigspy-ai-theme-wp' ) : __( 'Main menu', 'bigspy-ai-theme-wp' );
+	$html  = '<nav class="' . esc_attr( $nav ) . '" aria-label="' . esc_attr( $label ) . '"><ul class="' . esc_attr( $list ) . '">';
+	foreach ( $links as $id => $text ) {
+		$html .= '<li class="menu-item"><a href="#' . esc_attr( $id ) . '">' . esc_html( $text ) . '</a></li>';
+	}
+	return $html . '</ul></nav>';
+}
+
 /**
  * Markup for a single header element, or '' if it has nothing to show.
  */
@@ -134,7 +179,10 @@ function bst_header_element( $element, $device ) {
 				$html       = '<nav class="bs-nav bs-nav--' . esc_attr( $location ) . '" aria-label="' . esc_attr( 'nav' === $element ? __( 'Main menu', 'bigspy-ai-theme-wp' ) : __( 'Top bar menu', 'bigspy-ai-theme-wp' ) ) . '">'
 					. wp_nav_menu( array( 'theme_location' => $location, 'container' => false, 'menu_class' => $menu_class, 'depth' => 3, 'fallback_cb' => false, 'echo' => false ) )
 					. '</nav>';
-			} elseif ( 'nav' === $element && current_user_can( 'edit_theme_options' ) ) {
+			} elseif ( 'nav' === $element ) {
+				$html = bst_header_section_nav();
+			}
+			if ( 'nav' === $element && '' === $html && current_user_can( 'edit_theme_options' ) ) {
 				$html = '<a class="bs-header-hint" href="' . esc_url( admin_url( 'nav-menus.php' ) ) . '">' . esc_html__( 'Assign a menu to “Main menu”', 'bigspy-ai-theme-wp' ) . '</a>';
 			}
 			break;
@@ -236,6 +284,9 @@ function bst_logo() {
 function bst_header_button( $prefix ) {
 	$text = trim( (string) bst_mod( $prefix . '_text' ) );
 	$url  = trim( (string) bst_mod( $prefix . '_url' ) );
+	if ( 'header_button_1' === $prefix && '#' === $url && false === get_theme_mod( 'header_button_1_text' ) && isset( bst_header_page_sections()['contact'] ) ) {
+		$url = '#contact';
+	}
 	if ( '' === $text || '' === $url ) {
 		return '';
 	}
@@ -392,6 +443,8 @@ function bst_render_offcanvas() {
 							'fallback_cb'    => false,
 						)
 					);
+				} else {
+					echo bst_header_section_nav( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by helper.
 				}
 				if ( has_nav_menu( 'secondary' ) ) {
 					wp_nav_menu( array( 'theme_location' => 'secondary', 'container' => false, 'menu_class' => 'bs-offcanvas-menu bs-offcanvas-menu--secondary', 'depth' => 1, 'fallback_cb' => false ) );

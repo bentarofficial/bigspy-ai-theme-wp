@@ -17,7 +17,7 @@ It can:
 - Create and edit menus, set the logo, change theme colors, fonts, header layout and additional CSS.
 - Build reusable UX Blocks and Theme Builder layouts, assign published footer sources, configure whitelisted reading settings and request SEO/plugin approvals.
 - Generate images with **ImageGen**, optimize them and fill in title, alt text, caption and description for SEO.
-- Undo everything a task changed with **Undo task**.
+- **Undo task** restores saved edits and moves newly created content to the trash. API charges, generated media and installed plugin files remain. Keep original images before optimization because Undo cannot restore the original files.
 
 AI Designer uses three server-enforced permission levels:
 
@@ -96,7 +96,7 @@ Example first prompt:
 #### Review and undo
 
 - Check the page before publishing.
-- **Undo task** restores everything the task edited (pages, menus, header, logo, colors, CSS, settings) and moves pages, posts and products it created to the trash. Generated images stay in the Media Library.
+- **Undo task** restores saved changes (pages, menus, header, logo, colors, CSS, settings) and moves pages, posts and products it created to the trash. Generated images stay in the Media Library. API charges remain, and optimized images require your own backups.
 - Each task keeps its chat history. Come back later to ask for more changes in the same task, or **Rename** / **Delete task** it. Deleting a task keeps the pages, posts and products it created.
 
 ### Settings maintenance
