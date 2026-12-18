@@ -12240,3 +12240,105 @@ msgstr "1.109.0: Thêm khối từ bảng Cấu trúc nội dung nhanh hơn. Sau
 msgid "1.108.0: Forms can quote prices by route, zone and distance, and typing Vietnamese works smoothly in the editor. In the Form block use tier() in a price formula for price bands, start from the new Car booking by route or Delivery by zone and weight templates, turn on Search box for a Dropdown so visitors can type to filter it, and add a Distance (km) field that measures the trip between two address fields with your own free Photon and OSRM servers. Contact Form 7 and other built-in forms line up neatly with matching field heights, choices and button colors. Typing accented letters with Unikey or EVKey (Telex, VNI) in Text blocks no longer jumps to another block, and Undo now shows up while you are still typing in the box."
 msgstr "1.108.0: Form tính giá theo tuyến, khu vực và quãng đường, gõ tiếng Việt mượt trong trình soạn thảo. Trong khối Form dùng tier() trong công thức để tính giá theo bậc, bắt đầu từ mẫu Đặt xe theo tuyến hoặc Giao hàng theo khu vực và cân nặng, bật Ô tìm kiếm cho Dropdown để khách gõ lọc lựa chọn, và thêm trường Quãng đường (km) đo đường đi giữa hai ô địa chỉ bằng máy chủ Photon và OSRM miễn phí của chính bạn. Form Contact Form 7 và các form có sẵn thẳng hàng, ô nhập, lựa chọn và màu nút đồng đều. Gõ chữ có dấu bằng Unikey hoặc EVKey (Telex, VNI) trong khối Text không còn nhảy sang khối khác, và Hoàn tác hiện ngay khi bạn vẫn đang gõ trong ô."
 
+msgid "Web design studio"
+msgstr "Studio thiết kế web"
+
+msgid "A studio homepage with services, a project walkthrough, FAQs and a built-in enquiry form."
+msgstr "Trang chủ studio với dịch vụ, quy trình thực hiện, câu hỏi thường gặp và biểu mẫu liên hệ tích hợp."
+
+msgid "Design studio  /  WordPress"
+msgstr "Studio thiết kế  /  WordPress"
+
+msgid "A website your team can run."
+msgstr "Website do chính đội ngũ của bạn làm chủ."
+
+msgid "We build WordPress sites for small businesses. Update a service, publish a story or launch a product without waiting for a developer."
+msgstr "Chúng tôi thiết kế website WordPress cho doanh nghiệp nhỏ. Bạn có thể tự cập nhật dịch vụ, đăng bài và ra mắt sản phẩm mới."
+
+msgid "Discuss a project"
+msgstr "Trao đổi dự án"
+
+msgid "Explore our services"
+msgstr "Xem dịch vụ"
+
+msgid "A travel website on desktop and mobile"
+msgstr "Giao diện trang du lịch trên máy tính và điện thoại"
+
+msgid "What are you building?"
+msgstr "Bạn muốn xây dựng website nào?"
+
+msgid "Service website"
+msgstr "Website dịch vụ"
+
+msgid "Give each service its own page with examples, pricing and a clear path to request a quote."
+msgstr "Mỗi dịch vụ có trang riêng kèm dự án mẫu, bảng giá và biểu mẫu nhận báo giá."
+
+msgid "Help customers compare options, choose a variant and check out on their phones."
+msgstr "Khách hàng có thể so sánh sản phẩm, chọn phiên bản và thanh toán ngay trên điện thoại."
+
+msgid "Site redesign"
+msgstr "Thiết kế lại website"
+
+msgid "Keep valuable articles and existing URLs while simplifying navigation and page layouts."
+msgstr "Giữ lại bài viết và đường dẫn hiện có, đồng thời sắp xếp lại menu và bố cục cho dễ tìm kiếm."
+
+msgid "From a sketch to a live site"
+msgstr "Từ bản phác thảo đến ngày ra mắt"
+
+msgid "Take a travel site as an example. A visitor wants to find a route, check dates and ask about a trip. We build around those three tasks."
+msgstr "Ví dụ với trang du lịch, khách cần tìm hành trình, xem ngày khởi hành và hỏi về chuyến đi. Ba việc đó định hình cách chúng tôi thiết kế."
+
+msgid "Map the journey"
+msgstr "Vẽ sơ đồ trang"
+
+msgid "We group trips by destination and put dates, prices and availability together."
+msgstr "Chúng tôi nhóm chuyến đi theo điểm đến và đặt lịch trình, giá cùng số chỗ còn lại cạnh nhau."
+
+msgid "Test the prototype"
+msgstr "Thử bản mẫu"
+
+msgid "You try the trip finder and enquiry form on your phone before we build the remaining pages."
+msgstr "Bạn thử tìm chuyến đi và gửi yêu cầu trên điện thoại trước khi chúng tôi xây dựng các trang còn lại."
+
+msgid "Hand over the controls"
+msgstr "Bàn giao và hướng dẫn"
+
+msgid "Together we publish a new itinerary, change a departure date and check where enquiries arrive."
+msgstr "Hai bên cùng đăng hành trình mới, đổi ngày khởi hành và kiểm tra nơi nhận yêu cầu của khách."
+
+msgid "Before we start"
+msgstr "Trước khi bắt đầu"
+
+msgid "What should I prepare?"
+msgstr "Tôi cần chuẩn bị gì?"
+
+msgid "Send your logo, a list of services and one example of a site you like. We can plan missing content together."
+msgstr "Hãy gửi logo, danh sách dịch vụ và một website bạn thích. Chúng ta sẽ cùng lên kế hoạch cho nội dung còn thiếu."
+
+msgid "Can I keep my domain?"
+msgstr "Tôi có thể giữ tên miền cũ không?"
+
+msgid "Yes. We prepare the new site separately and switch the domain after you approve the preview."
+msgstr "Có. Chúng tôi dựng trang mới ở môi trường riêng và chuyển tên miền sau khi bạn duyệt bản xem trước."
+
+msgid "How is the quote calculated?"
+msgstr "Chi phí được tính thế nào?"
+
+msgid "We list the page templates, integrations and content migration work separately so you can decide what to launch first."
+msgstr "Báo giá tách riêng các mẫu trang, phần tích hợp và công việc chuyển nội dung để bạn chọn hạng mục ưu tiên."
+
+msgid "Tell us about your project"
+msgstr "Chia sẻ về dự án của bạn"
+
+msgid "What should visitors be able to do on your site? Include a link to your current website if you have one."
+msgstr "Bạn muốn khách truy cập làm được gì trên trang? Nếu đã có website, hãy gửi kèm đường dẫn."
+
+msgid "Send project details"
+msgstr "Gửi thông tin dự án"
+
+msgid "Your name"
+msgstr "Họ và tên"
+
+msgid "Project details"
+msgstr "Thông tin dự án"
+

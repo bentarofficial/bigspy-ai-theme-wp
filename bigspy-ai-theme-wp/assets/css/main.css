@@ -641,8 +641,8 @@ body.bs-layout-boxed {
 	background: #fff;
 	color: var(--bs-text);
 	list-style: none;
-	border-radius: 8px;
-	box-shadow: 0 12px 40px rgba(15, 23, 42, .14);
+	border-radius: 14px;
+	box-shadow: 0 0 0 1px rgb(15 23 42 / 6%), 0 16px 42px rgb(15 23 42 / 14%);
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(8px);
@@ -663,13 +663,17 @@ body.bs-layout-boxed {
 
 .bs-menu .sub-menu a {
 	display: block;
-	padding: 8px 18px;
+	margin-inline: 6px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	overflow-wrap: anywhere;
 	color: var(--bs-text) !important;
 	font-size: .95em;
 	font-weight: 500;
 	text-transform: none;
 }
 
+.bs-menu .sub-menu a:focus-visible,
 .bs-menu .sub-menu a:hover,
 .bs-menu .sub-menu .current-menu-item > a {
 	background: var(--bs-light);
@@ -1341,6 +1345,8 @@ a.page-numbers:hover {
 }
 
 .bs-entry__title {
+	text-wrap: balance;
+	overflow-wrap: anywhere;
 	margin-bottom: .35em;
 }
 
@@ -1793,9 +1799,11 @@ a.page-numbers:hover {
 /* ---------------------------------------------------------------- 404 & empty */
 .bs-404 {
 	max-width: 640px;
-	padding-top: 80px;
-	padding-bottom: 100px;
+	padding-top: clamp(40px, 8vw, 96px);
+	padding-bottom: clamp(48px, 9vw, 112px);
 	text-align: center;
+	text-wrap: balance;
+	background: radial-gradient(ellipse closest-side at 50% 35%, color-mix(in srgb, var(--bs-primary) 9%, transparent), transparent);
 }
 
 .bs-404__code {
@@ -1805,7 +1813,8 @@ a.page-numbers:hover {
 	font-size: clamp(80px, 18vw, 160px);
 	font-weight: 800;
 	line-height: 1;
-	opacity: .15;
+	letter-spacing: -.055em;
+	opacity: .8;
 }
 
 .bs-404 .bs-search-form {
@@ -1814,6 +1823,12 @@ a.page-numbers:hover {
 
 .bs-none {
 	max-width: 560px;
+	margin: 32px auto;
+	padding: clamp(20px, 4vw, 44px);
+	border: 1px solid var(--bs-border);
+	border-radius: 20px;
+	background: linear-gradient(145deg, color-mix(in srgb, var(--bs-primary) 7%, transparent), transparent);
+	text-align: center;
 }
 
 /* ---------------------------------------------------------------- Footer call-to-action band */
@@ -2624,4 +2639,62 @@ a.page-numbers:hover {
 .bs-posts--lay-grid > .bs-card--shadow:focus-within {
 	outline: 2px solid var(--bs-primary);
 	outline-offset: 3px;
+}
+
+/* Keep links usable in compact menus and long translated footers. */
+.bs-header .bs-menu a:focus-visible,
+.bs-footer a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.bs-footer-widgets .widget,
+.bs-footer-bottom__left,
+.bs-footer-bottom__right {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.bs-footer-bottom {
+	border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.bs-footer-menu a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+}
+
+.bs-footer-menu a:is(:hover, :focus-visible),
+.bs-footer .widget li a:is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-underline-offset: .25em;
+}
+
+@media (max-width: 549px) {
+	.bs-footer-menu {
+		justify-content: center;
+		gap: 0 16px;
+	}
+
+	.bs-footer-menu a,
+	.bs-footer .widget_nav_menu a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bs-menu .sub-menu,
+	.bs-menu--underline > li > a::before,
+	.bs-posts--lay-grid > .bs-card.bs-card--shadow,
+	.bs-posts--lay-grid > .bs-card--shadow .bs-card__media img {
+		transition: none;
+	}
+}
+
+/* A column is a flex container. Auto margins otherwise shrink the form to its minimum content width. */
+.bs-form.wp-block-bst-form {
+	width: 100%;
 }

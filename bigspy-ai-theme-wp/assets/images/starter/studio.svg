@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffad85"/><stop offset="1" stop-color="#ffe8ad"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#77d5bd"/><stop offset="1" stop-color="#13757b"/></linearGradient>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#d7f4ff" opacity=".25"/></pattern>
+  <clipPath id="frame"><rect width="456" height="240" rx="12"/></clipPath>
+  <g id="land" clip-path="url(#frame)">
+   <rect width="456" height="240" fill="url(#sky)"/>
+   <circle cx="276" cy="85" r="48" fill="#fff4cf"/>
+   <path fill="#c5786b" d="M0 75L85 51 159 110 192 93 256 132 340 86 369 97 456 53V160H0"/>
+   <path fill="#575b69" d="M0 48L49 79 109 86 142 120 231 145 294 128 332 126 391 78 456 75V178H0"/>
+   <path fill="url(#sea)" d="M0 143H456V240H0z"/>
+   <path stroke="#fff4cf" opacity=".8" stroke-linecap="round" stroke-width="2" d="M248 149h55m-44 5h31m-38 7h46m-24 8h15m-39 9h28m-9 8h19m-95 5h26m-75-24h40m137 18h26"/>
+   <path fill="#163946" d="M0 88l54 22 25 37 64 10 51 23-77 5-52 46H0M456 100l-51 21-16 25-71 17 71 5 67 39"/>
+   <path fill="#0b2737" d="M0 161l95 29 41 27 93 23H0m456-75-64 31-37 4-50 40h151"/>
+   <path fill="none" stroke="#533f47" stroke-width="2" d="M154 48q8-2 13 6 4-9 13-9m6-14q6-1 9 5 4-7 11-7"/>
+   <path fill="#fffbe4" d="M227 165v28h-15zm3 9v19h10z"/><path fill="#0d3642" d="M208 195h37l-5 5h-26z"/>
+  </g>
+  <clipPath id="phone"><rect width="138" height="208" rx="16"/></clipPath>
+ </defs>
+ <rect width="640" height="480" fill="#17354a"/><rect width="640" height="480" fill="url(#dots)"/>
+ <circle cx="335" cy="235" r="212" fill="none" stroke="#76c8cc" stroke-opacity=".4"/>
+ <g transform="translate(38 52)">
+  <rect y="12" width="492" height="356" rx="19" fill="#0a2032"/>
+  <rect width="492" height="356" rx="19" fill="#fffdf5"/>
+  <g fill="#204352"><path d="M20 36l12-20 12 20zm18 0 9-15 9 15z"/><rect x="65" y="23" width="58" height="7" rx="3"/>
+   <path stroke="#8b9b98" stroke-width="4" stroke-linecap="round" d="M239 26h36m20 0h36m20 0h32"/>
+   <rect x="410" y="15" width="64" height="22" rx="11"/>
+  </g>
+  <use href="#land" x="18" y="52"/>
+  <path stroke="#193a46" stroke-width="9" stroke-linecap="round" d="M25 315h160"/>
+  <path stroke="#9aafae" stroke-width="5" stroke-linecap="round" d="M23 334h248"/>
+ </g>
+ <g transform="translate(435 136)">
+  <rect x="-7" y="-7" width="170" height="311" rx="31" fill="#0b2130" stroke="#70969f" stroke-width="2"/>
+  <rect width="156" height="297" rx="24" fill="#fffdf5"/>
+  <rect x="56" y="7" width="44" height="7" rx="4" fill="#0b2130"/>
+  <g transform="translate(9 24)" clip-path="url(#phone)"><use href="#land" transform="translate(-139) scale(.88)"/></g>
+  <rect x="13" y="247" width="130" height="32" rx="16" fill="#12625b"/>
+  <path fill="none" stroke="#fff" stroke-width="2" d="M63 263h30m-7-7 7 7-7 7"/>
+ </g>
+</svg>

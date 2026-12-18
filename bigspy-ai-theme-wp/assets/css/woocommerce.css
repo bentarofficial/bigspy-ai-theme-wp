@@ -1424,3 +1424,59 @@ ul.products.bs-slider__track {
 		gap: 12px;
 	}
 }
+
+/* Product grids with narrow columns and translated labels. */
+ul.products li.bs-product {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.bs-product__price {
+	font-variant-numeric: tabular-nums;
+}
+
+.bs-product__price > * {
+	min-width: 0;
+	max-width: 100%;
+	white-space: normal;
+}
+
+.bs-product__price del {
+	opacity: .72;
+}
+
+.bs-product__body .bs-product__cat {
+	color: color-mix(in srgb, var(--bs-text) 82%, transparent) !important;
+}
+
+.bs-product__body .bs-product__cat:hover {
+	color: var(--bs-primary) !important;
+}
+
+.bs-product :is(a, button):focus-visible {
+	outline: 2px solid var(--bs-primary);
+	outline-offset: 2px;
+}
+
+@media (max-width: 549px), (hover: none) {
+	.woocommerce ul.products li.product .bs-product__actions .button,
+	.bs-product__actions .button {
+		min-height: 44px;
+		white-space: normal;
+		line-height: 1.35;
+		overflow-wrap: anywhere;
+	}
+
+	.bs-product-btn--hover .bs-product__actions {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	ul.products li.bs-product,
+	.bs-product .bs-product__img,
+	.bs-product-btn--hover .bs-product__actions {
+		transition: none;
+	}
+}

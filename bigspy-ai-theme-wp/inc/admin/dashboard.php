@@ -20,6 +20,9 @@ function bst_admin_menu() {
 }
 /** Mini page mockup for a starter card: browser bar, menu, hero, then services or products. */
 function bst_studio_mock( $kind ) {
+	if ( 'studio' === $kind ) {
+		return '<img src="' . esc_url( BST_URI . '/assets/images/starter/studio.svg' ) . '" alt="" width="640" height="480">';
+	}
 	$shop = 'shop' === $kind;
 	$e    = 'esc_html__';
 	$nav  = $shop
@@ -55,6 +58,11 @@ function bst_create_starter_page() {
 
 	$choice = isset( $_POST['bst_starter'] ) ? sanitize_key( wp_unslash( $_POST['bst_starter'] ) ) : '';
 	$starters = array(
+		'studio-home' => array(
+			'pattern' => 'bigspy-ai-theme-wp/page-starter-studio',
+			'title'   => __( 'Web design studio', 'bigspy-ai-theme-wp' ),
+			'woo'     => false,
+		),
 		'business-home' => array(
 			'pattern' => 'bigspy-ai-theme-wp/page-home',
 			'title'   => __( 'Business homepage', 'bigspy-ai-theme-wp' ),
@@ -84,7 +92,7 @@ function bst_create_starter_page() {
 			'post_type'    => 'page',
 			'post_status'  => 'draft',
 			'post_title'   => $title,
-			'post_content' => $pattern['content'],
+			'post_content' => wp_slash( $pattern['content'] ),
 			'meta_input'   => array( '_wp_page_template' => 'templates/full-width.php' ),
 		),
 		true
@@ -173,6 +181,11 @@ function bst_dashboard_page() {
 		<div class="bst-studio-grid">
 			<?php
 			$studio_cards = array(
+				'studio-home' => array(
+					'title'       => __( 'Web design studio', 'bigspy-ai-theme-wp' ),
+					'description' => __( 'A studio homepage with services, a project walkthrough, FAQs and a built-in enquiry form.', 'bigspy-ai-theme-wp' ),
+					'kind'        => 'studio',
+				),
 				'business-home' => array(
 					'title'       => __( 'Business or service website', 'bigspy-ai-theme-wp' ),
 					'description' => __( 'A complete homepage with an introduction, services, about section, testimonials, pricing, FAQ and contact.', 'bigspy-ai-theme-wp' ),
