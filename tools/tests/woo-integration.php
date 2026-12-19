@@ -147,6 +147,29 @@ try {
 	bst_test( 'https://alpha-writer.test/?ref=bs' === bigspy_listing_url( $a1 ) && bst_listing_has_affiliate( $a1 ), 'listing: external product URL is the listing link' );
 	wp_update_post( array( 'ID' => $a2, 'post_content' => '<h2>FAQ</h2><details><summary>Is it free?</summary><p>Yes.</p></details>' ) );
 	$faq_schema = bst_listing_faq_schema( $a2 );
+	$snippet = array( '@type' => 'Product', 'name' => 'Alpha' );
+	$graph = array(
+		'page'   => array( '@type' => array( 'ItemPage', 'FAQPage' ) ),
+		'bare'   => $snippet,
+		'mixed'  => array( '@type' => array( 'Product', 'Thing' ), 'name' => 'Alpha' ),
+		'priced' => $snippet + array( 'offers' => array( 'price' => '0' ) ),
+		'rated'  => $snippet + array( 'aggregateRating' => array( 'ratingValue' => 4 ) ),
+		'review' => $snippet + array( 'review' => array( 'reviewBody' => 'Useful' ) ),
+	);
+	bst_test( $graph === apply_filters( 'rank_math/json_ld', $graph ), 'listing: leave non-product pages alone' );
+	$saved_query = $GLOBALS['wp_query'];
+	$GLOBALS['wp_query'] = new WP_Query( array( 'p' => $a1, 'post_type' => 'product' ) );
+	$ld = apply_filters( 'rank_math/json_ld', $graph );
+	bst_test( ! isset( $ld['bare'] ) && 'SoftwareApplication' === ( $ld['bigspy_listing_software']['@type'] ?? '' ), 'listing: replace bare Product with software' );
+	bst_test( array( 'Thing' ) === $ld['mixed']['@type'] && 'Alpha' === $ld['mixed']['name'], 'listing: preserve other entity types' );
+	foreach ( array( 'page', 'priced', 'rated', 'review' ) as $key ) {
+		bst_test( $graph[ $key ] === $ld[ $key ], 'listing: preserve Rank Math ' . $key );
+	}
+	add_filter( 'bst_listing_drop_offerless_product', '__return_false' );
+	$kept = apply_filters( 'rank_math/json_ld', $graph );
+	remove_filter( 'bst_listing_drop_offerless_product', '__return_false' );
+	bst_test( $snippet === ( $kept['bare'] ?? null ), 'listing: allow Product cleanup opt-out' );
+	$GLOBALS['wp_query'] = $saved_query;
 	bst_test( 'FAQPage' === ( $faq_schema['@type'] ?? '' ) && 'Is it free?' === ( $faq_schema['mainEntity'][0]['name'] ?? '' ), 'listing: FAQPage schema from the FAQ in the description' );
 	update_post_meta( $a1, 'key_features', "Fast drafts\nSEO mode" );
 	update_post_meta( $a1, 'pros', 'Cheap' );

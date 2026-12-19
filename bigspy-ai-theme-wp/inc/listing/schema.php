@@ -194,8 +194,19 @@ add_filter(
 		}
 		$post_id = get_queried_object_id();
 		$present = array();
-		foreach ( $data as $node ) {
-			$present = array_merge( $present, is_array( $node ) && isset( $node['@type'] ) ? (array) $node['@type'] : array() );
+		$drop_product = apply_filters( 'bst_listing_drop_offerless_product', true, $post_id );
+		foreach ( $data as $key => $node ) {
+			$types = is_array( $node ) ? (array) ( $node['@type'] ?? array() ) : array();
+			// Preserve reviews, offers and any other types attached to the same entity.
+			if ( $drop_product && in_array( 'Product', $types, true ) && empty( $node['offers'] ) && empty( $node['review'] ) && empty( $node['aggregateRating'] ) ) {
+				$types = array_values( array_diff( $types, array( 'Product' ) ) );
+				if ( ! $types ) {
+					unset( $data[ $key ] );
+					continue;
+				}
+				$data[ $key ]['@type'] = $types;
+			}
+			$present = array_merge( $present, $types );
 		}
 		$faq = in_array( 'FAQPage', $present, true ) ? array() : bst_listing_faq_schema( $post_id );
 		if ( $faq ) {
