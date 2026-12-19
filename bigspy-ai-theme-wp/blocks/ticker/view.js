@@ -31,6 +31,8 @@
 					var clone = sequence.cloneNode(true);
 					clone.setAttribute('aria-hidden', 'true'); clone.setAttribute('inert', '');
 					clone.removeAttribute('id');
+					// main.js observes a snapshot of the originals. Later copies must start revealed.
+					clone.querySelectorAll('.bs-animate').forEach(function (el) { el.classList.add('is-visible'); });
 					clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
 					clone.querySelectorAll('a,button,input,select,textarea,[tabindex]').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
 					track.appendChild(clone);
