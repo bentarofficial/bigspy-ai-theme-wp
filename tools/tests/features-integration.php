@@ -970,7 +970,7 @@ foreach ( array( 'gtag_ga4', 'gtag_gtm', 'pixel_clarity', 'verify_google' ) as $
 // SEO fallback (no SEO plugin), llms.txt for the site, security options.
 $bst_cat  = wp_insert_term( 'SEO Topic', 'category' );
 $bst_cat  = is_wp_error( $bst_cat ) ? 1 : (int) $bst_cat['term_id'];
-$bst_seo  = wp_insert_post( array( 'post_title' => 'SEO Check Post', 'post_excerpt' => 'Short answer for search engines.', 'post_content' => 'Body text.', 'post_status' => 'publish', 'post_category' => array( $bst_cat ) ) );
+$bst_seo  = wp_insert_post( array( 'post_title' => 'SEO Check Post ' . $pass, 'post_excerpt' => 'Short answer for search engines.', 'post_content' => 'Body text.', 'post_status' => 'publish', 'post_category' => array( $bst_cat ) ) );
 $GLOBALS['wp_the_query'] = new WP_Query( array( 'p' => $bst_seo ) );
 $GLOBALS['wp_query']     = $GLOBALS['wp_the_query'];
 $GLOBALS['wp_query']->the_post();
@@ -1002,8 +1002,27 @@ bst_test( false === strpos( $bst_h, 'og:title' ) && false === strpos( $bst_h, '"
 wp_reset_postdata();
 $GLOBALS['wp_the_query'] = new WP_Query();
 $GLOBALS['wp_query']     = $GLOBALS['wp_the_query'];
+$bst_hidden = wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'Hidden SEO Page ' . $pass, 'post_status' => 'publish' ) );
+update_post_meta( $bst_hidden, '_yoast_wpseo_meta-robots-noindex', '1' );
+update_post_meta( $bst_seo, 'rank_math_robots', array( 'nofollow', 'noindex' ) );
+$bst_filtered = bst_ai_profile_text();
+bst_test( ! str_contains( $bst_filtered, 'Hidden SEO Page ' . $pass ) && ! str_contains( $bst_filtered, 'SEO Check Post ' . $pass ), 'llms.txt: excludes Yoast pages and Rank Math posts marked noindex' );
+update_post_meta( $bst_seo, 'rank_math_robots', array( 'nofollow' ) );
+update_post_meta( $bst_hidden, '_yoast_wpseo_meta-robots-noindex', '2' );
+add_filter( 'post_password_required', '__return_false' );
+wp_update_post( array( 'ID' => $bst_hidden, 'post_password' => 'fixture' ) );
+bst_test( ! str_contains( bst_ai_profile_text(), 'Hidden SEO Page ' . $pass ), 'llms.txt: unlocked password page stays hidden' );
+remove_filter( 'post_password_required', '__return_false' );
+wp_update_post( array( 'ID' => $bst_hidden, 'post_password' => '' ) );
+bst_test( str_contains( bst_ai_profile_text(), 'Hidden SEO Page ' . $pass ), 'llms.txt: visible page returns after unlocking publicly' );
+$bst_request = new WP();
+$bst_request->query_vars['llms_txt'] = 1;
+bst_test( bst_llms_enabled() && ! bst_llms_enabled( $bst_request ), 'llms.txt: yields to plugin route' );
+add_filter( 'pre_option_blog_public', '__return_zero' );
+bst_test( ! bst_llms_enabled() && bst_ai_profile_enabled(), 'llms.txt: respect indexing preference independently of JSON profile' );
+remove_filter( 'pre_option_blog_public', '__return_zero' );
 $bst_llms = bst_ai_profile_text();
-bst_test( false !== strpos( $bst_llms, '## Latest articles' ) && false !== strpos( $bst_llms, '[SEO Check Post](' ) && false !== strpos( $bst_llms, 'Short answer for search engines.' ) && false === strpos( $bst_llms, '## Rules' ) && false !== strpos( $bst_llms, 'ai-profile' ), 'llms.txt: describes the site, theme guide only linked' );
+bst_test( false !== strpos( $bst_llms, '## Latest articles' ) && false !== strpos( $bst_llms, '[SEO Check Post ' . $pass . '](' ) && false !== strpos( $bst_llms, 'Short answer for search engines.' ) && false === strpos( $bst_llms, '## Rules' ) && false !== strpos( $bst_llms, 'ai-profile' ), 'llms.txt: describes the site, theme guide only linked' );
 $bst_uid = get_current_user_id();
 wp_set_current_user( 0 );
 $bst_ep = array( '/wp/v2/users' => 1, '/wp/v2/posts' => 1 );

@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- llms.txt bỏ qua nội dung có mật khẩu hoặc đánh dấu noindex bởi Yoast và Rank Math, tôn trọng thiết lập lập chỉ mục và nhường cho plugin cung cấp tệp.
+
 - Accordion gộp câu hỏi trùng vào một FAQPage trên mỗi trang và ngừng xuất schema khi plugin SEO tiếp quản.
 - Mẫu danh bạ bỏ tài nguyên thư viện ảnh WooCommerce khi không dùng và trì hoãn chạy JavaScript xoay quảng cáo.
 
