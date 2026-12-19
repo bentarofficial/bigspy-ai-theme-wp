@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Every BIGSPY block must have an inserter preview drawing and a description.
+ * Every insertable BIGSPY block must have an inserter preview drawing and a description.
  * Run before a release: node tools/check-block-previews.js (exit code 1 lists what is missing).
  */
 'use strict';
@@ -14,10 +14,17 @@ const drawn = new Set([...js.matchAll(/^\t\t'?([a-z-]+)'?: function/gm)].map((m)
 // Blocks registered from block.json, plus the two registered in PHP.
 const blocks = fs.readdirSync(path.join(theme, 'blocks')).filter((d) => fs.existsSync(path.join(theme, 'blocks', d, 'block.json')));
 const problems = [];
+const hidden = new Set();
 for (const dir of blocks) {
 	const meta = JSON.parse(fs.readFileSync(path.join(theme, 'blocks', dir, 'block.json'), 'utf8'));
 	const key = meta.name.replace(/^(bst|bigspy)\//, '');
 	if (!drawn.has(key)) problems.push(`${meta.name}: no preview drawing in block-previews.js`);
+	// Legacy blocks still render existing content but are unavailable for new layouts.
+	if (meta.supports?.inserter === false) {
+		hidden.add(dir);
+		if (!meta.description?.trim()) problems.push(`${meta.name}: missing legacy description`);
+		continue;
+	}
 	if (!meta.description || meta.description.length < 60) problems.push(`${meta.name}: description missing or too short`);
 }
 for (const [key, file] of [['countdown', 'inc/countdown.php'], ['product-part', 'inc/product-design.php']]) {
@@ -31,7 +38,7 @@ const knowledge = fs.readdirSync(kdir).map((f) => fs.readFileSync(path.join(kdir
 // Child blocks are written by their parent block, so the AI never inserts them alone.
 const childOnly = new Set(['accordion-item', 'bento-cell', 'column', 'hover-reveal-item', 'hscroll-panel', 'stack-card', 'story-step', 'tab', 'ticker-slide', 'marquee-item']);
 for (const dir of blocks) {
-	if (childOnly.has(dir)) continue;
+	if (hidden.has(dir) || childOnly.has(dir)) continue;
 	const name = JSON.parse(fs.readFileSync(path.join(theme, 'blocks', dir, 'block.json'), 'utf8')).name;
 	const re = new RegExp('(^|[^a-z/-])' + name.replace(/[/-]/g, '\\$&') + '([^a-z-]|$)');
 	if (!re.test(knowledge)) problems.push(`${name}: missing from ai-designer/knowledge`);

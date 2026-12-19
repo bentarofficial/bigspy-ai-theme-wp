@@ -30,21 +30,27 @@ const html = `<body class="bs-animations bs-section-flow"><main class="bs-conten
 		const settle = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
 		const scroll = async y => { await page.evaluate(n => window.scrollTo({ top: n, behavior: 'instant' }), y); await settle(); };
 		await settle();
-		const dims = await page.evaluate(() => {
-			const holder = document.querySelector('.bs-hscroll-holder'), section = holder.firstElementChild;
-			return [holder.offsetTop - parseFloat(section.style.top), holder.offsetHeight - section.offsetHeight];
-		});
-		const [start, distance] = dims;
-		assert(distance > 300);
-		const position = () => page.locator('.bs-hscroll__track').evaluate(e => -new DOMMatrix(getComputedStyle(e).transform).m41);
-		const offsets = [];
-		for (const f of [0,.03,.5,.97,1,1.05,.5,0]) {
-			await scroll(start + distance * f);
-			offsets.push(await position());
-		}
-		assert(offsets[0] < 1 && offsets[1] < distance * .01);
-		assert(Math.abs(offsets[2] - distance / 2) < 2 && offsets[2] === offsets[6]);
-		assert(offsets[3] > distance * .99 && offsets[4] === offsets[5] && offsets[7] < 1);
+		const track = page.locator('.bs-hscroll__track');
+		const unpinned = async () => {
+			assert.equal(await page.locator('.bs-hscroll-holder, .bs-hscroll.is-pinned').count(), 0);
+			assert(await track.evaluate(el => el.tabIndex === 0 && el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === 'auto'));
+		};
+		await unpinned();
+		await scroll(await track.evaluate(el => el.getBoundingClientRect().top + scrollY - 100));
+		assert.equal(await track.evaluate(el => el.scrollLeft), 0);
+		const box = await track.boundingBox();
+		const left = () => track.evaluate(el => el.scrollLeft);
+		await page.mouse.move(box.x + box.width * .8, box.y + 60);
+		await page.mouse.down();
+		await page.mouse.move(box.x + box.width * .4, box.y + 60, { steps: 8 });
+		assert(await left() > box.width * .3);
+		await page.mouse.up();
+		await settle();
+		assert.equal(await page.locator('.bs-hscroll.is-dragging').count(), 0);
+		await scroll(0);
+		await scroll(await track.evaluate(el => el.getBoundingClientRect().top + scrollY));
+		assert(await left() > 0);
+		assert.equal(await track.evaluate(el => getComputedStyle(el).transform), 'none');
 		const heading = page.locator('.bs-heading');
 		const y = await heading.evaluate(el => el.getBoundingClientRect().top + scrollY - innerHeight);
 		await scroll(y + 12);
@@ -77,21 +83,23 @@ const html = `<body class="bs-animations bs-section-flow"><main class="bs-conten
 		await scroll(0);
 		await page.setViewportSize({ width: 390, height: 844 });
 		await settle();
-		assert.equal(await page.locator('.bs-hscroll.is-pinned').count(), 0);
-		assert(await page.locator('.bs-hscroll__track').evaluate(el => el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === 'auto'));
-		await page.locator('.bs-hscroll__track').evaluate(el => { el.scrollLeft = el.scrollWidth; });
+		await unpinned();
+		await track.evaluate(el => { el.scrollLeft = 0; });
 		await settle();
-		assert(await page.locator('.bs-hscroll__track').evaluate(el => el.scrollLeft > 0));
+		assert.equal(await left(), 0);
+		await track.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+		await settle();
+		assert(await left() > 0);
 		await page.setViewportSize({ width: 1366, height: 768 });
 		await settle();
-		assert.equal(await page.locator('.bs-hscroll.is-pinned').count(), 1);
+		await unpinned();
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await settle();
-		assert.equal(await page.locator('.bs-hscroll.is-pinned').count(), 0);
+		await unpinned();
 		assert.equal(await heading.evaluate(el => getComputedStyle(el).animationName), 'none');
 		assert.equal(await page.locator('.bs-zhero.is-enhanced').count(), 0);
 		assert.equal(await card.evaluate(el => getComputedStyle(el).position), 'relative');
 		assert.deepEqual(errors, []);
-		console.log('Scroll flow passed', { distance, offsets, opacity });
+		console.log('Scroll flow passed', { opacity });
 	} finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
