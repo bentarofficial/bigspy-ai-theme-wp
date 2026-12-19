@@ -20,7 +20,9 @@ const { chromium } = require('../lib/env.cjs').playwright();
 						['Go', 'More details'].map(label => '<' + tag + ' class="bs-btn ' + child + '">' + label + '</' + tag + '>').join('') + '</div>';
 					main.innerHTML = group('center stack-mobile') + group('right d-column t-left m-center') +
 						group('left t-column m-right') + group('center m-column', 'bs-btn--m-full') +
-						group('stretch m-column') + group('center d-column t-row') + group('stretch m-column', 'bs-btn--block bs-btn--m-auto');
+						group('stretch m-column') + group('center d-column t-row') + group('stretch m-column', 'bs-btn--block bs-btn--m-auto') +
+						group('center stack-mobile', 'bs-btn--self-right') + group('right d-column', 'bs-btn--self-left') +
+						group('left t-column', 'bs-btn--self-center') + group('right d-column m-row', 'bs-btn--self-left');
 				}, tag);
 				const groups = page.locator('.bs-buttons');
 				const boxes = await groups.evaluateAll(nodes => nodes.map(el => {
@@ -43,6 +45,11 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				check(2, mobile ? 'right' : tablet ? 'left' : 'row');
 				if (mobile) { check(3, 'full'); check(4, 'full'); check(6, 'left'); }
 				check(5, tablet ? 'row' : 'center');
+				check(7, mobile ? 'right' : 'row');
+				check(8, mobile ? 'left' : 'right');
+				check(9, mobile ? 'center' : tablet ? 'left' : 'row');
+				check(10, mobile ? 'row' : 'right');
+				assert.equal(await groups.nth(10).locator('.bs-btn').first().evaluate(el => getComputedStyle(el).alignSelf), 'auto');
 			}
 		}
 		console.log('Buttons layout OK');

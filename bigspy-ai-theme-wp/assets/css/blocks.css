@@ -1983,6 +1983,12 @@ p.bs-price {
 		justify-content: var(--bs-buttons-align, flex-start);
 		--bs-buttons-column-flex: initial;
 	}
+	.bs-btn--self-left { --bs-btn-self: flex-start; }
+	.bs-btn--self-center { --bs-btn-self: center; }
+	.bs-btn--self-right { --bs-btn-self: flex-end; }
+	:is(.bs-buttons--d-column:not(.bs-buttons--t-row), .bs-buttons--t-column, .bs-buttons--m-column, .bs-buttons--stack-mobile):not(.bs-buttons--m-row) > :is(.bs-btn--self-left, .bs-btn--self-center, .bs-btn--self-right) {
+		align-self: var(--bs-btn-self);
+	}
 	.bs-buttons--m-row.has-separator > * + *::before { top: 50%; right: 100%; bottom: auto; left: auto; width: max(var(--bs-buttons-gap, 12px), 3em); height: auto; line-height: inherit; transform: translateY(-50%); }
 	:is(.bs-buttons--m-column, .bs-buttons--stack-mobile).has-separator > * + *::before { top: auto; right: auto; bottom: 100%; left: 0; width: 100%; height: max(var(--bs-buttons-gap, 12px), 2.2em); line-height: max(var(--bs-buttons-gap, 12px), 2.2em); transform: none; }
 }

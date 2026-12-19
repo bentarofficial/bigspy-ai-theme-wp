@@ -2352,8 +2352,15 @@
 	register('button', function (props) {
 		var a = props.attributes;
 		var bind = B.binder(props);
+		var inButtons = useSelect(function (select) {
+			var editor = select('core/block-editor');
+			return editor.getBlockName(editor.getBlockRootClientId(props.clientId)) === 'bst/buttons';
+		}, [props.clientId]);
+		var T = 'bigspy-ai-theme-wp';
+		var inherit = { '': __('Default', T) };
+		var widths = Object.assign({}, inherit, { auto: __('Auto', T), full: __('Full width', T) });
 		var hasColors = a.bgColor || a.textColor || a.borderColor || a.hoverBg || a.hoverText || a.scheme || BTN_CUSTOM.indexOf(a.style) !== -1;
-		var cls = 'bs-btn bs-btn--' + a.style + (a.size !== 'md' ? ' bs-btn--' + a.size : '') + (a.fullWidth ? ' bs-btn--block' : '') + (hasColors ? ' has-custom-colors' : '') + (a.letterCase ? ' bs-btn--case-' + a.letterCase : '') + (a.scheme ? ' bs-btn--c-' + a.scheme : '') + (a.hoverEffect ? ' bs-btn--fx-' + a.hoverEffect : '') + (a.widthTablet ? ' bs-btn--t-' + a.widthTablet : '') + (a.widthMobile ? ' bs-btn--m-' + a.widthMobile : '') + (a.badge ? ' has-badge' : '');
+		var cls = 'bs-btn bs-btn--' + a.style + (a.size !== 'md' ? ' bs-btn--' + a.size : '') + (a.fullWidth ? ' bs-btn--block' : '') + (hasColors ? ' has-custom-colors' : '') + (a.letterCase ? ' bs-btn--case-' + a.letterCase : '') + (a.scheme ? ' bs-btn--c-' + a.scheme : '') + (a.hoverEffect ? ' bs-btn--fx-' + a.hoverEffect : '') + (a.widthTablet ? ' bs-btn--t-' + a.widthTablet : '') + (a.widthMobile ? ' bs-btn--m-' + a.widthMobile : '') + (a.stackAlignMobile ? ' bs-btn--self-' + a.stackAlignMobile : '') + (a.badge ? ' has-badge' : '');
 		var bstyle = styleVars({ '--bsb-bg': a.bgColor, '--bsb-c': a.textColor, '--bsb-bc': a.borderColor, '--bsb-hbg': a.hoverBg, '--bsb-hc': a.hoverText, '--bsb-hbc': a.hoverBorder, '--bsb-hsh': a.hoverShadow ? '0 10px 26px -6px ' + a.hoverShadow : '', '--bsb-bg2': a.bgColor2, '--bsb-angle': a.style === 'gradient' ? a.gradientAngle + 'deg' : '' });
 		if (a.radius >= 0) {
 			bstyle.borderRadius = a.radius + 'px';
@@ -2391,7 +2398,10 @@
 					a.style === 'gradient' ? el(Range, Object.assign({ label: __('Gradient angle (°)', 'bigspy-ai-theme-wp'), min: 0, max: 360 }, bind('gradientAngle'))) : null,
 					el(Select, Object.assign({ label: __('Size', 'bigspy-ai-theme-wp'), options: { xs: __('Extra small', 'bigspy-ai-theme-wp'), sm: __('Small', 'bigspy-ai-theme-wp'), md: __('Medium', 'bigspy-ai-theme-wp'), lg: __('Large', 'bigspy-ai-theme-wp'), xl: __('Extra large', 'bigspy-ai-theme-wp') } }, bind('size'))),
 					el(Select, Object.assign({ label: __('Letter case', 'bigspy-ai-theme-wp'), options: { '': __('Theme default', 'bigspy-ai-theme-wp'), uppercase: __('UPPERCASE', 'bigspy-ai-theme-wp'), capitalize: __('Capitalize', 'bigspy-ai-theme-wp'), none: __('As typed', 'bigspy-ai-theme-wp') } }, bind('letterCase'))),
-					el(Toggle, Object.assign({ label: __('Full width', 'bigspy-ai-theme-wp') }, bind('fullWidth', true)))
+					el(Toggle, Object.assign({ label: __('Full width', 'bigspy-ai-theme-wp') }, bind('fullWidth', true))),
+					el(Select, Object.assign({ label: __('Width on tablet', T), options: widths }, bind('widthTablet'))),
+					el(Select, Object.assign({ label: __('Width on mobile', T), options: widths }, bind('widthMobile'))),
+					inButtons && el(Select, Object.assign({ label: __('Align on mobile', T) + ' (' + __('Vertical', T) + ')', options: Object.assign({}, inherit, ALIGN3) }, bind('stackAlignMobile')))
 				),
 				el(Panel, { title: __('Size & shape', 'bigspy-ai-theme-wp') },
 					el(Range, Object.assign({ label: __('Corner radius (px, -1 = theme default, 99 = pill)', 'bigspy-ai-theme-wp'), min: -1, max: 99, reset: -1 }, bind('radius'))),

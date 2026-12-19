@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Button cho phép chọn chiều rộng theo tablet và điện thoại, cùng cách căn riêng từng nút trong nhóm dọc trên điện thoại.
 - Nhóm Buttons xếp dọc căn trái, giữa hoặc phải theo từng màn hình, giữ nút ôm chữ trừ khi chọn kéo giãn hoặc toàn chiều rộng.
 - Khi bật giảm chuyển động, thẻ sản phẩm WooCommerce, ảnh và nút mua giữ nguyên vị trí và kích thước khi rê chuột.
 - Posts tự ngắt tiêu đề dài, làm rõ viền nút đọc tiếp khi dùng bàn phím và tôn trọng tùy chọn giảm chuyển động.

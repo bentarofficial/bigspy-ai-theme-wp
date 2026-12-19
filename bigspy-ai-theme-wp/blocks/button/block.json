@@ -106,6 +106,7 @@
 		"badge": { "type": "string", "default": "" },
 		"badgeColor": { "type": "string", "default": "" },
 		"widthTablet": { "type": "string", "default": "" },
+		"stackAlignMobile": { "type": "string", "default": "" },
 		"widthMobile": { "type": "string", "default": "" },
 		"hoverBorder": { "type": "string", "default": "" },
 		"hoverShadow": { "type": "string", "default": "" },

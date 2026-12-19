@@ -89,6 +89,10 @@ foreach ( array( 'widthTablet' => 't', 'widthMobile' => 'm' ) as $wk => $wd ) {
 		$classes .= ' bs-btn--' . $wd . '-' . $wv;
 	}
 }
+$stack_align = bst_choice( $a['stackAlignMobile'] ?? '', array( 'left', 'center', 'right' ), '' );
+if ( $stack_align ) {
+	$classes .= ' bs-btn--self-' . $stack_align;
+}
 if ( 'arrow-circle' === $style ) {
 	$icon  = $icon ? $icon : bst_icon( 'arrow-right', 'lg' === $size ? 20 : 17 );
 	$after = true;
