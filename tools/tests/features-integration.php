@@ -12,7 +12,7 @@ try {
 		bst_t_off();
 		update_option( 'bst_features', bst_feature_ids() );
 	} else {
-		foreach ( array( 'on', 'webp', 'smtp', 'related', 'code', 'forms', 'cf7', 'aid', 'hero', 'listing', 'design', 'flatsome', 'title', 'accordion' ) as $test ) {
+		foreach ( array( 'on', 'webp', 'smtp', 'related', 'code', 'forms', 'cf7', 'aid', 'hero', 'listing', 'design', 'flatsome', 'title', 'tabs', 'accordion' ) as $test ) {
 			if ( function_exists( 'bst_t_' . $test ) ) {
 				call_user_func( 'bst_t_' . $test );
 			}
@@ -24,6 +24,20 @@ try {
 
 function bst_t_flatsome() {
 	bst_test( shortcode_exists( 'ux_text' ) && false !== strpos( do_shortcode( '[ux_text]x[/ux_text]' ), 'x' ), 'flatsome: shortcodes work while on' );
+}
+
+function bst_t_tabs() {
+	$render = function ( $attrs ) {
+		return do_blocks( '<!-- wp:bst/tabs ' . wp_json_encode( $attrs ) . ' --><!-- wp:bst/tab {"link":"javascript:bad"} /--><!-- wp:bst/tab {"link":"/news"} /--><!-- /wp:bst/tabs -->' );
+	};
+	$html = $render( array( 'mobile' => 'dropdown', 'deepLink' => true ) );
+	bst_test( ! str_contains( $html, 'bs-tabs__header' ) && str_contains( $html, 'bs-tabs__select' ) && str_contains( $html, 'data-deeplink="1"' ), 'tabs: legacy dropdown and hash' );
+	$html = $render( array( 'heading' => 'News', 'headingTag' => 'h5', 'headingSize' => 99, 'linkText' => 'All', 'linkUrl' => '/all' ) );
+	bst_test( str_contains( $html, '<h5 class="bs-tabs__heading">News</h5>' ) && str_contains( $html, 'aria-label="News"' ) && str_contains( $html, '80px' ), 'tabs: heading and accessible name' );
+	bst_test( str_contains( $html, 'href="/all"' ) && str_contains( $html, 'data-more="/news"' ) && ! str_contains( $html, 'javascript:' ), 'tabs: safe fallback and override' );
+	$html = $render( array( 'linkText' => 'All', 'defaultTab' => 2, 'heading' => 'News', 'headingTag' => 'script' ) );
+	bst_test( str_contains( $html, 'href="/news"' ) && str_contains( $html, '<h2 class="bs-tabs__heading">' ), 'tabs: default tab link and tag fallback' );
+	bst_test( str_contains( $render( array( 'linkText' => 'All' ) ), 'class="bs-tabs__more" hidden' ), 'tabs: no empty destination' );
 }
 
 function bst_t_title() {

@@ -8,6 +8,30 @@
 	"description": "Tabbed content: each tab title switches the panel below. Choose horizontal or vertical tabs and the style. Saves space for specifications, services and pricing.",
 	"textdomain": "bigspy-ai-theme-wp",
 	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"headingTag": {
+			"type": "string",
+			"default": "h2"
+		},
+		"headingSize": {
+			"type": "number",
+			"default": 0
+		},
+		"headingColor": {
+			"type": "string",
+			"default": ""
+		},
+		"linkText": {
+			"type": "string",
+			"default": ""
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
 		"style": {
 			"type": "string",
 			"default": "underline"

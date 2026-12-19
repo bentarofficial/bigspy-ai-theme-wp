@@ -14,6 +14,11 @@ $style  = bst_choice( $a['style'] ?? 'underline', array( 'underline', 'pills', '
 $align  = bst_choice( $a['align'] ?? 'left', array( 'left', 'center', 'right', 'justify' ), 'left' );
 $titles = array();
 
+$heading   = sanitize_text_field( $a['heading'] ?? '' );
+$tag       = bst_choice( $a['headingTag'] ?? '', array( 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div' ), 'h2' );
+$link_text = trim( (string) ( $a['linkText'] ?? '' ) );
+$fallback  = esc_url( $a['linkUrl'] ?? '' );
+
 foreach ( (array) ( $block->parsed_block['innerBlocks'] ?? array() ) as $inner ) {
 	if ( 'bst/tab' === ( $inner['blockName'] ?? '' ) ) {
 		$ia       = (array) ( $inner['attrs'] ?? array() );
@@ -21,6 +26,7 @@ foreach ( (array) ( $block->parsed_block['innerBlocks'] ?? array() ) as $inner )
 			isset( $ia['title'] ) ? (string) $ia['title'] : __( 'Tab', 'bigspy-ai-theme-wp' ),
 			sanitize_key( $ia['icon'] ?? '' ),
 			array(
+				'link'     => esc_url( $ia['link'] ?? '' ) ?: $fallback,
 				'subtitle' => (string) ( $ia['subtitle'] ?? '' ),
 				'badge'    => (string) ( $ia['badge'] ?? '' ),
 				'badge_c'  => bst_block_color( $ia, 'badgeColor' ),
@@ -49,6 +55,9 @@ if ( $titles && $titles[ $active ][2]['disabled'] ) {
 	}
 }
 
+$show_link = '' !== $link_text && array_filter( array_column( array_column( $titles, 2 ), 'link' ) );
+$current   = $titles[ $active ][2]['link'] ?? '';
+
 $px  = function ( $key, $min, $max, $unset = -1 ) use ( $a ) {
 	if ( ! isset( $a[ $key ] ) || ! is_numeric( $a[ $key ] ) || (float) $a[ $key ] === (float) $unset ) {
 		return '';
@@ -66,6 +75,8 @@ $tab_class .= ( ! empty( $a['sticky'] ) ? ' bs-tabs--sticky' : '' ) . ( ! empty(
 
 $tab_vars = bst_style_vars(
 	array(
+		'--bs-tabs-heading-size'  => ! empty( $a['headingSize'] ) ? bst_block_num( $a, 'headingSize', 24, 12, 80 ) . 'px' : '',
+		'--bs-tabs-heading-color' => bst_block_color( $a, 'headingColor' ),
 		'--bs-tabs-size'        => ! empty( $a['navSize'] ) ? bst_block_num( $a, 'navSize', 15, 11, 30 ) . 'px' : '',
 		'--bs-tabs-active'      => bst_block_color( $a, 'activeColor' ),
 		'--bs-tabs-active-text' => bst_block_color( $a, 'activeText' ),
@@ -118,6 +129,16 @@ foreach (
 }
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => $tab_class, 'style' => $tab_vars ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-event="<?php echo 'hover' === ( $a['event'] ?? 'click' ) ? 'hover' : 'click'; ?>"<?php echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php if ( '' !== $heading || $show_link ) : ?>
+	<div class="bs-tabs__header">
+		<?php if ( '' !== $heading ) : ?>
+			<<?php echo esc_html( $tag ); ?> class="bs-tabs__heading"><?php echo esc_html( $heading ); ?></<?php echo esc_html( $tag ); ?>>
+		<?php endif; ?>
+		<?php if ( $show_link ) : ?>
+			<a class="bs-tabs__more"<?php if ( $current ) : ?> href="<?php echo $current; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"<?php else : ?> hidden<?php endif; ?>><?php echo esc_html( $link_text ); ?></a>
+		<?php endif; ?>
+	</div>
+	<?php endif; ?>
 	<?php if ( 'dropdown' === $mobile && $titles ) : ?>
 	<select class="bs-tabs__select" aria-label="<?php esc_attr_e( 'Choose a tab', 'bigspy-ai-theme-wp' ); ?>">
 		<?php foreach ( $titles as $i => $title ) : ?>
@@ -125,7 +146,7 @@ foreach (
 		<?php endforeach; ?>
 	</select>
 	<?php endif; ?>
-	<div class="bs-tabs__nav" role="tablist">
+	<div class="bs-tabs__nav" role="tablist"<?php if ( '' !== $heading ) : ?> aria-label="<?php echo esc_attr( $heading ); ?>"<?php endif; ?>>
 		<?php
 		foreach ( $titles as $i => $title ) :
 			$x     = $title[2];
@@ -142,7 +163,7 @@ foreach (
 			}
 			$extra = ( $x['color'] ? ' style="--bs-tab-c:' . esc_attr( $x['color'] ) . '"' : '' ) . ( $x['disabled'] ? ' disabled aria-disabled="true"' : '' );
 			?>
-			<button type="button" class="bs-tabs__tab<?php echo $on ? ' is-active' : ''; ?>" role="tab" aria-selected="<?php echo $on ? 'true' : 'false'; ?>"<?php echo $extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo $media; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo wp_kses_post( $title[0] ); ?></span><?php echo '' !== $x['subtitle'] ? '<small class="bs-tabs__sub">' . esc_html( $x['subtitle'] ) . '</small>' : ''; ?><?php echo '' !== $x['badge'] ? '<span class="bs-tabs__badge"' . ( $x['badge_c'] ? ' style="background:' . esc_attr( $x['badge_c'] ) . '"' : '' ) . '>' . esc_html( $x['badge'] ) . '</span>' : ''; ?></button>
+			<button type="button" class="bs-tabs__tab<?php echo $on ? ' is-active' : ''; ?>" role="tab"<?php if ( $show_link && $x['link'] ) : ?> data-more="<?php echo $x['link']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"<?php endif; ?> aria-selected="<?php echo $on ? 'true' : 'false'; ?>"<?php echo $extra; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo $media; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo wp_kses_post( $title[0] ); ?></span><?php echo '' !== $x['subtitle'] ? '<small class="bs-tabs__sub">' . esc_html( $x['subtitle'] ) . '</small>' : ''; ?><?php echo '' !== $x['badge'] ? '<span class="bs-tabs__badge"' . ( $x['badge_c'] ? ' style="background:' . esc_attr( $x['badge_c'] ) . '"' : '' ) . '>' . esc_html( $x['badge'] ) . '</span>' : ''; ?></button>
 		<?php endforeach; ?>
 	</div>
 	<div class="bs-tabs__panels"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>

@@ -11,6 +11,10 @@
 		"bst/tabs"
 	],
 	"attributes": {
+		"link": {
+			"type": "string",
+			"default": ""
+		},
 		"title": {
 			"type": "string",
 			"default": "Tab"

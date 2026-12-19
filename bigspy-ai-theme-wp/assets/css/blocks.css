@@ -2867,6 +2867,11 @@ p.bs-title__text, div.bs-title__text {
 }
 
 /* ================================================================ 1.29 – Tabs extras */
+.bs-tabs__header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 1em; overflow-wrap: anywhere; }
+.bs-tabs--nav-bottom > .bs-tabs__header { order: 1; }
+.bs-tabs__header:not(:has(> .bs-tabs__heading, > .bs-tabs__more:not([hidden]))), .bs-tabs__more[hidden] { display: none; }
+.bs-tabs__header > .bs-tabs__heading { margin: 0; font-size: var(--bs-tabs-heading-size, 24px); color: var(--bs-tabs-heading-color, inherit); }
+.bs-tabs__more { margin-inline-start: auto; }
 .bs-tabs__tab { display: inline-flex; align-items: center; gap: 8px; font-size: var(--bs-tabs-size, inherit); }
 .bs-tabs--stretch > .bs-tabs__nav { display: flex; }
 .bs-tabs--stretch > .bs-tabs__nav > .bs-tabs__tab { flex: 1; justify-content: center; }

@@ -333,6 +333,7 @@
 		}
 		var d = root.dataset;
 		var select = root.querySelector(':scope > .bs-tabs__select');
+		var more = root.querySelector(':scope > .bs-tabs__header > .bs-tabs__more');
 		var accs = [];
 		var current = -1;
 		var storeKey = 'bst-tabs:' + location.pathname + ':' + (root.id || uid);
@@ -360,6 +361,15 @@
 			});
 			if (select) {
 				select.value = String(index);
+			}
+			if (more) {
+				var url = buttons[index] && buttons[index].dataset.more;
+				more.hidden = !url;
+				if (url) {
+					more.setAttribute('href', url);
+				} else {
+					more.removeAttribute('href');
+				}
 			}
 			if (user && d.remember === '1') {
 				try { sessionStorage.setItem(storeKey, String(index)); } catch (e) { /* storage blocked */ }

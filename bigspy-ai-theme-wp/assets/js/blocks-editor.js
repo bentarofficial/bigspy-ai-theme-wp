@@ -1603,6 +1603,8 @@
 			return select('core/block-editor').getBlocks(props.clientId);
 		}, [props.clientId]);
 		var look = tabsLook(a);
+		var initialTab = tabs[Math.min(tabs.length, a.defaultTab || 1) - 1];
+		var hasLink = a.linkText && (a.linkUrl || (initialTab && initialTab.attributes.link));
 		var blockProps = useBlockProps({ className: look.className + ' bst-tabs-editor', style: look.style });
 		var innerProps = useInnerBlocksProps({ className: 'bs-tabs__panels' }, {
 			allowedBlocks: ['bst/tab'],
@@ -1627,6 +1629,11 @@
 		return el(Fragment, null,
 			el(Inspector, null,
 				el(Panel, { title: __('Tabs', T) },
+					el(Text, Object.assign({ label: __('Heading', T) }, bind('heading'))),
+					a.heading && el(Select, Object.assign({ label: __('HTML tag', T), options: { h2: 'H2', h3: 'H3', h4: 'H4', h5: 'H5', h6: 'H6', p: 'P', div: 'DIV' } }, bind('headingTag'))),
+					a.heading && el(Range, { label: __('Font size', T), min: 12, max: 80, allowReset: true, value: a.headingSize || undefined, onChange: function (v) { set('headingSize')(v || 0); } }),
+					el(Text, Object.assign({ label: __('Link text', T) }, bind('linkText'))),
+					el(Text, Object.assign({ label: __('Link URL', T) }, bind('linkUrl'))),
 					el(Select, Object.assign({ label: __('Tab bar position', T), options: opts([['', __('Default (from style)', T)], ['top', __('Top', T)], ['bottom', __('Bottom', T)], ['left', __('Left', T)], ['right', __('Right', T)]]) }, bind('navPosition'))),
 					el(Select, Object.assign({ label: __('Align', T), options: opts([['left', __('Left', T)], ['center', __('Center', T)], ['right', __('Right', T)], ['justify', __('Fill the row', T)]]) }, bind('align'))),
 					sliderChoice(props, __('Open a tab on', T), 'event', [['click', __('Click', T)], ['hover', __('Hover', T)]]),
@@ -1665,6 +1672,9 @@
 					el(Range, Object.assign({ label: __('Icon / image size (px, 0 = default)', T), min: 0, max: 80 }, bind('iconSize')))
 				),
 				el(Panel, { title: __('Tab colors', T), initialOpen: false },
+					el(B.ColorPanel, { title: __('Heading', T), settings: [
+						{ label: __('Heading', T), value: a.headingColor, onChange: function (v) { set('headingColor')(v || ''); } }
+					] }),
 					el(B.ColorStates, { props: props, states: [''], title: __('Normal', T), fields: [{ key: 'tabColor', label: __('Text', T) }, { key: 'tabBg', label: __('Background', T) }] }),
 					el(B.ColorPanel, { title: __('Hover', T), settings: [
 						{ label: __('Text', T), value: a.tabColorHover, onChange: function (v) { props.setAttributes({ tabColorHover: v || '' }); } },
@@ -1701,6 +1711,10 @@
 				)
 			),
 			el('div', blockProps,
+				(a.heading || hasLink) && el('div', { className: 'bs-tabs__header' },
+					a.heading && el(/^(h[2-6]|p|div)$/.test(a.headingTag) ? a.headingTag : 'h2', { className: 'bs-tabs__heading', style: { color: a.headingColor || undefined, fontSize: a.headingSize || undefined } }, a.heading),
+					hasLink && el('span', { className: 'bs-tabs__more' }, a.linkText)
+				),
 				el('div', { className: 'bs-tabs__nav' },
 					tabs.map(function (tab, i) {
 						var t = tab.attributes;
@@ -1725,6 +1739,7 @@
 		return el('div', blockProps,
 			el(Inspector, null, el(Panel, { title: __('Tab', T) },
 				el(Text, { label: __('Tab title', T), value: a.title, onChange: set('title') }),
+				el(Text, { label: __('Link URL', T), value: a.link, onChange: set('link') }),
 				el(Text, { label: __('Small text under the title (optional)', T), value: a.subtitle, onChange: set('subtitle') }),
 				el(B.IconPicker, { label: __('Tab icon (optional)', T), value: a.icon, onChange: function (v) { props.setAttributes({ icon: v || '' }); } }),
 				el(B.MediaPicker, { label: __('Image instead of the icon (optional)', T), id: a.imageId, url: a.imageUrl, onChange: function (m) { props.setAttributes({ imageId: m && m.id ? m.id : 0, imageUrl: m && m.url ? m.url : '' }); } }),
