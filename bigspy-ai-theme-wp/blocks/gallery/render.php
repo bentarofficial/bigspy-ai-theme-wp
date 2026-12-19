@@ -20,6 +20,12 @@ $lightbox = ! empty( $a['lightbox'] );
 $group    = 'g' . substr( md5( wp_json_encode( $images ) ), 0, 8 );
 $items    = '';
 
+$desktop = bst_block_num( $a, 'columns', 4, 1, 8 );
+$tablet  = bst_block_num( $a, 'columnsTablet', 3, 1, 6 );
+$mobile  = bst_block_num( $a, 'columnsMobile', 2, 1, 4 );
+// Match the gallery breakpoints so eager images also use a column-sized source.
+$sizes = sprintf( '(max-width: 549px) calc(100vw / %d), (max-width: 849px) calc(100vw / %d), calc(100vw / %d)', $mobile, $tablet, $desktop );
+
 foreach ( $images as $image ) {
 	$id  = absint( $image['id'] ?? 0 );
 	$alt = (string) ( $image['alt'] ?? '' );
@@ -30,7 +36,7 @@ foreach ( $images as $image ) {
 	$cap = (string) ( $image['caption'] ?? '' );
 	// Only the gallery's first image can become the page hero; the rest are always lazy.
 	$prio = ( $id || ! empty( $image['url'] ) ) && '' === $items ? bst_image_priority( $a['loadPriority'] ?? 'auto', 'thumbnail' !== $size ) : 'lazy';
-	$img  = $id ? wp_get_attachment_image( $id, $size, false, array( 'class' => 'bs-gallery__img', 'alt' => $alt ) + bst_image_load_attrs( $prio ) ) : '';
+	$img  = $id ? wp_get_attachment_image( $id, $size, false, array( 'class' => 'bs-gallery__img', 'alt' => $alt, 'sizes' => $sizes ) + bst_image_load_attrs( $prio ) ) : '';
 	if ( ! $img && ! empty( $image['url'] ) ) {
 		$img = '<img class="bs-gallery__img" src="' . esc_url( $image['url'] ) . '" alt="' . esc_attr( $alt ) . '" ' . bst_image_load_html( $prio ) . ' decoding="async">';
 	}
@@ -50,9 +56,9 @@ foreach ( $images as $image ) {
 
 $vars = bst_style_vars(
 	array(
-		'--bs-gal-cols'   => bst_block_num( $a, 'columns', 4, 1, 8 ),
-		'--bs-gal-cols-t' => bst_block_num( $a, 'columnsTablet', 3, 1, 6 ),
-		'--bs-gal-cols-m' => bst_block_num( $a, 'columnsMobile', 2, 1, 4 ),
+		'--bs-gal-cols'   => $desktop,
+		'--bs-gal-cols-t' => $tablet,
+		'--bs-gal-cols-m' => $mobile,
 		'--bs-gal-gap'    => bst_block_num( $a, 'gap', 12, 0, 80 ) . 'px',
 		'--bs-gal-radius' => bst_block_num( $a, 'radius', 8, 0, 100 ) . 'px',
 	)
@@ -63,9 +69,9 @@ if ( 'slider' === $layout ) {
 	$slider = bst_slider_markup(
 		$items,
 		array(
-			'd'        => bst_block_num( $a, 'columns', 4, 1, 8 ),
-			't'        => bst_block_num( $a, 'columnsTablet', 3, 1, 6 ),
-			'm'        => bst_block_num( $a, 'columnsMobile', 2, 1, 4 ),
+			'd'        => $desktop,
+			't'        => $tablet,
+			'm'        => $mobile,
 			'gap'      => bst_block_num( $a, 'gap', 12, 0, 80 ),
 			'autoplay' => bst_block_num( $a, 'autoplay', 0, 0, 30 ) * 1000,
 			'arrows'   => ! empty( $a['arrows'] ),

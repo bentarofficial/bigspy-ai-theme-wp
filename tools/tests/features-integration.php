@@ -413,6 +413,14 @@ function bst_t_hero() {
 		$auto = $r( $b, array( 'imageId' => $id ) );
 		bst_test( ! ( false !== strpos( $auto, 'loading="lazy"' ) && false !== strpos( $auto, 'fetchpriority="high"' ) ), "$b media auto never lazy+high" );
 	}
+	$gallery = $r( 'bst/gallery', array(
+		'images'        => array( array( 'id' => $id ), array( 'id' => $id ) ),
+		'columns'       => 5,
+		'columnsTablet' => 2,
+		'columnsMobile' => 1,
+	) );
+	bst_test( 2 === substr_count( $gallery, '(max-width: 549px) calc(100vw / 1), (max-width: 849px) calc(100vw / 2), calc(100vw / 5)' ) && 2 === substr_count( $gallery, 'srcset=' ), 'gallery uses responsive column widths' );
+	bst_test( 2 === substr_count( $gallery, 'loading="lazy"' ) && false === strpos( $gallery, 'fetchpriority="high"' ), 'gallery stays lazy after hero' );
 	$mob = $r( 'bst/banner', array( 'imageUrl' => $url, 'imageMobileUrl' => 'https://example.com/m.jpg', 'loadPriority' => 'high' ) );
 	bst_test( 1 === substr_count( $mob, 'fetchpriority="high"' ) && false !== strpos( $mob, '<source media="(max-width: 549px)"' ), 'banner mobile source keeps one high img' );
 }

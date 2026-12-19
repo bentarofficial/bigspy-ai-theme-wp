@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Gallery chọn ảnh theo số cột từng màn hình, xuống dòng chú thích dài và tắt phóng to, nâng ảnh khi giảm chuyển động.
 - Lưới banner giãn theo tiêu đề dài, hỗ trợ giảm chuyển động và focus. Neo section tùy chỉnh chừa chỗ cho header dính.
 - Price Table tách kiểu chữ khỏi mẫu giá cũ, căn nút gói nổi bật và hỗ trợ focus bàn phím.
 - Team Member căn hàng liên kết, giữ ảnh tròn và hiển thị đủ tiểu sử dài trên lớp phủ kể cả khi thiếu ảnh.

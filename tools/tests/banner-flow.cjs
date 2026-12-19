@@ -16,6 +16,9 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 			<header id="masthead" class="bs-header has-sticky"><div class="bs-header__sticky"><div style="height:108px">Menu</div></div></header>
 			<main class="bs-main bs-content"><div class="bs-banner"><a href="#quote">Quote</a></div>
 			<h2 class="bs-heading">Services</h2><div class="bs-bgrid bs-bgrid--hover-lift">${[1,2,3].map(cell).join('')}</div>
+			<div class="bs-gallery bs-gallery--hover-zoom"><div class="bs-gallery__grid">
+				${'<figure class="bs-gallery__item"><a href="#quote"><span class="bs-gallery__frame"><img class="bs-gallery__img" width="400" height="200" alt=""></span></a><figcaption class="bs-gallery__caption">'.concat('campaign'.repeat(12), '</figcaption></figure>').repeat(4)}
+			</div></div>
 			<div class="bs-row">${cards}</div><section class="bs-section" id="quote"><a class="bs-btn" href="#masthead">Back</a></section>
 			<footer style="height:120vh"></footer></main></body>`);
 		for (const file of ['main','blocks']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
@@ -28,6 +31,15 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 			assert.equal(await item.evaluate(el => getComputedStyle(el).transform), 'none');
 			assert.ok(await page.locator('.bs-bgrid__text').evaluateAll(nodes => nodes.every(el =>
 				el.offsetHeight <= el.parentElement.clientHeight && el.scrollWidth <= el.parentElement.clientWidth)), 'clipped title at ' + width);
+			const photo = page.locator('.bs-gallery__img').first();
+			await photo.hover();
+			assert.equal(await photo.evaluate(el => getComputedStyle(el).transform), 'none');
+			const gallery = await page.locator('.bs-gallery__item').evaluateAll(items => ({
+				gap: items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().right,
+				columns: items.filter(el => el.offsetTop === items[0].offsetTop).length,
+				fits: items.every(el => el.scrollWidth <= el.clientWidth)
+			}));
+			assert.deepEqual(gallery, { gap: 12, columns: width === 375 ? 2 : width === 768 ? 3 : 4, fits: true });
 			await item.click();
 			await page.waitForSelector('.is-stuck');
 			await page.waitForFunction(() => document.querySelector('#quote').getBoundingClientRect().top < 200);
