@@ -3144,26 +3144,36 @@ p.bs-title__text, div.bs-title__text {
 }
 
 /* ================================================================ 1.29 – Team member */
-.bs-team { min-width: 0; --ta: var(--bs-team-accent, var(--bs-primary)); position: relative; display: flex; flex-direction: column; height: 100%; margin-bottom: 1.5em; overflow: hidden; border-radius: 16px; }
+.bs-team { min-width: 0; overflow-wrap: anywhere; --team-pad: clamp(12px, 3vw, 18px); --ta: var(--bs-team-accent, var(--bs-primary)); position: relative; display: flex; flex-direction: column; height: 100%; margin-bottom: 1.5em; overflow: hidden; border-radius: 16px; }
+:is(.bs-column, .bst-column-inner) > .bs-team:only-child { margin-bottom: 0; }
+:is(.bs-column, .bst-column-inner) > .bs-team:not(:only-child) { height: auto; }
 .bs-team--align-center { text-align: center; }
-.bs-team__media { overflow: hidden; }
+.bs-team__media { flex: none; overflow: hidden; }
 .bs-team__img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.bs-team:hover .bs-team__img { transform: scale(1.05); }
-.bs-team__body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 18px; }
+.bs-team:is(:hover, :focus-within) .bs-team__img { transform: scale(1.05); }
+.bs-team__body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: var(--team-pad); }
 .bs-team__name { margin: 0; font-size: 1.15em; }
 .bs-team__role { margin: 0; color: var(--ta); font-weight: 600; font-size: .9em; }
 .bs-team__bio { margin: 6px 0 0; font-size: .92em; opacity: .8; }
-.bs-team__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.bs-team__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
 .bs-team--align-center .bs-team__social { justify-content: center; }
 .bs-team__social a, .bs-team__social span { display: inline-grid; place-items: center; width: 34px; height: 34px; color: var(--ta); background: color-mix(in srgb, var(--ta) 10%, #fff); border-radius: 50%; transition: background .2s ease, color .2s ease, transform .2s ease; }
-.bs-team__social a:hover { color: #fff; background: var(--ta); transform: translateY(-2px); }
+.bs-team__social a:is(:hover, :focus-visible) { color: #fff; background: var(--ta); transform: translateY(-2px); }
 .bs-team--card { background: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, .08); }
-.bs-team--overlay .bs-team__body { position: absolute; inset: auto 0 0; padding: 60px 18px 18px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); }
+.bs-team__social a:focus-visible { outline: 2px solid var(--ta, #182334); outline-offset: 2px; }
+.bs-team--overlay { display: grid; grid-template-columns: minmax(0, 1fr); background: #182334; }
+.bs-team--overlay .bs-team__media { grid-area: 1 / 1; align-self: stretch; width: 100%; }
+.bs-team--overlay .bs-team__body { grid-area: 1 / 1; align-self: end; position: relative; padding: 48px var(--team-pad) var(--team-pad); color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .68) 44px, rgba(0, 0, 0, .85)); }
+.bs-team--overlay .bs-team__name { color: #fff; }
 .bs-team--overlay .bs-team__role { color: #fff; opacity: .85; }
-.bs-team--overlay .bs-team__social a { color: #fff; background: rgba(255, 255, 255, .18); }
+.bs-team--overlay .bs-team__social :is(a, span) { color: #fff; background: rgba(255, 255, 255, .18); }
+.bs-team--overlay .bs-team__social a:is(:hover, :focus-visible) { background: #fff; color: #182334; outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+	.bs-team .bs-team__img, .bs-team .bs-team__social a { transition: none; transform: none !important; }
+}
 .bs-team--round { overflow: visible; }
 .bs-team--round .bs-team__media { width: 64%; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 0 0 8px color-mix(in srgb, var(--ta) 35%, transparent); }
-.bs-team--round.bs-team--align-left .bs-team__media { margin-left: 18px; }
+.bs-team--round.bs-team--align-left .bs-team__media { margin-left: var(--team-pad); }
 .bs-team--minimal .bs-team__media { border-radius: 12px; }
 .bs-team--minimal .bs-team__body { padding: 14px 0 0; }
 
