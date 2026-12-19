@@ -84,11 +84,22 @@ function bst_llms_line( $title, $url, $desc = '' ) {
 	return '- [' . $title . '](' . esc_url_raw( $url ) . ')' . ( '' !== $desc ? ': ' . $desc : '' ) . "\n";
 }
 
+function bst_llms_mode() {
+	return bst_choice( bst_mod( 'llms_mode' ), array( 'site', 'theme', 'off' ), 'site' );
+}
+
 /**
  * /llms.txt (llmstxt.org): what this site is and its key pages, so AI answer engines describe it
  * correctly (GEO). Add or change lines with the 'bst_llms_txt' filter.
  */
 function bst_ai_profile_text() {
+	$mode = bst_llms_mode();
+	if ( 'off' === $mode ) {
+		return '';
+	}
+	if ( 'theme' === $mode ) {
+		return (string) apply_filters( 'bst_llms_txt', bst_ai_profile_builder_text() );
+	}
 	$name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 	$t    = '# ' . $name . "\n\n";
 	$tag  = wp_specialchars_decode( get_bloginfo( 'description' ), ENT_QUOTES );
@@ -138,6 +149,9 @@ function bst_ai_profile_text() {
 	$t .= "## Optional\n\n";
 	$t .= bst_llms_line( 'Sitemap', home_url( '/wp-sitemap.xml' ) );
 	$t .= bst_llms_line( 'Page builder profile for AI agents (theme blocks and rules, JSON)', bst_ai_profile_url() );
+	if ( bst_mod( 'llms_append_guide' ) ) {
+		$t .= "\n" . bst_ai_profile_builder_text();
+	}
 	return (string) apply_filters( 'bst_llms_txt', $t );
 }
 
@@ -183,7 +197,7 @@ add_action(
 
 /** Yield to another llms.txt provider without disabling the JSON builder profile. */
 function bst_llms_enabled( $wp = null ) {
-	if ( ! bst_ai_profile_enabled() || ! get_option( 'blog_public' ) ) {
+	if ( 'off' === bst_llms_mode() || ! bst_ai_profile_enabled() || ! get_option( 'blog_public' ) ) {
 		return false;
 	}
 	$external = ! empty( $wp->query_vars['llms_txt'] );

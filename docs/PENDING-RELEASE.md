@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Trong Tùy biến → Nâng cao, chọn nội dung llms.txt gồm giới thiệu website, hướng dẫn dựng trang hoặc cả hai. Có thể tắt llms.txt của theme mà vẫn giữ hồ sơ JSON.
+
 - llms.txt bỏ qua nội dung có mật khẩu hoặc đánh dấu noindex bởi Yoast và Rank Math, tôn trọng thiết lập lập chỉ mục và nhường cho plugin cung cấp tệp.
 
 - Accordion gộp câu hỏi trùng vào một FAQPage trên mỗi trang và ngừng xuất schema khi plugin SEO tiếp quản.

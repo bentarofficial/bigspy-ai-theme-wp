@@ -39,6 +39,7 @@ function bst_customizer_sections() {
 		'bst_float'          => array( 'title' => __( 'Floating contact buttons', 'bigspy-ai-theme-wp' ), 'panel' => 'bst_footer', 'priority' => 3 ),
 
 		// Advanced.
+		'bst_llms'           => array( 'title' => __( 'AI site profile (llms.txt)', 'bigspy-ai-theme-wp' ), 'panel' => 'bst_advanced', 'priority' => 3, 'description' => __( 'Choose what AI tools can read at /llms.txt. An existing file or a supported SEO plugin takes priority.', 'bigspy-ai-theme-wp' ) ),
 		'bst_tracking'       => array( 'title' => __( 'Tracking & verification', 'bigspy-ai-theme-wp' ), 'panel' => 'bst_advanced', 'priority' => 0, 'description' => __( 'Google Analytics, Tag Manager, Ads, pixels and site verification by ID. No code to paste.', 'bigspy-ai-theme-wp' ) ),
 		'bst_scripts'        => array( 'title' => __( 'Custom scripts', 'bigspy-ai-theme-wp' ), 'panel' => 'bst_advanced', 'priority' => 1, 'description' => __( 'Google Analytics, Facebook Pixel, chat widgets… Custom CSS goes in “Additional CSS”.', 'bigspy-ai-theme-wp' ) ),
 		'bst_performance'    => array( 'title' => __( 'Performance & effects', 'bigspy-ai-theme-wp' ), 'panel' => 'bst_advanced', 'priority' => 2 ),
@@ -286,6 +287,19 @@ function bst_customizer_fields() {
 
 
 			// ---------------------------------------------------------------- Advanced.
+			array(
+				'id'          => 'llms_mode',
+				'section'     => 'bst_llms',
+				'type'        => 'select',
+				'label'       => __( 'llms.txt content', 'bigspy-ai-theme-wp' ),
+				'choices'     => array(
+					'site'  => __( 'Site profile', 'bigspy-ai-theme-wp' ),
+					'theme' => __( 'Theme building guide only', 'bigspy-ai-theme-wp' ),
+					'off'   => __( 'Off', 'bigspy-ai-theme-wp' ),
+				),
+				'description' => __( 'This controls only the theme’s llms.txt. The JSON profile remains available.', 'bigspy-ai-theme-wp' ),
+			),
+			array( 'id' => 'llms_append_guide', 'section' => 'bst_llms', 'type' => 'checkbox', 'label' => __( 'Add the theme building guide below the site profile', 'bigspy-ai-theme-wp' ) ),
 			array( 'id' => 'scripts_head', 'section' => 'bst_scripts', 'type' => 'code', 'label' => __( 'Scripts in <head>', 'bigspy-ai-theme-wp' ) ),
 			array( 'id' => 'scripts_body', 'section' => 'bst_scripts', 'type' => 'code', 'label' => __( 'Scripts after <body>', 'bigspy-ai-theme-wp' ) ),
 			array( 'id' => 'scripts_footer', 'section' => 'bst_scripts', 'type' => 'code', 'label' => __( 'Scripts before </body>', 'bigspy-ai-theme-wp' ) ),

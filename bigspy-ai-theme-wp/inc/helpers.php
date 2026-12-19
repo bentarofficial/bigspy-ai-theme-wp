@@ -216,6 +216,8 @@ function bst_defaults() {
 		'product_mobile_bar'     => false,
 
 		// Advanced.
+		'llms_mode'         => 'site',
+		'llms_append_guide' => false,
 		'scripts_head'           => '',
 		'scripts_body'           => '',
 		'scripts_footer'         => '',
