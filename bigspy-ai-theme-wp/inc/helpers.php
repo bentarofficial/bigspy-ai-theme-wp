@@ -217,6 +217,9 @@ function bst_defaults() {
 
 		// Advanced.
 		'llms_mode'         => 'site',
+		'llms_summary'      => '',
+		'llms_pages'        => '',
+		'llms_posts'        => 20,
 		'llms_append_guide' => false,
 		'scripts_head'           => '',
 		'scripts_body'           => '',

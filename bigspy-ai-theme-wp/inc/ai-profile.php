@@ -84,6 +84,29 @@ function bst_llms_line( $title, $url, $desc = '' ) {
 	return '- [' . $title . '](' . esc_url_raw( $url ) . ')' . ( '' !== $desc ? ': ' . $desc : '' ) . "\n";
 }
 
+/** Curated links replace the automatic list. Never expose unpublished post titles. */
+function bst_llms_custom_pages( $raw ) {
+	$lines = '';
+	foreach ( array_slice( preg_split( '/\R/', $raw ), 0, 30 ) as $row ) {
+		$parts = array_map( 'trim', explode( '|', wp_strip_all_tags( $row ), 2 ) );
+		$url   = $parts[0];
+		if ( preg_match( '#^/(?!/)#', $url ) ) {
+			$url = home_url( $url );
+		}
+		if ( ! preg_match( '#^https?://[^\s<>]+$#i', $url ) || ! wp_parse_url( $url, PHP_URL_HOST ) ) {
+			continue;
+		}
+		$url  = esc_url_raw( $url );
+		$id   = url_to_postid( $url );
+		$post = $id ? get_post( $id ) : null;
+		if ( $id && ( ! $post || ! is_post_publicly_viewable( $post ) || ! bst_llms_can_list( $post ) ) ) {
+			continue;
+		}
+		$lines .= bst_llms_line( $post ? get_the_title( $post ) : $url, $url, $parts[1] ?? '' );
+	}
+	return $lines;
+}
+
 function bst_llms_mode() {
 	return bst_choice( bst_mod( 'llms_mode' ), array( 'site', 'theme', 'off' ), 'site' );
 }
@@ -102,23 +125,32 @@ function bst_ai_profile_text() {
 	}
 	$name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 	$t    = '# ' . $name . "\n\n";
-	$tag  = wp_specialchars_decode( get_bloginfo( 'description' ), ENT_QUOTES );
+	$tag  = trim( wp_strip_all_tags( (string) bst_mod( 'llms_summary' ), true ) );
+	if ( '' === $tag ) {
+		$tag = wp_specialchars_decode( get_bloginfo( 'description' ), ENT_QUOTES );
+	}
 	$t   .= '> ' . ( '' !== $tag ? $tag : $name ) . "\n\n";
 	$t   .= 'Website: ' . home_url( '/' ) . "\nLanguage: " . get_bloginfo( 'language' ) . "\n\n";
 
-	$pages = get_pages( array( 'sort_column' => 'menu_order,post_title', 'number' => 30, 'post_status' => 'publish' ) );
+	$raw   = trim( (string) bst_mod( 'llms_pages' ) );
 	$lines = '';
-	foreach ( $pages as $p ) {
-		if ( ! bst_llms_can_list( $p ) ) {
-			continue;
+	if ( '' !== $raw ) {
+		$lines = bst_llms_custom_pages( $raw );
+	} else {
+		$pages = get_pages( array( 'sort_column' => 'menu_order,post_title', 'number' => 30, 'post_status' => 'publish' ) );
+		foreach ( $pages as $p ) {
+			if ( ! bst_llms_can_list( $p ) ) {
+				continue;
+			}
+			$lines .= bst_llms_line( get_the_title( $p ), get_permalink( $p ), has_excerpt( $p ) ? $p->post_excerpt : excerpt_remove_blocks( $p->post_content ) );
 		}
-		$lines .= bst_llms_line( get_the_title( $p ), get_permalink( $p ), has_excerpt( $p ) ? $p->post_excerpt : excerpt_remove_blocks( $p->post_content ) );
 	}
 	if ( $lines ) {
 		$t .= "## Pages\n\n" . $lines . "\n";
 	}
 
-	$posts = get_posts( array( 'numberposts' => 20, 'post_status' => 'publish', 'has_password' => false ) );
+	$count = max( 0, min( 50, (int) bst_mod( 'llms_posts' ) ) );
+	$posts = $count ? get_posts( array( 'numberposts' => $count, 'post_status' => 'publish', 'has_password' => false ) ) : array();
 	$lines = '';
 	foreach ( $posts as $p ) {
 		if ( ! bst_llms_can_list( $p ) ) {

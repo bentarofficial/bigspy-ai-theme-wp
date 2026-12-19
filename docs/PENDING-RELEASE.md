@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Cho phép tùy chỉnh mô tả website, danh sách trang và số bài mới trong llms.txt (0–50).
 - Trong Tùy biến → Nâng cao, chọn nội dung llms.txt gồm giới thiệu website, hướng dẫn dựng trang hoặc cả hai. Có thể tắt llms.txt của theme mà vẫn giữ hồ sơ JSON.
 
 - llms.txt bỏ qua nội dung có mật khẩu hoặc đánh dấu noindex bởi Yoast và Rank Math, tôn trọng thiết lập lập chỉ mục và nhường cho plugin cung cấp tệp.
