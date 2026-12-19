@@ -661,8 +661,10 @@ input[type="submit"]:hover,
 .bs-icon-box {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: clamp(12px, 2vw, 16px);
 	height: 100%;
+	min-width: 0;
+	box-sizing: border-box;
 }
 
 .bs-icon-box--align-center {
@@ -678,6 +680,7 @@ input[type="submit"]:hover,
 
 .bs-icon-box__icon {
 	display: inline-flex;
+	max-width: 100%;
 	flex-shrink: 0;
 	align-items: center;
 	justify-content: center;
@@ -689,7 +692,17 @@ input[type="submit"]:hover,
 .bs-icon-box--icon-square .bs-icon-box__icon,
 .bs-icon-box--icon-outline .bs-icon-box__icon {
 	width: calc(var(--bs-ib-size, 32px) * 2);
-	height: calc(var(--bs-ib-size, 32px) * 2);
+	aspect-ratio: 1;
+	min-height: 0;
+}
+
+.bs-icon-box--left .bs-icon-box__icon {
+	max-width: 32%;
+}
+
+.bs-icon-box__icon > svg {
+	max-width: 100%;
+	height: auto;
 }
 
 .bs-icon-box--icon-circle .bs-icon-box__icon {
@@ -707,13 +720,14 @@ input[type="submit"]:hover,
 	border-radius: 50%;
 }
 
-.bs-icon-box:hover .bs-icon-box__icon {
-	transform: translateY(-4px);
+.bs-icon-box__img {
+	max-width: min(100%, calc(var(--bs-ib-size, 32px) * 2));
+	height: auto;
 }
 
-.bs-icon-box__img {
-	max-width: calc(var(--bs-ib-size, 32px) * 2);
-	height: auto;
+.bs-icon-box:not(.bs-icon-box--icon-plain) .bs-icon-box__img {
+	max-height: 100%;
+	object-fit: contain;
 }
 
 .bs-icon-box--icon-circle .bs-icon-box__img,
@@ -723,11 +737,36 @@ input[type="submit"]:hover,
 
 .bs-icon-box__body {
 	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+/* Keep ordinary rich content in flow. Gutenberg wraps nested buttons. */
+.bs-icon-box__body:has(> :is(.bs-btn, .bs-buttons):last-child, > .bs-icon-box__inner > :is(.bs-btn, .bs-buttons):last-child),
+.bs-icon-box__inner:has(> :is(.bs-btn, .bs-buttons):last-child) {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	align-self: stretch;
+}
+
+:is(.bs-icon-box__body, .bs-icon-box__inner) > :is(.bs-btn, .bs-buttons):last-child {
+	margin-top: auto;
+}
+
+:is(.bs-icon-box__body, .bs-icon-box__inner) > .bs-btn:last-child {
+	align-self: flex-start;
+}
+
+.bs-icon-box--top.bs-icon-box--align-center > .bs-icon-box__body > .bs-btn:last-child,
+.bs-icon-box--top.bs-icon-box--align-center > .bs-icon-box__body > .bs-icon-box__inner > .bs-btn:last-child {
+	align-self: center;
 }
 
 .bs-icon-box__title {
 	margin: 0 0 .4em;
 	font-size: 1.2em;
+	line-height: 1.3;
 }
 
 .bs-icon-box__title a {
@@ -745,7 +784,7 @@ input[type="submit"]:hover,
 
 .bs-icon-box--box-card,
 .bs-icon-box--box-bordered {
-	padding: 30px 24px;
+	padding: clamp(20px, 4vw, 30px) clamp(16px, 3vw, 24px);
 	border-radius: 14px;
 	transition: transform .3s ease, box-shadow .3s ease;
 }
@@ -755,16 +794,25 @@ input[type="submit"]:hover,
 	box-shadow: 0 6px 24px rgba(15, 23, 42, .08);
 }
 
-.bs-icon-box--box-card:hover {
-	transform: translateY(-6px);
+.bs-icon-box--box-card:is(:hover, :focus-within) {
 	box-shadow: 0 18px 40px rgba(15, 23, 42, .14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bs-icon-box--box-card:is(:hover, :focus-within) {
+		transform: translateY(-6px);
+	}
+
+	.bs-icon-box:not(.bs-icon-box--box-card):is(:hover, :focus-within) .bs-icon-box__icon {
+		transform: translateY(-4px);
+	}
 }
 
 .bs-icon-box--box-bordered {
 	border: 1px solid var(--bs-border, #e5e7eb);
 }
 
-.bs-icon-box--box-bordered:hover {
+.bs-icon-box--box-bordered:is(:hover, :focus-within) {
 	border-color: var(--bs-primary);
 }
 

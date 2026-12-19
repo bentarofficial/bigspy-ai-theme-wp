@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Icon Box co biểu tượng và khoảng đệm trên màn hình hẹp, căn nút cuối thẻ trong cùng hàng và phản hồi khi dùng bàn phím. Tắt hiệu ứng nâng thẻ khi người xem chọn giảm chuyển động.
+
 - Chuyển tiếp khi cuộn giữa tiêu đề, hàng và cột trong phần nội dung, có thể tắt ở Hiệu suất. Cuộn ngang vuốt trực tiếp trên điện thoại, giảm khựng khi chuyển bước, xếp thẻ và rời ảnh Zoom Hero.
 
 - Tabs có tiêu đề tùy chỉnh và liên kết “Xem tất cả” dùng chung hoặc riêng cho từng tab.
