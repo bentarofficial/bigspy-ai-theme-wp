@@ -4,7 +4,14 @@
  */
 (function () {
 	'use strict';
-	var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	// Keep the middle close to 1:1 and ease the first and last 12% into normal page flow.
+	function eased(p) {
+		var edge = 0.12;
+		if (p < edge) { return p * p / (2 * edge * (1 - edge)); }
+		if (p > 1 - edge) { return 1 - eased(1 - p); }
+		return (p - edge / 2) / (1 - edge);
+	}
 
 	function story(root) {
 		var steps = Array.prototype.slice.call(root.querySelectorAll(':scope > .bs-story__steps > .bs-story__step'));
@@ -16,33 +23,51 @@
 			media.forEach(function (m, n) { m.classList.toggle('is-active', n === i); });
 			dots.forEach(function (d, n) { d.classList.toggle('is-active', n === i); });
 		}
-		// A step is active while it crosses the middle band of the screen.
-		var io = new IntersectionObserver(function (entries) {
-			entries.forEach(function (e) { if (e.isIntersecting) { activate(steps.indexOf(e.target)); } });
-		}, { rootMargin: '-45% 0px -45% 0px' });
-		steps.forEach(function (s) { io.observe(s); });
-		activate(0);
+		// Use the actual viewport height. Percentage root margins can depend on width.
+		var active = -1, ticking = false;
+		function update() {
+			ticking = false;
+			if (window.matchMedia('(max-width: 767px)').matches) { return; }
+			var middle = window.innerHeight / 2, nearest = 0, distance = Infinity;
+			steps.forEach(function (step, i) {
+				var r = step.getBoundingClientRect();
+				var d = Math.max(0, r.top - middle, middle - r.bottom);
+				if (d < distance) { nearest = i; distance = d; }
+			});
+			if (nearest !== active) { active = nearest; activate(active); }
+		}
+		function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+		new IntersectionObserver(function (entries) {
+			var method = entries[entries.length - 1].isIntersecting ? 'addEventListener' : 'removeEventListener';
+			window[method]('scroll', schedule, { passive: true });
+			window[method]('resize', schedule);
+			schedule();
+		}).observe(root);
+		update();
 	}
 
 	function stack(root) {
 		var cards = Array.prototype.slice.call(root.querySelectorAll(':scope > .bs-stack__card'));
 		cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
-		if (reduced || !root.classList.contains('bs-stack--scale') || cards.length < 2) { return; }
+		if (!root.classList.contains('bs-stack--scale') || cards.length < 2) { return; }
 		var ticking = false;
 		function update() {
 			ticking = false;
+			if (motion.matches) { return; }
+			// Read before writing. Scaling a card changes its visual rect, not its layout height.
+			var boxes = cards.map(function (card) {
+				return { top: card.getBoundingClientRect().top, height: card.offsetHeight };
+			});
 			cards.forEach(function (card, i) {
-				var next = cards[i + 1];
-				if (!next) { card.style.setProperty('--p', 0); return; }
-				var a = card.getBoundingClientRect(), b = next.getBoundingClientRect();
-				// How far the next card has slid over this one (0..1).
-				var p = Math.min(1, Math.max(0, (a.bottom - b.top) / Math.max(1, a.height)));
-				card.style.setProperty('--p', p.toFixed(3));
+				var a = boxes[i], b = boxes[i + 1];
+				var p = b ? Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height))) : 0;
+				var value = eased(p).toFixed(3);
+				if (card.style.getPropertyValue('--p') !== value) { card.style.setProperty('--p', value); }
 			});
 		}
 		function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 		new IntersectionObserver(function (entries) {
-			var inView = entries[0].isIntersecting;
+			var inView = entries[entries.length - 1].isIntersecting;
 			window[inView ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
 			if (inView) { update(); }
 		}).observe(root);
@@ -55,12 +80,12 @@
 		if (!track) { return; }
 		var distance = 0, pinTop = 0, ticking = false, section = root.closest('.bs-section'), holder = null;
 		function headerBottom() {
-			var head = document.querySelector('.bs-header');
+			var head = document.querySelector('.bs-header.is-stuck .bs-header__sticky') || document.querySelector('.bs-header');
 			return head && /sticky|fixed/.test(getComputedStyle(head).position) ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
 		}
 		/* Pin the whole section when it is short enough, so its heading and buttons stay beside the panels instead of blank space. */
 		function pinSection(gap) {
-			if (!section || section.offsetHeight > window.innerHeight * 1.5 || !section.parentNode) { return false; }
+			if (!section || section.querySelectorAll('[data-bs-hscroll]').length !== 1 || section.offsetHeight > window.innerHeight * 1.5 || !section.parentNode) { return false; }
 			if (!holder) {
 				holder = document.createElement('div');
 				holder.className = 'bs-hscroll-holder';
@@ -81,6 +106,8 @@
 			if (holder) { holder.style.height = ''; section.style.position = ''; section.style.top = ''; }
 		}
 		function pinnable() {
+			// Touch screens keep native sideways swiping, even while the browser toolbar resizes.
+			if (motion.matches || window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) { return false; }
 			var was = root.classList.contains('is-pinned'), fits;
 			root.classList.remove('is-pinned');
 			fits = track.scrollWidth > track.clientWidth + 1 && track.offsetHeight <= window.innerHeight * 0.9;
@@ -90,6 +117,7 @@
 		function measure() {
 			var on = pinnable();
 			root.classList.toggle('is-pinned', on);
+			if (on && track.scrollLeft) { track.scrollLeft = 0; }
 			if (!on) { unpinSection(); root.style.height = ''; root.style.removeProperty('--bs-hs-top'); track.style.transform = ''; distance = 0; return; }
 			distance = Math.max(0, track.scrollWidth - sticky.clientWidth);
 			var gap = headerBottom();
@@ -106,7 +134,7 @@
 			ticking = false;
 			if (!root.classList.contains('is-pinned')) { return; }
 			var p = Math.min(1, Math.max(0, (pinTop - (root.classList.contains('is-section-pin') ? holder : root).getBoundingClientRect().top) / Math.max(1, distance)));
-			track.style.transform = 'translate3d(' + (-p * distance).toFixed(1) + 'px,0,0)';
+			track.style.transform = 'translate3d(' + (-eased(p) * distance).toFixed(2) + 'px,0,0)';
 		}
 		function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 		var startX = 0, startLeft = 0, moved = false, dragging = false;
@@ -131,11 +159,14 @@
 		track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 		track.addEventListener('dragstart', function (e) { e.preventDefault(); });
 		new IntersectionObserver(function (entries) {
-			var inView = entries[0].isIntersecting;
+			var inView = entries[entries.length - 1].isIntersecting;
 			window[inView ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
 			if (inView) { update(); }
 		}).observe(root);
-		new ResizeObserver(measure).observe(track);
+		var sizes = new ResizeObserver(measure);
+		sizes.observe(track);
+		if (section && section.querySelectorAll('[data-bs-hscroll]').length === 1) { sizes.observe(section); }
+		if (motion.addEventListener) { motion.addEventListener('change', measure); }
 		window.addEventListener('resize', measure);
 		root.querySelectorAll('img').forEach(function (img) { if (!img.complete) { img.addEventListener('load', measure, { once: true }); } });
 		measure();
@@ -143,21 +174,28 @@
 
 	/* Zoom Hero: --p goes 0 → 1 while the hero is scrolled through. */
 	function zoomHero(root) {
-		if (reduced) { root.style.setProperty('--p', 1); return; }
-		root.classList.add('is-enhanced');
+		function syncMotion() {
+			root.classList.toggle('is-enhanced', !motion.matches);
+			update();
+		}
+		if (motion.addEventListener) { motion.addEventListener('change', syncMotion); }
 		var ticking = false;
 		function update() {
 			ticking = false;
-			var p = Math.min(1, Math.max(0, -root.getBoundingClientRect().top / Math.max(1, root.offsetHeight - window.innerHeight)));
-			root.style.setProperty('--p', p.toFixed(3));
+			if (motion.matches) { root.style.setProperty('--p', 1); return; }
+			var travel = root.offsetHeight - root.firstElementChild.offsetHeight;
+			// Finish the image reveal before the sticky frame releases, leaving text readable.
+			var p = travel > 1 ? Math.min(1, Math.max(0, -root.getBoundingClientRect().top / (travel * 0.88))) : 1;
+			root.style.setProperty('--p', eased(p).toFixed(3));
 		}
 		function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
 		new IntersectionObserver(function (entries) {
-			var inView = entries[0].isIntersecting;
+			var inView = entries[entries.length - 1].isIntersecting;
 			window[inView ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
+			window[inView ? 'addEventListener' : 'removeEventListener']('resize', onScroll);
 			if (inView) { update(); }
 		}).observe(root);
-		update();
+		syncMotion();
 	}
 
 	function boot() {

@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Chuyển tiếp khi cuộn giữa tiêu đề, hàng và cột trong phần nội dung, có thể tắt ở Hiệu suất. Cuộn ngang vuốt trực tiếp trên điện thoại, giảm khựng khi chuyển bước, xếp thẻ và rời ảnh Zoom Hero.
+
 - Tabs có tiêu đề tùy chỉnh và liên kết “Xem tất cả” dùng chung hoặc riêng cho từng tab.
 - Block Tiêu đề hỗ trợ H5, H6, P, DIV, liên kết toàn tiêu đề và tùy chọn mở tab mới, nofollow cho cả hai liên kết.
 - Có thể bật riêng ngày cập nhật trên thẻ blog và trang bài viết. Ngày này chỉ hiện khi bài được sửa ít nhất 24 giờ sau lúc đăng.

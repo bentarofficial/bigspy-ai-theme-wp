@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'bst_defaults',
 	function ( $d ) {
-		return $d + array( 'motion_intensity' => 'normal', 'motion_style' => 'default', 'page_transition' => 'none', 'site_magnetic' => false, 'site_cursor' => false, 'footer_motion' => 'none' );
+		return $d + array( 'motion_intensity' => 'normal', 'section_flow' => true, 'motion_style' => 'default', 'page_transition' => 'none', 'site_magnetic' => false, 'site_cursor' => false, 'footer_motion' => 'none' );
 	}
 );
 
@@ -20,6 +20,7 @@ add_filter(
 	function ( $fields ) {
 		$fields[] = array( 'id' => 'motion_intensity', 'section' => 'bst_performance', 'type' => 'select', 'label' => __( 'Motion intensity', 'bigspy-ai-theme-wp' ), 'description' => __( 'Scales every block entrance animation at once: distance and duration. Blocks with their own distance keep it. Visitors who ask their device for less motion always get none.', 'bigspy-ai-theme-wp' ), 'choices' => array( 'subtle' => __( 'Subtle', 'bigspy-ai-theme-wp' ), 'normal' => __( 'Normal', 'bigspy-ai-theme-wp' ), 'strong' => __( 'Strong', 'bigspy-ai-theme-wp' ) ) );
 		$fields[] = array( 'id' => 'motion_style', 'section' => 'bst_performance', 'type' => 'select', 'label' => __( 'Motion style', 'bigspy-ai-theme-wp' ), 'description' => __( 'One-click character for all animations. Elegant: slow and smooth. Dynamic: quick with a little bounce. Minimal: fades only, no movement.', 'bigspy-ai-theme-wp' ), 'choices' => array( 'default' => __( 'Theme default', 'bigspy-ai-theme-wp' ), 'elegant' => __( 'Elegant', 'bigspy-ai-theme-wp' ), 'dynamic' => __( 'Dynamic', 'bigspy-ai-theme-wp' ), 'minimal' => __( 'Minimal', 'bigspy-ai-theme-wp' ) ) );
+		$fields[] = array( 'id' => 'section_flow', 'section' => 'bst_performance', 'type' => 'checkbox', 'label' => __( 'Connect sections while scrolling', 'bigspy-ai-theme-wp' ), 'description' => __( 'Gently introduce headings and columns as they enter the screen. Blocks with their own animation keep it. Requires entrance animations and browser support.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'page_transition', 'section' => 'bst_performance', 'type' => 'select', 'label' => __( 'Page transitions', 'bigspy-ai-theme-wp' ), 'description' => __( 'Smooth change between pages of your site, done by the browser (no script). Browsers without support simply load the next page as usual.', 'bigspy-ai-theme-wp' ), 'choices' => array( 'none' => __( 'Off', 'bigspy-ai-theme-wp' ), 'fade' => __( 'Fade', 'bigspy-ai-theme-wp' ), 'slide' => __( 'Slide up', 'bigspy-ai-theme-wp' ) ) );
 		$fields[] = array( 'id' => 'site_magnetic', 'section' => 'bst_performance', 'type' => 'checkbox', 'label' => __( 'Magnetic buttons everywhere', 'bigspy-ai-theme-wp' ), 'description' => __( 'All buttons lean towards the mouse. Computers only.', 'bigspy-ai-theme-wp' ) );
 		$fields[] = array( 'id' => 'site_cursor', 'section' => 'bst_performance', 'type' => 'checkbox', 'label' => __( 'Custom cursor', 'bigspy-ai-theme-wp' ), 'description' => __( 'A dot with a following ring that grows over links. Computers only; the normal cursor stays usable.', 'bigspy-ai-theme-wp' ) );
@@ -33,6 +34,9 @@ add_filter(
 	function ( $classes ) {
 		$classes[] = 'bs-motion--' . bst_choice( bst_mod( 'motion_intensity' ), array( 'subtle', 'normal', 'strong' ), 'normal' );
 		$classes[] = 'bs-motion-style--' . bst_choice( bst_mod( 'motion_style' ), array( 'default', 'elegant', 'dynamic', 'minimal' ), 'default' );
+		if ( bst_mod( 'section_flow' ) ) {
+			$classes[] = 'bs-section-flow';
+		}
 		if ( bst_mod( 'site_magnetic' ) ) {
 			$classes[] = 'bs-site-magnetic';
 		}

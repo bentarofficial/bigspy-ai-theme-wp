@@ -12417,3 +12417,9 @@ msgstr "Cập nhật %s"
 msgid "Last updated date"
 msgstr "Ngày cập nhật gần nhất"
 
+msgid "Connect sections while scrolling"
+msgstr "Chuyển tiếp giữa các phần khi cuộn"
+
+msgid "Gently introduce headings and columns as they enter the screen. Blocks with their own animation keep it. Requires entrance animations and browser support."
+msgstr "Tiêu đề và cột chuyển động nhẹ khi vào màn hình. Khối đã có hiệu ứng riêng giữ nguyên. Cần bật hiệu ứng xuất hiện và dùng trình duyệt hỗ trợ."
+

@@ -14468,3 +14468,9 @@ msgstr ""
 msgid "Last updated date"
 msgstr ""
 
+msgid "Connect sections while scrolling"
+msgstr ""
+
+msgid "Gently introduce headings and columns as they enter the screen. Blocks with their own animation keep it. Requires entrance animations and browser support."
+msgstr ""
+

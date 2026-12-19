@@ -2728,3 +2728,68 @@ a.page-numbers:hover {
 .bs-section:is(#services, #process, #faq, #contact) {
 	scroll-margin-top: calc(var(--bs-header-height, 88px) + var(--wp-admin--admin-bar--height, 0px));
 }
+
+/* Connect adjacent content without pinning a page or delaying the next section.
+   Animate one level only. Keep custom motion, sticky containers and forms independent. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) and (animation-range: entry 0% cover 18svh) {
+		/* Hidden would create a local scroll container and freeze view timelines. */
+		.bs-animations.bs-section-flow .bs-content > .bs-section {
+			overflow: clip;
+		}
+
+		@keyframes bs-flow-in {
+			from { opacity: .78; translate: 0 var(--bs-flow-distance); }
+			to { opacity: 1; translate: 0 0; }
+		}
+
+		.bs-animations.bs-section-flow {
+			--bs-flow-distance: calc(clamp(6px, 1.2svh, 12px) * var(--bs-motion-scale, 1));
+		}
+
+		.bs-section-flow.bs-motion-style--minimal { --bs-flow-distance: 0px; }
+
+		.bs-animations.bs-section-flow :where(.bs-content, .bs-content > .bs-section:not(.bs-animate, .bs-mx-sticky) > .bs-section__inner)
+		> :is(.bs-title, .bs-heading, .bs-text, .bs-icon-box, .bs-image-box, .bs-buttons, .wp-block-heading):not(.bs-animate, :focus-within, :has(.bs-animate)),
+		.bs-animations.bs-section-flow :where(.bs-content, .bs-content > .bs-section:not(.bs-animate, .bs-mx-sticky) > .bs-section__inner)
+		> .bs-row:not(.bs-animate) > .bs-column:not(.bs-animate, :focus-within, :has(.bs-animate, .bs-mx-sticky, .bs-stack, .bs-story, .bs-zhero, .bs-hscroll, .bs-popup, form)) {
+			animation: bs-flow-in auto cubic-bezier(.25, .65, .35, 1) backwards;
+			animation-timeline: view(block);
+			animation-range: entry 0% cover 18svh;
+		}
+	}
+}
+
+/* Shared rhythm for adjacent service cards. */
+.bs-row .bs-column > .bs-icon-box--box-card:only-child .bs-icon-box__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+.bs-row .bs-icon-box--box-card .bs-icon-box__body > .bs-buttons:last-child {
+	margin-top: auto;
+	padding-top: 1em;
+}
+
+.bs-row :is(.bs-icon-box--box-card, .bs-image-box.is-card):focus-within {
+	outline: 2px solid var(--bs-primary);
+	outline-offset: 3px;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+	.bs-row .bs-icon-box--box-card:hover,
+	.bs-row .bs-icon-box:hover .bs-icon-box__icon,
+	.bs-row .bs-image-box--hover-lift:hover,
+	.bs-row .bs-image-box--hover-zoom:hover .bs-image-box__img {
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bs-content .bs-stack:not(.bs-stack--list) > .bs-stack__card {
+		position: relative;
+		top: auto;
+	}
+}
