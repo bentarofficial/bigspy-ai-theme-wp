@@ -4,7 +4,12 @@ body {
 	color: var(--bs-text, #333);
 	font-family: var(--bs-font-body);
 	font-size: var(--bs-fs-base, 16px);
+	font-weight: var(--bs-fw-body, 400);
 	line-height: var(--bs-lh, 1.65);
+}
+
+@media (max-width: 549px) {
+	body { font-size: var(--bs-fs-mobile, var(--bs-fs-base, 16px)); }
 }
 
 /* Same box model as the front end (main.css), so padded wrappers never overflow the canvas. */
@@ -18,10 +23,12 @@ h1, h2, h3, h4, h5, h6 {
 	text-transform: var(--bs-heading-transform, none);
 }
 
-h1 { font-size: var(--bs-h1, 40px); }
-h2 { font-size: var(--bs-h2, 32px); }
-h3 { font-size: var(--bs-h3, 24px); }
+h1 { font-size: clamp(calc(var(--bs-h1, 40px) * .7), 5vw, var(--bs-h1, 40px)); }
+h2 { font-size: clamp(calc(var(--bs-h2, 32px) * .75), 4vw, var(--bs-h2, 32px)); }
+h3 { font-size: clamp(calc(var(--bs-h3, 24px) * .85), 3vw, var(--bs-h3, 24px)); }
 h4 { font-size: var(--bs-h4, 20px); }
+h5 { font-size: var(--bs-h5, 1.1em); }
+h6 { font-size: var(--bs-h6, 1em); }
 
 a {
 	color: var(--bs-link);

@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Trình soạn thảo dùng cùng cỡ tiêu đề H1–H6, độ đậm nội dung và cỡ chữ điện thoại với giao diện ngoài.
+
 - Khối có nền hoặc viền giữ đệm mặc định trên màn hình lớn khi chỉ chỉnh đệm ở tablet hoặc điện thoại.
 - Button cho phép chọn chiều rộng theo tablet và điện thoại, cùng cách căn riêng từng nút trong nhóm dọc trên điện thoại.
 - Nhóm Buttons xếp dọc căn trái, giữa hoặc phải theo từng màn hình, giữ nút ôm chữ trừ khi chọn kéo giãn hoặc toàn chiều rộng.
