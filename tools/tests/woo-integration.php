@@ -166,6 +166,20 @@ try {
 	update_post_meta( $a1, 'price_currency', 'usd' );
 	$offer = bst_listing_schema_offer( $a1 );
 	update_post_meta( $a1, 'price_currency', '' );
+	foreach ( array(
+		array( '$29 / 10 users', '29', 'USD' ),
+		array( '€1.299,50', '1299.5', 'EUR' ),
+		array( '1,250,000 ₫', '1250000', 'VND' ),
+		array( 'CAD $1,299.95', '1299.95', 'CAD' ),
+		array( 'From 19,50 GBP', '19.5', 'GBP' ),
+		array( '14 days free then $29', null, null ),
+		array( '$-10', null, null ),
+		array( '29 / month', null, null ),
+	) as $case ) {
+		update_post_meta( $a1, 'starting_price', $case[0] );
+		$parsed = bst_listing_schema_offer( $a1 );
+		bst_test( $case[1] === ( $parsed['price'] ?? null ) && $case[2] === ( $parsed['priceCurrency'] ?? null ), 'listing: price ' . $case[0] );
+	}
 	delete_post_meta( $a1, 'starting_price' );
 	update_post_meta( $a1, 'pricing_model', 'Free' );
 	$free = bst_listing_schema_offer( $a1 );

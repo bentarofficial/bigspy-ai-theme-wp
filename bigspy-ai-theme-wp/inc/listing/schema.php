@@ -131,14 +131,35 @@ function bst_listing_schema_nodes( $post_id ) {
  * a price (or range) with a currency, or a plan marked free. Otherwise nothing.
  */
 function bst_listing_schema_offer( $post_id ) {
-	$num = function ( $v ) {
-		$v = preg_replace( '/[^0-9.]/', '', str_replace( ',', '.', (string) $v ) );
-		return is_numeric( $v ) ? (float) $v : null;
+	// Read one amount only. A billing unit like "/ 10 users" is not part of the price.
+	$num = function ( $value ) {
+		if ( ! preg_match( '/^\s*(?:from\s+)?(?:[A-Z]{3}\s*)?[$€£¥₫₹]?\s*(\d+(?:[.,]\d+)*)(?![\d.,%]|\s+\d)/iu', (string) $value, $match ) ) {
+			return null;
+		}
+		$amount = $match[1];
+		if ( preg_match( '/^\d{1,3}(,\d{3})+(\.\d+)?$/', $amount ) ) {
+			$amount = str_replace( ',', '', $amount );
+		} elseif ( preg_match( '/^\d{1,3}(\.\d{3})+(,\d+)?$/', $amount ) ) {
+			$amount = str_replace( '.', '', $amount );
+		}
+		$amount = str_replace( ',', '.', $amount );
+		return is_numeric( $amount ) ? (float) $amount : null;
 	};
-	$currency = strtoupper( preg_replace( '/[^A-Za-z]/', '', (string) bst_listing_field( 'price_currency', $post_id, '' ) ) );
+	$currency = strtoupper( trim( (string) bst_listing_field( 'price_currency', $post_id, '' ) ) );
 	$min      = $num( bst_listing_field( 'price_min', $post_id, '' ) );
 	$max      = $num( bst_listing_field( 'price_max', $post_id, '' ) );
-	$start    = $num( bst_listing_field( 'starting_price', $post_id, '' ) );
+	$raw      = trim( (string) bst_listing_field( 'starting_price', $post_id, '' ) );
+	$start    = $num( $raw );
+	if ( ! preg_match( '/^[A-Z]{3}$/', $currency ) ) {
+		$currency = '';
+		// Prefer a code over an ambiguous symbol, e.g. CAD $29.
+		if ( null !== $start && preg_match( '/(?:^(?:from\s+)?|^\D*\d[\d.,]*\s*)(USD|EUR|GBP|VND|AUD|CAD|INR|JPY)(?![a-z])/iu', $raw, $code ) ) {
+			$currency = strtoupper( $code[1] );
+		} elseif ( null !== $start && preg_match( '/^(?:from\s+)?([$€£¥₫₹])|^\d[\d.,]*\s*([$€£¥₫₹])/iu', $raw, $symbol ) ) {
+			$symbols  = array( '$' => 'USD', '€' => 'EUR', '£' => 'GBP', '¥' => 'JPY', '₫' => 'VND', '₹' => 'INR' );
+			$currency = $symbols[ $symbol[1] ?: $symbol[2] ];
+		}
+	}
 	$model    = strtolower( (string) bst_listing_field( 'pricing_model', $post_id, '' ) );
 	if ( null === $min && null === $start && in_array( trim( $model ), array( 'free', 'free plan', '100% free' ), true ) ) {
 		return array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => '' !== $currency && 3 === strlen( $currency ) ? $currency : 'USD' );
