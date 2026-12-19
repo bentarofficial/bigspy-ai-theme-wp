@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Accordion gộp câu hỏi trùng vào một FAQPage trên mỗi trang và ngừng xuất schema khi plugin SEO tiếp quản.
 - Mẫu danh bạ bỏ tài nguyên thư viện ảnh WooCommerce khi không dùng và trì hoãn chạy JavaScript xoay quảng cáo.
 
 - Listing thêm trụ sở, nền tảng, gói miễn phí và tháng kiểm tra giá vào bảng thông tin nhanh, đồng bộ thông tin doanh nghiệp và ứng dụng với schema.

@@ -323,3 +323,21 @@ add_action(
 	},
 	4
 );
+
+/** Collect questions across accordions and drain the queue once in the footer. */
+function bst_seo_accordion_faq( $items = null ) {
+	static $questions = array();
+	if ( null !== $items ) {
+		foreach ( $items as $item ) {
+			$questions[ function_exists( 'mb_strtolower' ) ? mb_strtolower( $item['name'], 'UTF-8' ) : strtolower( $item['name'] ) ] = $item;
+		}
+		return;
+	}
+
+	$entities  = array_values( $questions );
+	$questions = array();
+	if ( $entities && bst_seo_fallback_on() ) {
+		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+add_action( 'wp_footer', 'bst_seo_accordion_faq', 99, 0 );

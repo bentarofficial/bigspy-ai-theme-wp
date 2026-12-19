@@ -23,7 +23,7 @@ if ( '' !== $open_mode ) {
 		(string) $content
 	);
 }
-if ( ! empty( $a['faqSchema'] ) && preg_match_all( '#<summary class="bs-accordion__title">.*?<span class="bs-accordion__text">(.*?)</span>.*?<div class="bs-accordion__content">(.*?)</div>\s*</details>#s', (string) $content, $m, PREG_SET_ORDER ) ) {
+if ( ! empty( $a['faqSchema'] ) && bst_seo_fallback_on() && preg_match_all( '#<summary class="bs-accordion__title">.*?<span class="bs-accordion__text">(.*?)</span>.*?<div class="bs-accordion__content">(.*?)</div>\s*</details>#s', (string) $content, $m, PREG_SET_ORDER ) ) {
 	$faq = array();
 	foreach ( $m as $item ) {
 		$q      = trim( wp_strip_all_tags( $item[1] ) );
@@ -32,9 +32,7 @@ if ( ! empty( $a['faqSchema'] ) && preg_match_all( '#<summary class="bs-accordio
 			$faq[] = array( '@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $answer ) );
 		}
 	}
-	if ( $faq ) {
-		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	}
+	bst_seo_accordion_faq( $faq );
 }
 ?>
 <?php
