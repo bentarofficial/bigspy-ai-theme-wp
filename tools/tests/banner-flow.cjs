@@ -33,14 +33,26 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 						<a class="bs-card__more bs-card__more--button" href="#quote">Read more</a></div></article>`).join('')}
 				</div>
 			</div>
+			<div class="bs-products-wrap bs-product-card--elevated bs-product-hover--zoom">
+				<div class="bs-products-block woocommerce">
+					<ul class="products bs-products-grid" style="--bs-cols-m:2">
+						<li class="product bs-product">
+							<div class="bs-product__media bs-ratio--1-1"><img class="bs-product__img" alt=""></div>
+							<div class="bs-product__body"><h3 class="bs-product__title">Product</h3>
+								<div class="bs-product__actions"><a class="button" href="#quote">View product options</a></div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
 			<div class="bs-row">${cards}</div><section class="bs-section" id="quote"><a class="bs-btn" href="#masthead">Back</a></section>
 			<footer style="height:120vh"></footer></main></body>`);
-		for (const file of ['main','blocks']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
+		for (const file of ['main','blocks','woocommerce']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
 		await page.addScriptTag({ path: path.join(assets, 'js/main.js') });
 		await page.addScriptTag({ path: path.join(assets, 'js/marquee.js') });
 		await page.addScriptTag({ path: path.join(assets, '../blocks/ticker/view.js') });
 		const ticker = page.locator('.bs-ticker');
-		for (const width of [375, 768, 1200]) {
+		for (const width of [320, 375, 768, 1200, 1920]) {
 			await page.setViewportSize({ width, height: 760 });
 			await page.emulateMedia({ reducedMotion: 'reduce' });
 			const item = page.locator('.bs-bgrid__item').first();
@@ -56,7 +68,7 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 				columns: items.filter(el => el.offsetTop === items[0].offsetTop).length,
 				fits: items.every(el => el.scrollWidth <= el.clientWidth)
 			}));
-			assert.deepEqual(gallery, { gap: 12, columns: width === 375 ? 2 : width === 768 ? 3 : 4, fits: true });
+			assert.deepEqual(gallery, { gap: 12, columns: width <= 375 ? 2 : width === 768 ? 3 : 4, fits: true });
 			assert.equal(await page.locator('.bs-marquee__track').first().evaluate(el => parseFloat(getComputedStyle(el).animationDuration) / el.childElementCount), 60);
 			await page.waitForFunction(() => document.querySelectorAll('.bs-ticker__sequence').length === 1);
 			assert.ok(await ticker.evaluate(el => { el.scrollLeft = 240; return el.scrollLeft > 0; }));
@@ -77,7 +89,12 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 					getComputedStyle(button).transform === 'none' &&
 					Math.abs(button.offsetLeft * 2 + button.offsetWidth - card.clientWidth) <= 2;
 			})), 'post layout or reduced motion at ' + width);
-			await (width === 768 ? more : item).click();
+			const product = page.locator('.bs-product__actions .button');
+			await product.hover();
+			assert.ok(await page.locator('.bs-product, .bs-product__img, .bs-product__actions .button')
+				.evaluateAll(nodes => nodes.length === 3 && nodes.every(el => getComputedStyle(el).transform === 'none')),
+				'product hover motion at ' + width);
+			await (width === 768 ? more : width === 320 ? product : item).click();
 			await page.waitForSelector('.is-stuck');
 			await page.waitForFunction(() => document.querySelector('#quote').getBoundingClientRect().top < 200);
 			const gap = await page.evaluate(() => document.querySelector('#quote').getBoundingClientRect().top -
@@ -92,6 +109,8 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 		assert.equal(await page.locator('.bs-bgrid').evaluate(el => el.offsetHeight), 460);
 		await page.locator('.bs-bgrid__item').first().hover();
 		await page.waitForFunction(() => getComputedStyle(document.querySelector('.bs-bgrid__item')).transform !== 'none');
+		await page.locator('.bs-product__actions .button').hover();
+		await page.waitForFunction(() => getComputedStyle(document.querySelector('.bs-product')).transform !== 'none');
 		console.log('Banner flow OK');
 	} finally { await browser.close(); }
 })();

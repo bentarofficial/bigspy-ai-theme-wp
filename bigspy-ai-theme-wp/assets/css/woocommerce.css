@@ -1474,9 +1474,11 @@ ul.products li.bs-product {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	ul.products li.bs-product,
-	.bs-product .bs-product__img,
-	.bs-product-btn--hover .bs-product__actions {
+	ul.products li.product.bs-product,
+	ul.products li.product.bs-product .bs-product__img,
+	ul.products li.product.bs-product .bs-product__actions,
+	ul.products li.product.bs-product .bs-product__actions .button {
 		transition: none;
+		transform: none;
 	}
 }
