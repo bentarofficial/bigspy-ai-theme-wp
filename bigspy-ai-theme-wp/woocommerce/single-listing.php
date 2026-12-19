@@ -7,6 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+add_action( 'wp_enqueue_scripts', 'bst_listing_skip_gallery_assets', 100 );
 get_header( 'shop' );
 $GLOBALS['bst_listing_layout'] = true;
 // The description is printed below, so WooCommerce tabs would repeat it.

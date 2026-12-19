@@ -18,6 +18,25 @@ add_filter(
 	}
 );
 
+/** Only the directory template registers this callback, before the shop header. */
+function bst_listing_skip_gallery_assets() {
+	$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+	if ( has_shortcode( $content, 'product_page' ) || has_block( 'woocommerce/product-gallery', $content ) || has_block( 'woocommerce/product-image-gallery', $content ) ) {
+		return;
+	}
+	// Integrations that render their own gallery can return an empty list.
+	$handles = apply_filters( 'bst_listing_dequeue_assets', array( 'wc-single-product', 'zoom', 'wc-zoom', 'flexslider', 'wc-flexslider', 'photoswipe', 'wc-photoswipe', 'photoswipe-ui-default', 'wc-photoswipe-ui-default' ) );
+	foreach ( $handles as $handle ) {
+		wp_dequeue_script( $handle );
+	}
+	if ( ! array_intersect( array( 'wc-photoswipe-ui-default', 'photoswipe-ui-default' ), $handles ) || wp_script_is( 'wc-photoswipe-ui-default' ) || wp_script_is( 'photoswipe-ui-default' ) ) {
+		return;
+	}
+	wp_dequeue_style( 'photoswipe-default-skin' );
+	wp_dequeue_style( 'photoswipe' );
+	remove_action( 'wp_footer', 'woocommerce_photoswipe' );
+}
+
 /** True while the directory layout template is printing a listing. */
 function bst_listing_layout_active() {
 	return ! empty( $GLOBALS['bst_listing_layout'] );

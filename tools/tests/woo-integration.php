@@ -305,9 +305,26 @@ try {
 		$GLOBALS['wp_query']->queried_object_id = $lp;
 		$GLOBALS['wp_query']->set( 'post_type', 'product' );
 		bst_test( str_ends_with( apply_filters( 'template_include', 'x.php' ), 'woocommerce/single-listing.php' ) || ! is_product(), 'listing: product pages use the directory layout' );
+		wp_enqueue_script( 'wc-single-product', '/single.js' );
+		wp_enqueue_script( 'wc-photoswipe-ui-default', '/gallery.js' );
+		wp_enqueue_style( 'photoswipe-default-skin', '/skin.css' );
+		add_action( 'wp_footer', 'woocommerce_photoswipe' );
+		add_filter( 'bst_listing_dequeue_assets', '__return_empty_array' );
+		bst_listing_skip_gallery_assets();
+		remove_filter( 'bst_listing_dequeue_assets', '__return_empty_array' );
+		bst_test( wp_script_is( 'wc-single-product' ) && wp_style_is( 'photoswipe-default-skin' ), 'listing: custom gallery can retain assets' );
+		$original_content = get_post_field( 'post_content', $lp, 'raw' );
+		wp_update_post( array( 'ID' => $lp, 'post_content' => '[product_page id="123"]' ) );
+		bst_listing_skip_gallery_assets();
+		bst_test( wp_script_is( 'wc-single-product' ) && wp_script_is( 'wc-photoswipe-ui-default' ), 'listing: embedded product retains gallery' );
+		wp_update_post( array( 'ID' => $lp, 'post_content' => wp_slash( $original_content ) ) );
+		bst_listing_skip_gallery_assets();
+		bst_test( ! wp_script_is( 'wc-single-product' ) && ! wp_script_is( 'wc-photoswipe-ui-default' ) && ! wp_style_is( 'photoswipe-default-skin' ) && ! has_action( 'wp_footer', 'woocommerce_photoswipe' ), 'listing: directory skips gallery scripts, style and markup' );
 		update_option( 'bst_feature_listing', array( 'sponsored_on' => 1, 'single_layout' => 0 ) );
 		bst_test( ! str_ends_with( apply_filters( 'template_include', 'x.php' ), 'single-listing.php' ), 'listing: directory layout can be turned off' );
 	}
+	bst_sponsored_pool_html();
+	bst_test( wp_script_is( 'bst-sponsored' ) && 'defer' === wp_scripts()->get_data( 'bst-sponsored', 'strategy' ), 'listing: sponsored rotation script deferred' );
 	$dir = bst_category_directory_html();
 	bst_test( '' === $dir || ( str_contains( $dir, 'bst-catdir__nav' ) && str_contains( $dir, 'bst-catdir__section' ) ), 'listing: category directory renders navigation and sections' );
 	bst_test( str_contains( bst_collection_h1( '<p>Intro</p>' ), 'class="bst-collection-title"' ) && '<h1>Own</h1>' === bst_collection_h1( '<h1>Own</h1>' ), 'listing: collection pages get one H1 unless the content has one' );
