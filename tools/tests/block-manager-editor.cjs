@@ -8,7 +8,7 @@ const filters = new Map();
 const window = {
   bstEditor: { disabledBlocks: [] },
   wp: {
-    element: {}, i18n: { __: text => text }, blockEditor: {}, components: {},
+    element: { createElement: (type, props, ...children) => ({ type, children }) }, i18n: { __: text => text }, blockEditor: {}, components: {},
     compose: { createHigherOrderComponent: callback => callback },
     hooks: { addFilter: (hook, namespace, callback) => filters.set(namespace, callback) }
   }
@@ -34,3 +34,13 @@ const core = { attributes: {}, supports: { html: true } };
 assert.equal(register(core, 'core/paragraph'), core);
 assert.equal(core.attributes.bsDesign, undefined);
 console.log('BLOCK_MANAGER_EDITOR', checked, 'block types passed');
+
+// Exercise the inline style emitted by the editor filter for boxed blocks.
+const panel = filters.get('bst/design-panel')('edit');
+function style(design) {
+  const tree = panel({ name: 'bst/text', clientId: 'test', attributes: { bsDesign: design } });
+  return tree.children.find(child => child && child.type === 'style').children[0];
+}
+assert.match(style({ bg: '#fff', plM: '0' }), /@media not all and \(max-width:549px\).*padding:20px/);
+assert.match(style({ bw: '1', ptM: 8, pbT: 4 }), /@media not all and \(max-width:849px\).*padding:20px/);
+assert.doesNotMatch(style({ bg: '#fff', pl: 0, ptM: 8 }), /padding:20px/);

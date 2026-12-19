@@ -568,6 +568,10 @@ Broken line" );
 }
 // G-130: shared Design layer. Old designs print the same CSS; each new key prints its rule.
 function bst_t_design() {
+	$mobile_pad = bst_design_css( array( 'bg' => '#fff', 'plM' => '0' ), '.x' );
+	bst_test( str_contains( $mobile_pad, '@media not all and (max-width:549px){.x:where(' ) && str_contains( $mobile_pad, '{padding:20px}}@media (max-width:549px){.x{padding-left:0}}' ), 'design: mobile padding preserves desktop and tablet spacing' );
+	$tablet_pad = bst_design_css( array( 'bw' => '1', 'ptM' => 8, 'pbT' => 4 ), '.x' );
+	bst_test( str_contains( $tablet_pad, '@media not all and (max-width:849px){.x:where(' ), 'design: tablet padding takes precedence over mobile' );
 	$legacy = '.x{margin-top:10px;background-color:#fff;border-radius:8px;overflow:hidden;box-shadow:0 3px 6px -4px rgba(0,0,0,.16),0 3px 6px rgba(0,0,0,.1);transition:background-color .3s ease,color .3s ease,border-color .3s ease,border-radius .3s ease,box-shadow .3s ease,transform .3s ease}.x:where(.bs-column,.bs-row,.bs-text,.bs-heading,.bs-buttons,.bs-icon-list,.bs-counter,.bs-social,.bs-title,.bs-code,.bs-share,.bs-star-rating,.bs-progress){padding:20px}@media (max-width:549px){.x{font-size:14px;--bs-fs:14px}}@media (hover:hover){.x:hover{transform:translateY(-5px)}}';
 	bst_test( $legacy === bst_design_css( array( 'mt' => 10, 'bg' => '#fff', 'br' => 8, 'depth' => 2, 'hmove' => 5, 'fsM' => 14 ), '.x' ), 'design: legacy bsDesign CSS unchanged' );
 	$cases = array(

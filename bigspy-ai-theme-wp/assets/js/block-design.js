@@ -317,9 +317,16 @@
 		return out;
 	}
 
+	function hasPadding(d, suffix) {
+		return SIDES.some(function (side) {
+			var value = d['p' + side[0] + suffix];
+			return value != null && String(value).trim() !== '';
+		});
+	}
+
 	function needsSpace(d) {
 		var boxed = !!d.bg || (len(d.bw) !== '' && len(d.bw) !== '0');
-		return boxed && !Object.keys(d).some(function (k) { return /^p[trbl](T|M)?$/.test(k) && String(d[k]).trim() !== ''; });
+		return boxed && !hasPadding(d, '');
 	}
 
 	function hasHover(d) {
@@ -364,7 +371,9 @@
 			if (r.length) {
 				var block = sel + '{' + r.join(';') + '}';
 				if (dev[0] === '' && needsSpace(d)) {
-					block += sel + ':where(.bs-column,.bs-row,.bs-text,.bs-heading,.bs-buttons,.bs-icon-list,.bs-counter,.bs-social,.bs-title,.bs-code,.bs-share,.bs-star-rating,.bs-progress){padding:20px}';
+					var limit = hasPadding(d, 'T') ? 849 : (hasPadding(d, 'M') ? 549 : 0);
+					var space = sel + ':where(.bs-column,.bs-row,.bs-text,.bs-heading,.bs-buttons,.bs-icon-list,.bs-counter,.bs-social,.bs-title,.bs-code,.bs-share,.bs-star-rating,.bs-progress){padding:20px}';
+					block += limit ? '@media not all and (max-width:' + limit + 'px){' + space + '}' : space;
 				}
 				var ta = d['ta' + dev[0]];
 				var M = { left: 'margin-left:0;margin-right:auto', center: 'margin-left:auto;margin-right:auto', right: 'margin-left:auto;margin-right:0' };

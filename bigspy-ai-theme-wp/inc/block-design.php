@@ -390,18 +390,19 @@ function bst_design_rules_extra( $d, $suffix ) {
 	return $out;
 }
 
-/** Background or border set but no padding anywhere: content would touch the edge. */
-function bst_design_needs_space( $d ) {
-	$boxed = ( '' !== bst_design_color( $d['bg'] ?? '' ) ) || ( '' !== bst_design_len( $d['bw'] ?? '' ) && '0' !== bst_design_len( $d['bw'] ?? '' ) );
-	if ( ! $boxed ) {
-		return false;
-	}
-	foreach ( $d as $k => $v ) {
-		if ( preg_match( '/^p[trbl](T|M)?$/', (string) $k ) && '' !== trim( (string) $v ) ) {
-			return false;
+function bst_design_has_padding( $d, $suffix ) {
+	foreach ( array( 'pt', 'pr', 'pb', 'pl' ) as $key ) {
+		if ( '' !== trim( (string) ( $d[ $key . $suffix ] ?? '' ) ) ) {
+			return true;
 		}
 	}
-	return true;
+	return false;
+}
+
+/** Keep automatic spacing above the first explicit padding breakpoint. */
+function bst_design_needs_space( $d ) {
+	$boxed = ( '' !== bst_design_color( $d['bg'] ?? '' ) ) || ( '' !== bst_design_len( $d['bw'] ?? '' ) && '0' !== bst_design_len( $d['bw'] ?? '' ) );
+	return $boxed && ! bst_design_has_padding( $d, '' );
 }
 
 function bst_design_has_hover( $d ) {
@@ -460,7 +461,9 @@ function bst_design_css( $d, $selector ) {
 		}
 		$block = $selector . '{' . implode( ';', $rules ) . '}';
 		if ( '' === $suffix && bst_design_needs_space( $d ) ) {
-			$block .= $selector . ':where(.bs-column,.bs-row,.bs-text,.bs-heading,.bs-buttons,.bs-icon-list,.bs-counter,.bs-social,.bs-title,.bs-code,.bs-share,.bs-star-rating,.bs-progress){padding:20px}';
+			$limit = bst_design_has_padding( $d, 'T' ) ? 849 : ( bst_design_has_padding( $d, 'M' ) ? 549 : 0 );
+			$space = $selector . ':where(.bs-column,.bs-row,.bs-text,.bs-heading,.bs-buttons,.bs-icon-list,.bs-counter,.bs-social,.bs-title,.bs-code,.bs-share,.bs-star-rating,.bs-progress){padding:20px}';
+			$block .= $limit ? '@media not all and (max-width:' . $limit . 'px){' . $space . '}' : $space;
 		}
 		$ta    = (string) ( $d[ 'ta' . $suffix ] ?? '' );
 		if ( in_array( $ta, array( 'left', 'center', 'right' ), true ) ) {
