@@ -19,10 +19,20 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 			<div class="bs-gallery bs-gallery--hover-zoom"><div class="bs-gallery__grid">
 				${'<figure class="bs-gallery__item"><a href="#quote"><span class="bs-gallery__frame"><img class="bs-gallery__img" width="400" height="200" alt=""></span></a><figcaption class="bs-gallery__caption">'.concat('campaign'.repeat(12), '</figcaption></figure>').repeat(4)}
 			</div></div>
+			<div class="bs-marquee"><div class="bs-marquee__track"><span>Services</span></div>
+				<div class="bs-marquee__track" aria-hidden="true"><span>Services</span></div></div>
+			<div class="bs-ticker bs-ticker--fade" tabindex="0" data-bs-ticker='{"mode":"loop","widths":["50%","65%","85%"],"speed":50}'>
+				<div class="bs-ticker__track"><div class="bs-ticker__sequence">
+					${'<div class="bs-ticker__slide"><a href="#quote">Quote</a></div>'.repeat(4)}
+				</div></div>
+			</div>
 			<div class="bs-row">${cards}</div><section class="bs-section" id="quote"><a class="bs-btn" href="#masthead">Back</a></section>
 			<footer style="height:120vh"></footer></main></body>`);
 		for (const file of ['main','blocks']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
 		await page.addScriptTag({ path: path.join(assets, 'js/main.js') });
+		await page.addScriptTag({ path: path.join(assets, 'js/marquee.js') });
+		await page.addScriptTag({ path: path.join(assets, '../blocks/ticker/view.js') });
+		const ticker = page.locator('.bs-ticker');
 		for (const width of [375, 768, 1200]) {
 			await page.setViewportSize({ width, height: 760 });
 			await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -40,6 +50,18 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 				fits: items.every(el => el.scrollWidth <= el.clientWidth)
 			}));
 			assert.deepEqual(gallery, { gap: 12, columns: width === 375 ? 2 : width === 768 ? 3 : 4, fits: true });
+			assert.equal(await page.locator('.bs-marquee__track').first().evaluate(el => parseFloat(getComputedStyle(el).animationDuration) / el.childElementCount), 60);
+			await page.waitForFunction(() => document.querySelectorAll('.bs-ticker__sequence').length === 1);
+			assert.ok(await ticker.evaluate(el => { el.scrollLeft = 240; return el.scrollLeft > 0; }));
+			await page.emulateMedia({ reducedMotion: 'no-preference' });
+			await ticker.locator('[inert]').first().waitFor({ state: 'attached' });
+			assert.equal(await ticker.evaluate(el => el.scrollLeft), 0);
+			await ticker.focus();
+			for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+			assert.ok(await ticker.evaluate(el => el.scrollLeft > 0 && el.contains(document.activeElement)));
+			await page.keyboard.press('Tab');
+			assert.equal(await ticker.evaluate(el => el.scrollLeft), 0);
+			await page.emulateMedia({ reducedMotion: 'reduce' });
 			await item.click();
 			await page.waitForSelector('.is-stuck');
 			await page.waitForFunction(() => document.querySelector('#quote').getBoundingClientRect().top < 200);

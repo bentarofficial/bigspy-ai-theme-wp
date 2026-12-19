@@ -8,6 +8,8 @@
 		var reduced = matchMedia('(prefers-reduced-motion: reduce)'), animation, frame, visible = true, hovered = false, touched = false, focused = false;
 		function pause() {
 			if (!animation) { return; }
+			// Native scrolling (Tab or reduced motion) must not offset the animated track.
+			if (!focused && !root.contains(document.activeElement)) { root.scrollLeft = 0; }
 			if (!visible || focused || (config.pause && (hovered || touched))) { animation.pause(); }
 			else { animation.play(); }
 		}
