@@ -12,7 +12,7 @@ try {
 		bst_t_off();
 		update_option( 'bst_features', bst_feature_ids() );
 	} else {
-		foreach ( array( 'on', 'webp', 'smtp', 'related', 'code', 'forms', 'cf7', 'aid', 'hero', 'listing', 'design', 'flatsome', 'accordion' ) as $test ) {
+		foreach ( array( 'on', 'webp', 'smtp', 'related', 'code', 'forms', 'cf7', 'aid', 'hero', 'listing', 'design', 'flatsome', 'title', 'accordion' ) as $test ) {
 			if ( function_exists( 'bst_t_' . $test ) ) {
 				call_user_func( 'bst_t_' . $test );
 			}
@@ -24,6 +24,24 @@ try {
 
 function bst_t_flatsome() {
 	bst_test( shortcode_exists( 'ux_text' ) && false !== strpos( do_shortcode( '[ux_text]x[/ux_text]' ), 'x' ), 'flatsome: shortcodes work while on' );
+}
+
+function bst_t_title() {
+	$render = function ( $attrs ) {
+		return do_blocks( '<!-- wp:bst/title ' . wp_json_encode( $attrs ) . ' /-->' );
+	};
+	$attrs = array( 'text' => '<a href="/old"><em>News</em></a>', 'linkText' => 'More', 'linkUrl' => '/all' );
+	$old   = $render( $attrs );
+	bst_test( str_contains( $old, '<h2 ' ) && str_contains( $old, 'href="/old"' ) && ! str_contains( $old, 'target=' ), 'title: default retains inline link' );
+	$html = $render( $attrs + array( 'titleUrl' => '/news', 'newTab' => true, 'nofollow' => true, 'tag' => 'p' ) );
+	bst_test( str_contains( $html, '<p class="bs-title__text' ) && str_contains( $html, 'href="/news"' ) && str_contains( $html, '<em>News</em>' ) && ! str_contains( $html, '/old' ), 'title: whole link replaces inline anchor and keeps emphasis' );
+	bst_test( 2 === substr_count( $html, 'target="_blank" rel="noopener noreferrer nofollow"' ) && str_contains( $html, 'aria-label="More — News"' ), 'title: both links use flags and right link names section' );
+	$bad = $render( array( 'text' => 'Hello', 'tag' => 'script', 'titleUrl' => 'javascript:alert(1)' ) );
+	bst_test( str_contains( $bad, '<h2 ' ) && ! str_contains( $bad, '<a ' ), 'title: rejects invalid tag and URL' );
+	foreach ( array( 'h5', 'h6', 'div' ) as $tag ) {
+		$html = $render( array( 'tag' => $tag, 'text' => 'Hello', 'titleUrl' => '/news', 'nofollow' => true ) );
+		bst_test( str_contains( $html, '<' . $tag . ' class="bs-title__text' ) && str_contains( $html, 'rel="nofollow"' ) && ! str_contains( $html, 'target=' ), 'title: same window ' . $tag );
+	}
 }
 
 function bst_t_accordion() {

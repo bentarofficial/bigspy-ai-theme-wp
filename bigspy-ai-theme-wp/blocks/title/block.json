@@ -48,6 +48,18 @@
 			"type": "string",
 			"default": ""
 		},
+		"titleUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"newTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"nofollow": {
+			"type": "boolean",
+			"default": false
+		},
 		"number": {
 			"type": "string",
 			"default": ""

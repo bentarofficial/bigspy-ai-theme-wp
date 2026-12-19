@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Block Tiêu đề hỗ trợ H5, H6, P, DIV, liên kết toàn tiêu đề và tùy chọn mở tab mới, nofollow cho cả hai liên kết.
 - Có thể bật riêng ngày cập nhật trên thẻ blog và trang bài viết. Ngày này chỉ hiện khi bài được sửa ít nhất 24 giờ sau lúc đăng.
 
 - Trong Tùy biến → Liên hệ, chọn loại và tên nhà xuất bản cho JSON-LD. Chỉ đưa thông tin liên hệ vào khi bật tùy chọn, luôn bỏ địa chỉ cá nhân.

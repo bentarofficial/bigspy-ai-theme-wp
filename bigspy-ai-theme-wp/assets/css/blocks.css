@@ -880,6 +880,18 @@ input[type="submit"]:hover,
 	white-space: nowrap;
 }
 
+p.bs-title__text, div.bs-title__text {
+	font-family: var(--bs-font-heading, inherit);
+	font-weight: 700;
+}
+.bs-title__text .bs-title__anchor { color: inherit; text-decoration: none; }
+.bs-title__text .bs-title__anchor:hover { text-decoration: underline; }
+@media (max-width: 549px) {
+	.bs-title__row { flex-wrap: wrap; }
+	.bs-title__text, .bs-title__link { overflow-wrap: anywhere; }
+	.bs-title__link { white-space: normal; }
+}
+
 .bs-title--align-center .bs-title__link {
 	margin-left: 0;
 }

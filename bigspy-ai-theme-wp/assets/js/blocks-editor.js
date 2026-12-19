@@ -1529,11 +1529,16 @@
 		return el(Fragment, null,
 			el(Inspector, null,
 				el(Panel, { title: __('Title', T) },
-					el(Select, Object.assign({ label: __('Tag', T), options: { h1: 'H1', h2: 'H2', h3: 'H3', h4: 'H4' } }, bind('tag'))),
+					el(Select, Object.assign({ label: __('Tag', T), options: { h1: 'H1', h2: 'H2', h3: 'H3', h4: 'H4', h5: 'H5', h6: 'H6', p: 'P', div: 'DIV' } }, bind('tag'))),
 					el(Text, Object.assign({ label: __('Number before the title (optional)', T), help: __('For example 01 for step-by-step sections.', T) }, bind('number'))),
 					el(B.IconPicker, { label: __('Icon before the title (optional)', T), value: a.icon, onChange: function (v) { props.setAttributes({ icon: v || '' }); } }),
+					el(Text, Object.assign({ label: __('Title', T) + ' URL', type: 'url' }, bind('titleUrl')))
+				),
+				el(Panel, { title: __('Links', T) },
 					el(Text, Object.assign({ label: __('“View all” text', T) }, bind('linkText'))),
-					el(Text, Object.assign({ label: __('“View all” link', T), type: 'url' }, bind('linkUrl')))
+					el(Text, Object.assign({ label: __('“View all” link', T), type: 'url' }, bind('linkUrl'))),
+					el(Toggle, Object.assign({ label: __('Open in new tab', T) }, bind('newTab', true))),
+					el(Toggle, Object.assign({ label: 'rel="nofollow"' }, bind('nofollow', true)))
 				)
 			),
 			el(B.StyleTab, null,
