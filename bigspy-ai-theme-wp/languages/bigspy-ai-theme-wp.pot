@@ -14423,3 +14423,42 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
+msgid "%1$s (as of %2$s)"
+msgstr ""
+
+msgid "Fact: free plan"
+msgstr ""
+
+msgid "Free plan"
+msgstr ""
+
+msgid "Fact: headquarters"
+msgstr ""
+
+msgid "Headquarters"
+msgstr ""
+
+msgid "Fact: platforms"
+msgstr ""
+
+msgid "Platforms"
+msgstr ""
+
+msgid "City, country"
+msgstr ""
+
+msgid "Web, iOS, Android, Windows, macOS…"
+msgstr ""
+
+msgid "Price checked on"
+msgstr ""
+
+msgid "Has a free plan"
+msgstr ""
+
+msgid "Quick facts"
+msgstr ""
+
+msgid "Shown in the facts table and the schema, so search and AI answers can quote them. Pricing shows \"as of\" the month you checked it."
+msgstr ""
+

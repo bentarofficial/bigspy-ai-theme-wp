@@ -73,7 +73,16 @@ function bst_listing_schema_nodes( $post_id ) {
 	if ( '' !== $brand_url ) {
 		$brand['url'] = $brand_url;
 	}
+	$founded = (string) bst_listing_field( 'founded_year', $post_id, '' );
+	if ( preg_match( '/^[0-9]{4}$/', $founded ) && (int) $founded > 1800 && (int) $founded <= (int) gmdate( 'Y' ) ) {
+		$brand['foundingDate'] = $founded;
+	}
+	$hq = wp_strip_all_tags( (string) bst_listing_field( 'headquarters', $post_id, '' ) );
+	if ( '' !== $hq ) {
+		$brand['address'] = $hq;
+	}
 	$nodes['bigspy_listing_organization'] = $brand;
+	$platforms = bst_listing_platforms_text( $post_id );
 
 	$description = (string) get_post_meta( $post_id, 'rank_math_description', true );
 	$description = '' !== $description ? $description : wp_strip_all_tags( get_post_field( 'post_excerpt', $post_id ) );
@@ -83,7 +92,7 @@ function bst_listing_schema_nodes( $post_id ) {
 		'@type'               => 'SoftwareApplication',
 		'@id'                 => $link . '#software',
 		'name'                => $title,
-		'operatingSystem'     => 'Web',
+		'operatingSystem'     => '' !== $platforms ? $platforms : 'Web',
 		'applicationCategory' => $category ? html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ) : 'BusinessApplication',
 		'publisher'           => array( '@id' => $link . '#listed-organization' ),
 	);
@@ -161,7 +170,8 @@ function bst_listing_schema_offer( $post_id ) {
 		}
 	}
 	$model    = strtolower( (string) bst_listing_field( 'pricing_model', $post_id, '' ) );
-	if ( null === $min && null === $start && in_array( trim( $model ), array( 'free', 'free plan', '100% free' ), true ) ) {
+	$free = '1' === (string) bst_listing_field( 'free_plan', $post_id, '' ) || in_array( trim( $model ), array( 'free', 'free plan', '100% free', 'freemium' ), true );
+	if ( null === $min && $free ) {
 		return array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => '' !== $currency && 3 === strlen( $currency ) ? $currency : 'USD' );
 	}
 	if ( 3 !== strlen( $currency ) ) {

@@ -12372,3 +12372,42 @@ msgstr "Công cụ trong bài"
 msgid "On this page"
 msgstr "Trong bài này"
 
+msgid "%1$s (as of %2$s)"
+msgstr "%1$s (tính đến %2$s)"
+
+msgid "Fact: free plan"
+msgstr "Thông tin: gói miễn phí"
+
+msgid "Free plan"
+msgstr "Gói miễn phí"
+
+msgid "Fact: headquarters"
+msgstr "Thông tin: trụ sở"
+
+msgid "Headquarters"
+msgstr "Trụ sở"
+
+msgid "Fact: platforms"
+msgstr "Thông tin: nền tảng"
+
+msgid "Platforms"
+msgstr "Nền tảng"
+
+msgid "City, country"
+msgstr "Thành phố, quốc gia"
+
+msgid "Web, iOS, Android, Windows, macOS…"
+msgstr "Web, iOS, Android, Windows, macOS…"
+
+msgid "Price checked on"
+msgstr "Ngày kiểm tra giá"
+
+msgid "Has a free plan"
+msgstr "Có gói miễn phí"
+
+msgid "Quick facts"
+msgstr "Thông tin nhanh"
+
+msgid "Shown in the facts table and the schema, so search and AI answers can quote them. Pricing shows \"as of\" the month you checked it."
+msgstr "Hiện trong bảng thông tin và schema để công cụ tìm kiếm và AI trích dẫn. Giá hiện kèm \"tính đến\" tháng bạn kiểm tra."
+

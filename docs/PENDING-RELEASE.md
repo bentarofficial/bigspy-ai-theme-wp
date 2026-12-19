@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Listing thêm trụ sở, nền tảng, gói miễn phí và tháng kiểm tra giá vào bảng thông tin nhanh, đồng bộ thông tin doanh nghiệp và ứng dụng với schema.
+
 - Listing bỏ kiểu Product trong dữ liệu Rank Math khi thiếu cả thông tin chào bán, đánh giá và điểm tổng hợp, giữ các kiểu khác trên cùng thực thể.
 
 - Listing đọc giá và tiền tệ từ giá khởi điểm cho schema Offer, tách số người dùng khỏi số tiền và nhận diện dấu phân cách hàng nghìn.

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** The 21 listing fields of the old theme (ACF group_bigspy_listing): meta key => type. */
+/** The 21 listing fields of the old theme (ACF group_bigspy_listing) plus 4 entity facts: meta key => type. */
 function bst_listing_fields() {
 	return array(
 		'tool_tagline'    => 'text',
@@ -31,6 +31,10 @@ function bst_listing_fields() {
 		'official_url'    => 'url',
 		'homepage_url'    => 'url',
 		'affiliate_url'   => 'url',
+		'headquarters'    => 'text',
+		'platforms'       => 'text',
+		'free_plan'       => 'bool',
+		'price_checked'   => 'text',
 	);
 }
 
@@ -195,25 +199,65 @@ function bst_listing_terms( $post_id, $taxonomy ) {
 	return is_array( $terms ) ? $terms : array();
 }
 
-/** Facts table rows: dynamic attributes first, else the fixed fields of older listings. */
+/** Platforms field as one line ("Web, iOS, Android"), or ''. */
+function bst_listing_platforms_text( $post_id = 0 ) {
+	$raw = wp_strip_all_tags( (string) bst_listing_field( 'platforms', $post_id, '' ) );
+	return implode( ', ', array_filter( array_map( 'trim', preg_split( '/[,\n|]+/', $raw ) ) ) );
+}
+
+/** "Month YYYY" of the price check, from a date or "YYYY-MM" in the price_checked field, or ''. */
+function bst_listing_price_checked( $post_id = 0 ) {
+	$raw  = trim( (string) bst_listing_field( 'price_checked', $post_id, '' ) );
+	if ( ! preg_match( '/^(\d{4})-(\d{2})(?:-(\d{2}))?$/', $raw, $parts ) || ! checkdate( (int) $parts[2], (int) ( $parts[3] ?? 1 ), (int) $parts[1] ) ) {
+		return '';
+	}
+	return wp_date( 'F Y', gmmktime( 0, 0, 0, (int) $parts[2], 1, (int) $parts[1] ), new DateTimeZone( 'UTC' ) );
+}
+
+/**
+ * Facts table rows: dynamic attributes first, else the fixed fields of older listings. The entity
+ * facts answer engines quote (pricing with its check date, free plan, company, founded, HQ,
+ * platforms) are added after the attributes when filled and not already there under that label.
+ */
 function bst_listing_facts( $post_id = 0 ) {
 	$post_id  = bst_listing_id( $post_id );
 	$category = bst_listing_terms( $post_id, 'product_cat' );
 	$rating   = bst_listing_rating( $post_id );
 	$facts    = bst_listing_attributes( $post_id );
-	if ( ! $facts ) {
-		$add = function ( $label, $value ) use ( &$facts ) {
-			if ( '' !== (string) $value ) {
-				$facts[] = array( 'label' => $label, 'value' => (string) $value );
-			}
-		};
-		$add( bst_listing_text( 'fact_pricing' ), bst_listing_price_label( $post_id ) );
-		$add( bst_listing_text( 'fact_company' ), bst_listing_field( 'company_name', $post_id, '' ) );
-		$add( bst_listing_text( 'fact_founded' ), bst_listing_field( 'founded_year', $post_id, '' ) );
-		foreach ( array( 'free_trial' => bst_listing_text( 'fact_free_trial' ), 'api_available' => bst_listing_text( 'fact_api' ) ) as $key => $label ) {
-			$value = bst_listing_field( $key, $post_id, '' );
-			$add( $label, '' === $value ? '' : ( $value ? bst_listing_text( 'yes' ) : bst_listing_text( 'no' ) ) );
+	$custom   = (bool) $facts;
+	$have     = array();
+	$lower    = function_exists( 'mb_strtolower' ) ? 'mb_strtolower' : 'strtolower';
+	foreach ( $facts as $fact ) {
+		$have[ $lower( trim( (string) $fact['label'] ) ) ] = true;
+	}
+	$add = function ( $label, $value ) use ( &$facts, &$have, $lower ) {
+		$key = $lower( trim( (string) $label ) );
+		if ( '' !== (string) $value && ! isset( $have[ $key ] ) ) {
+			$facts[]      = array( 'label' => $label, 'value' => (string) $value );
+			$have[ $key ] = true;
 		}
+	};
+	$yes_no = function ( $key ) use ( $post_id ) {
+		$value = bst_listing_field( $key, $post_id, '' );
+		return '' === $value ? '' : ( $value ? bst_listing_text( 'yes' ) : bst_listing_text( 'no' ) );
+	};
+	$price   = (string) bst_listing_price_label( $post_id );
+	$checked = bst_listing_price_checked( $post_id );
+	if ( '' !== $price && '' !== $checked ) {
+		/* translators: 1: price such as "From $10 / month", 2: month and year */
+		$price = sprintf( __( '%1$s (as of %2$s)', 'bigspy-ai-theme-wp' ), $price, $checked );
+	}
+	$add( bst_listing_text( 'fact_pricing' ), $price );
+	$add( bst_listing_text( 'fact_free_plan' ), $yes_no( 'free_plan' ) );
+	if ( ! $custom ) {
+		$add( bst_listing_text( 'fact_free_trial' ), $yes_no( 'free_trial' ) );
+	}
+	$add( bst_listing_text( 'fact_company' ), wp_strip_all_tags( (string) bst_listing_field( 'company_name', $post_id, '' ) ) );
+	$add( bst_listing_text( 'fact_founded' ), bst_listing_field( 'founded_year', $post_id, '' ) );
+	$add( bst_listing_text( 'fact_headquarters' ), wp_strip_all_tags( (string) bst_listing_field( 'headquarters', $post_id, '' ) ) );
+	$add( bst_listing_text( 'fact_platforms' ), bst_listing_platforms_text( $post_id ) );
+	if ( ! $custom ) {
+		$add( bst_listing_text( 'fact_api' ), $yes_no( 'api_available' ) );
 	}
 	if ( $category ) {
 		$facts[] = array( 'label' => bst_listing_text( 'fact_category' ), 'value' => $category[0]->name );
