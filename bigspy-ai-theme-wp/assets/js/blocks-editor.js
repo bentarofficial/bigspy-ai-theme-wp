@@ -832,7 +832,7 @@
 		return el(Fragment, null,
 			el(Inspector, null,
 				el(Panel, { title: __('Layout', 'bigspy-ai-theme-wp') },
-					el(Select, Object.assign({ label: __('Content width', 'bigspy-ai-theme-wp'), options: { boxed: __('Container', 'bigspy-ai-theme-wp'), narrow: __('Narrow (800px)', 'bigspy-ai-theme-wp'), full: __('Full width', 'bigspy-ai-theme-wp') } }, bind('contentWidth'))),
+					el(Select, Object.assign({ label: __('Content width', 'bigspy-ai-theme-wp'), options: { boxed: __('Container', 'bigspy-ai-theme-wp'), narrow: __('Narrow (800px)', 'bigspy-ai-theme-wp'), full: __('Full width', 'bigspy-ai-theme-wp'), flush: __('Edge to edge', 'bigspy-ai-theme-wp') } }, bind('contentWidth'))),
 					el(Range, Object.assign({ label: __('Padding top/bottom – desktop', 'bigspy-ai-theme-wp'), max: 300, reset: 80 }, bind('paddingDesktop'))),
 					el(Range, Object.assign({ label: __('Padding top/bottom – tablet', 'bigspy-ai-theme-wp'), max: 300, reset: 60 }, bind('paddingTablet'))),
 					el(Range, Object.assign({ label: __('Padding top/bottom – mobile', 'bigspy-ai-theme-wp'), max: 300, reset: 40 }, bind('paddingMobile'))),

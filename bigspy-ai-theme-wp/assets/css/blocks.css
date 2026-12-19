@@ -262,6 +262,12 @@ input[type="submit"]:hover,
 	max-width: none;
 }
 
+.bs-section.bs-section--flush > .bs-section__inner,
+.bs-section .bs-section.bs-section--flush > .bs-section__inner {
+	max-width: none;
+	padding-inline: 0;
+}
+
 .bs-section__inner > :last-child {
 	margin-bottom: 0;
 }

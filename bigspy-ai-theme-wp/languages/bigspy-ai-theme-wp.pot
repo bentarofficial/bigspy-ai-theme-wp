@@ -14474,3 +14474,6 @@ msgstr ""
 msgid "Gently introduce headings and columns as they enter the screen. Blocks with their own animation keep it. Requires entrance animations and browser support."
 msgstr ""
 
+msgid "Edge to edge"
+msgstr ""
+

@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $a       = (array) $attributes;
-$width   = bst_choice( $a['contentWidth'] ?? 'boxed', array( 'boxed', 'narrow', 'full' ), 'boxed' );
+$width   = bst_choice( $a['contentWidth'] ?? 'boxed', array( 'boxed', 'narrow', 'full', 'flush' ), 'boxed' );
 $valign  = bst_choice( $a['verticalAlign'] ?? 'center', array( 'top', 'center', 'bottom' ), 'center' );
 $scheme  = bst_choice( $a['textScheme'] ?? '', array( '', 'light', 'dark' ), '' );
 $unit    = 'vh' === ( $a['minHeightUnit'] ?? 'px' ) ? 'vh' : 'px';
