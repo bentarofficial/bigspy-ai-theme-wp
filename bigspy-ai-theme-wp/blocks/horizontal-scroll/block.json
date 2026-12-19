@@ -5,7 +5,7 @@
 	"title": "Horizontal Scroll",
 	"category": "bigspy",
 	"icon": "arrow-right-alt",
-	"description": "A section that moves sideways while visitors scroll down normally: panels of projects, a timeline or a collection slide across, then the page continues. Nothing blocks scrolling. On phones the panels become a swipeable row.",
+	"description": "Drag or swipe to browse panels.",
 	"textdomain": "bigspy-ai-theme-wp",
 	"keywords": [
 		"horizontal",
@@ -35,6 +35,7 @@
 		}
 	},
 	"supports": {
+		"inserter": false,
 		"anchor": true,
 		"html": false,
 		"align": [

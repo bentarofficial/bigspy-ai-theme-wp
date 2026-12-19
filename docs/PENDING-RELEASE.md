@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Ngừng đề xuất Horizontal Scroll và bỏ ghim cuộn dọc trên trang cũ. Thêm hai mẫu Row là Numbered Steps và Project Grid.
+
 - Thu gọn dấu +, chữ và khoảng đệm trên các nút thêm khối trong List View.
 
 - Ticker trở lại đúng vị trí khi chạy tiếp sau khi cuộn tay ở chế độ giảm chuyển động hoặc dùng Tab đi qua các liên kết.

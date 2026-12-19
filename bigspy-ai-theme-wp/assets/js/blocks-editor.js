@@ -1156,6 +1156,36 @@
 		);
 	}, saveInner);
 
+	// Inserter presets use ordinary rows so every column remains editable.
+	if (wp.blocks.registerBlockVariation) {
+		wp.blocks.registerBlockVariation('bst/row', {
+			name: 'numbered-steps',
+			title: __('Numbered Steps', 'bigspy-ai-theme-wp'),
+			icon: 'editor-ol',
+			scope: ['inserter'],
+			innerBlocks: ['01', '02', '03'].map(function (number) {
+				return ['bst/column', { spanDesktop: 4, spanTablet: 4, spanMobile: 12 }, [
+					['bst/heading', { text: number, tag: 'p', size: 44 }],
+					['bst/heading', { tag: 'h3', size: 22 }],
+					['bst/text']
+				]];
+			})
+		});
+		wp.blocks.registerBlockVariation('bst/row', {
+			name: 'project-grid',
+			title: __('Project Grid', 'bigspy-ai-theme-wp'),
+			icon: 'screenoptions',
+			scope: ['inserter'],
+			innerBlocks: [1, 2, 3, 4].map(function () {
+				return ['bst/column', { spanDesktop: 6, spanTablet: 6, spanMobile: 12 }, [
+					['bst/image'],
+					['bst/heading', { tag: 'h3', size: 24 }],
+					['bst/text']
+				]];
+			})
+		});
+	}
+
 	register('column', function (props) {
 		var a = props.attributes;
 		var bind = B.binder(props);

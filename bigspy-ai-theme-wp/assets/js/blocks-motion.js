@@ -264,7 +264,6 @@
 				control(props, 'label', __('Accessible label', T))
 			)),
 			el('div', be.useBlockProps({ className: 'bst-motion-editor bst-motion-editor--hscroll', style: { '--bs-hs-w': (props.attributes.panelWidth || 70) + 'cqw', '--bs-hs-gap': (undefined === props.attributes.gap ? 32 : props.attributes.gap) + 'px' } }),
-				el(c.Notice, { status: 'info', isDismissible: false }, __('On the site, visitors scroll down and these panels slide sideways. On phones they become a swipeable row.', T)),
 				el(be.InnerBlocks, { allowedBlocks: ['bigspy/hscroll-panel'], orientation: 'horizontal', template: [['bigspy/hscroll-panel'], ['bigspy/hscroll-panel'], ['bigspy/hscroll-panel']] }))
 		);
 	}, save: save });

@@ -41,7 +41,7 @@ function bst_ai_profile_rules() {
 		'Build every page from this theme\'s blocks (bst/* and bigspy/*) so the owner can edit it visually. Never use core/html (Custom HTML) or core/freeform for layout, sections or styling.',
 		'Structure: bst/section > bst/row > bst/column, with bst/heading, bst/text, bst/buttons and bst/image inside. Spacing and backgrounds come from section options, not CSS.',
 		'Hero: the first block is bst/banner or bst/slider with "align":"full". The theme then puts it flush under the header on desktop and phones. Exactly one H1 per page.',
-		'Prefer dynamic blocks and turn motion on: bst/slider, bst/marquee, bigspy/ticker, bigspy/animated-text, bigspy/stack-cards, bigspy/bento, bigspy/expand-gallery, bigspy/hover-reveal, bigspy/scroll-story, bigspy/horizontal-scroll, bigspy/zoom-hero, bst/counter, bst/before-after.',
+		'Prefer dynamic blocks and turn motion on: bst/slider, bst/marquee, bigspy/ticker, bigspy/animated-text, bigspy/stack-cards, bigspy/bento, bigspy/expand-gallery, bigspy/hover-reveal, bigspy/scroll-story, bigspy/zoom-hero, bst/counter, bst/before-after.',
 		'Any block accepts entrance motion: bsAnimation (see animations), bsAnimationDelay (ms), bsAnimationDuration (ms), bsStagger (ms between children), bsHoverEffect (see hover_effects). Give each section an entrance animation and stagger its cards.',
 		'At most 2 blocks with "pin": true per page, never in adjacent sections; one or two "heavy" blocks per page.',
 		'Styling order: block options, then Style presets (bsPresets), then Customizer > Additional CSS. bst/code only for small illustrations.',

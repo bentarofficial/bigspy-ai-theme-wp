@@ -73,73 +73,14 @@
 		}).observe(root);
 	}
 
-	/* Horizontal Scroll: when the panels overflow and fit the screen height, the wrapper grows by the
-	   sideways distance and the track follows vertical progress, in both directions. Otherwise it is a plain row. */
+	/* Legacy panels move only on horizontal input. */
 	function hscroll(root) {
 		var sticky = root.firstElementChild, track = sticky && sticky.firstElementChild;
 		if (!track) { return; }
-		var distance = 0, pinTop = 0, ticking = false, section = root.closest('.bs-section'), holder = null;
-		function headerBottom() {
-			var head = document.querySelector('.bs-header.is-stuck .bs-header__sticky') || document.querySelector('.bs-header');
-			return head && /sticky|fixed/.test(getComputedStyle(head).position) ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
-		}
-		/* Pin the whole section when it is short enough, so its heading and buttons stay beside the panels instead of blank space. */
-		function pinSection(gap) {
-			if (!section || section.querySelectorAll('[data-bs-hscroll]').length !== 1 || section.offsetHeight > window.innerHeight * 1.5 || !section.parentNode) { return false; }
-			if (!holder) {
-				holder = document.createElement('div');
-				holder.className = 'bs-hscroll-holder';
-				section.parentNode.insertBefore(holder, section);
-				holder.appendChild(section);
-			}
-			var h = section.offsetHeight, top = root.getBoundingClientRect().top - section.getBoundingClientRect().top;
-			pinTop = h <= window.innerHeight - gap ? gap + (window.innerHeight - gap - h) / 2 : Math.min(gap, Math.max(window.innerHeight - h, (window.innerHeight + gap - sticky.offsetHeight) / 2 - top));
-			section.style.position = 'sticky';
-			section.style.top = pinTop.toFixed(1) + 'px';
-			holder.style.height = h + distance + 'px';
-			root.classList.add('is-section-pin');
-			root.style.height = '';
-			return true;
-		}
-		function unpinSection() {
-			root.classList.remove('is-section-pin');
-			if (holder) { holder.style.height = ''; section.style.position = ''; section.style.top = ''; }
-		}
-		function pinnable() {
-			// Touch screens keep native sideways swiping, even while the browser toolbar resizes.
-			if (motion.matches || window.matchMedia('(max-width: 767px), (pointer: coarse)').matches) { return false; }
-			var was = root.classList.contains('is-pinned'), fits;
-			root.classList.remove('is-pinned');
-			fits = track.scrollWidth > track.clientWidth + 1 && track.offsetHeight <= window.innerHeight * 0.9;
-			root.classList.toggle('is-pinned', was);
-			return fits;
-		}
-		function measure() {
-			var on = pinnable();
-			root.classList.toggle('is-pinned', on);
-			if (on && track.scrollLeft) { track.scrollLeft = 0; }
-			if (!on) { unpinSection(); root.style.height = ''; root.style.removeProperty('--bs-hs-top'); track.style.transform = ''; distance = 0; return; }
-			distance = Math.max(0, track.scrollWidth - sticky.clientWidth);
-			var gap = headerBottom();
-			root.style.height = '';
-			if (!pinSection(gap)) {
-				unpinSection();
-				pinTop = gap + Math.max(0, (window.innerHeight - gap - sticky.offsetHeight) / 2);
-				root.style.setProperty('--bs-hs-top', pinTop.toFixed(1) + 'px');
-				root.style.height = sticky.offsetHeight + distance + 'px';
-			}
-			update();
-		}
-		function update() {
-			ticking = false;
-			if (!root.classList.contains('is-pinned')) { return; }
-			var p = Math.min(1, Math.max(0, (pinTop - (root.classList.contains('is-section-pin') ? holder : root).getBoundingClientRect().top) / Math.max(1, distance)));
-			track.style.transform = 'translate3d(' + (-eased(p) * distance).toFixed(2) + 'px,0,0)';
-		}
-		function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+		track.tabIndex = 0;
 		var startX = 0, startLeft = 0, moved = false, dragging = false;
 		track.addEventListener('pointerdown', function (e) {
-			if ('mouse' !== e.pointerType || 0 !== e.button || root.classList.contains('is-pinned') || track.scrollWidth <= track.clientWidth + 1) { return; }
+			if ('mouse' !== e.pointerType || 0 !== e.button || track.scrollWidth <= track.clientWidth + 1) { return; }
 			dragging = true;
 			moved = false;
 			startX = e.clientX;
@@ -158,18 +99,6 @@
 		window.addEventListener('pointercancel', endDrag);
 		track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 		track.addEventListener('dragstart', function (e) { e.preventDefault(); });
-		new IntersectionObserver(function (entries) {
-			var inView = entries[entries.length - 1].isIntersecting;
-			window[inView ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
-			if (inView) { update(); }
-		}).observe(root);
-		var sizes = new ResizeObserver(measure);
-		sizes.observe(track);
-		if (section && section.querySelectorAll('[data-bs-hscroll]').length === 1) { sizes.observe(section); }
-		if (motion.addEventListener) { motion.addEventListener('change', measure); }
-		window.addEventListener('resize', measure);
-		root.querySelectorAll('img').forEach(function (img) { if (!img.complete) { img.addEventListener('load', measure, { once: true }); } });
-		measure();
 	}
 
 	/* Zoom Hero: --p goes 0 → 1 while the hero is scrolled through. */
