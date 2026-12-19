@@ -1,0 +1,48 @@
+/* Browser regression for banner grids and sticky section links. Run with node tools/tests/banner-flow.cjs. */
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('../lib/env.cjs').playwright();
+const assets = path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets');
+const cards = ['icon-box', 'image-box', 'testimonial', 'team', 'price'].map(name =>
+	`<div class="bs-column"><div class="bs-${name}"><p>Service</p><a class="bs-btn" href="#quote">Quote</a></div></div>`).join('');
+const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
+	<span class="bs-bgrid__bg"></span><span class="bs-bgrid__text"><span class="bs-bgrid__sub">Services</span>
+	<span class="bs-bgrid__title">${'Long campaign headline '.repeat(5)}</span></span></a>`;
+(async () => {
+	const browser = await chromium.launch({ executablePath: process.env.BST_CHROME || undefined });
+	try {
+		const page = await browser.newPage();
+		await page.setContent(`<body style="--bs-sticky-h:108px">
+			<header id="masthead" class="bs-header has-sticky"><div class="bs-header__sticky"><div style="height:108px">Menu</div></div></header>
+			<main class="bs-main bs-content"><div class="bs-banner"><a href="#quote">Quote</a></div>
+			<h2 class="bs-heading">Services</h2><div class="bs-bgrid bs-bgrid--hover-lift">${[1,2,3].map(cell).join('')}</div>
+			<div class="bs-row">${cards}</div><section class="bs-section" id="quote"><a class="bs-btn" href="#masthead">Back</a></section>
+			<footer style="height:120vh"></footer></main></body>`);
+		for (const file of ['main','blocks']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
+		await page.addScriptTag({ path: path.join(assets, 'js/main.js') });
+		for (const width of [375, 768, 1200]) {
+			await page.setViewportSize({ width, height: 760 });
+			await page.emulateMedia({ reducedMotion: 'reduce' });
+			const item = page.locator('.bs-bgrid__item').first();
+			await item.hover();
+			assert.equal(await item.evaluate(el => getComputedStyle(el).transform), 'none');
+			assert.ok(await page.locator('.bs-bgrid__text').evaluateAll(nodes => nodes.every(el =>
+				el.offsetHeight <= el.parentElement.clientHeight && el.scrollWidth <= el.parentElement.clientWidth)), 'clipped title at ' + width);
+			await item.click();
+			await page.waitForSelector('.is-stuck');
+			await page.waitForFunction(() => document.querySelector('#quote').getBoundingClientRect().top < 200);
+			const gap = await page.evaluate(() => document.querySelector('#quote').getBoundingClientRect().top -
+				document.querySelector('.bs-header__sticky').getBoundingClientRect().bottom);
+			assert.ok(gap >= 0 && gap <= 24, 'sticky gap ' + gap);
+			await page.locator('#quote a').click();
+			await page.waitForFunction(() => scrollY === 0);
+			assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+		}
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.locator('.bs-bgrid__title').evaluateAll(nodes => nodes.forEach(el => { el.textContent = 'Short'; }));
+		assert.equal(await page.locator('.bs-bgrid').evaluate(el => el.offsetHeight), 460);
+		await page.locator('.bs-bgrid__item').first().hover();
+		await page.waitForFunction(() => getComputedStyle(document.querySelector('.bs-bgrid__item')).transform !== 'none');
+		console.log('Banner flow OK');
+	} finally { await browser.close(); }
+})();

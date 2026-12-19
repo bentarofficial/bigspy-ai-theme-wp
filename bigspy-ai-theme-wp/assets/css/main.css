@@ -2725,6 +2725,10 @@ a.page-numbers:hover {
 	width: 100%;
 }
 
+:where(body:has(#masthead.has-sticky)) .bs-main .bs-section[id]:not(.bs-section-anchor) {
+	scroll-margin-top: calc(var(--bs-sticky-h, 64px) + var(--wp-admin--admin-bar--height, 0px) + 12px);
+}
+
 .bs-section:is(#services, #process, #faq, #contact) {
 	scroll-margin-top: calc(var(--bs-header-height, 88px) + var(--wp-admin--admin-bar--height, 0px));
 }
