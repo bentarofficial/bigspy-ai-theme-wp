@@ -1403,7 +1403,7 @@ p.bs-title__text, div.bs-title__text {
 	text-transform: uppercase;
 }
 
-.bs-price {
+p.bs-price {
 	margin: .2em 0 1em;
 	color: var(--bs-primary);
 	font-family: var(--bs-font-heading);
@@ -3178,16 +3178,24 @@ p.bs-title__text, div.bs-title__text {
 .bs-team--minimal .bs-team__body { padding: 14px 0 0; }
 
 /* ================================================================ 1.29 – Price table */
-.bs-price { --pa: var(--bs-price-accent, var(--bs-primary)); position: relative; display: flex; flex-direction: column; height: 100%; margin-bottom: 1.5em; padding: 32px 28px; background: #fff; border-radius: 18px; transition: transform .3s ease, box-shadow .3s ease; }
+/* The pricing pattern uses p.bs-price for the amount alone. */
+.bs-price:where(div) { min-width: 0; overflow-wrap: anywhere; --pa: var(--bs-price-accent, var(--bs-primary, #2454bc)); position: relative; display: flex; flex-direction: column; height: 100%; margin-bottom: 1.5em; padding: clamp(22px, 4vw, 32px) clamp(16px, 3vw, 28px); background: #fff; border-radius: 18px; transition: box-shadow .3s ease; }
+:is(.bs-column, .bst-column-inner) > div.bs-price:only-child { margin-bottom: 0; }
+:is(.bs-column, .bst-column-inner) > div.bs-price:not(:only-child) { height: auto; }
 .bs-price--align-center { text-align: center; }
 .bs-price--card { box-shadow: 0 8px 28px rgba(15, 23, 42, .08); }
 .bs-price--bordered { border: 2px solid color-mix(in srgb, var(--pa) 18%, #e5e7eb); }
 .bs-price--minimal { padding: 24px 0; background: transparent; }
 .bs-price--gradient { color: #fff; background: linear-gradient(160deg, var(--pa), color-mix(in srgb, var(--pa) 45%, var(--bs-secondary))); }
-.bs-price.is-featured { transform: translateY(-8px); box-shadow: 0 22px 50px color-mix(in srgb, var(--pa) 28%, transparent); }
+.bs-price.is-featured { box-shadow: 0 22px 50px color-mix(in srgb, var(--pa) 28%, transparent); }
 .bs-price--bordered.is-featured { border-color: var(--pa); }
-.bs-price:hover { transform: translateY(-6px); }
-.bs-price.is-featured:hover { transform: translateY(-12px); }
+div.bs-price:is(:hover, :focus-within) { box-shadow: 0 16px 40px rgba(15, 23, 42, .15); }
+.bs-price.is-featured:is(:hover, :focus-within) { box-shadow: 0 24px 54px color-mix(in srgb, var(--pa) 36%, transparent); }
+.bs-price__btn:focus-visible { outline: 3px solid var(--pa); outline-offset: 3px; }
+.bs-price--gradient .bs-price__btn:focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+	div.bs-price, .bs-price .bs-price__btn { transition: none; }
+}
 /* Badge sits centred on the top edge so it never covers the title. */
 .bs-price__badge { position: absolute; top: 0; left: 50%; z-index: 2; transform: translate(-50%, -50%); white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 12px rgba(15, 23, 42, .15); padding: 5px 14px; color: #fff; background: linear-gradient(135deg, var(--pa), var(--bs-secondary)); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
 .bs-price__title { margin: 0 0 6px; font-size: 1.2em; }
@@ -3204,7 +3212,7 @@ p.bs-title__text, div.bs-title__text {
 .bs-price__features li.is-off { opacity: .45; text-decoration: line-through; }
 .bs-price__features li.is-off .bs-icon { color: var(--bs-alert, #dc2626); }
 .bs-price--gradient .bs-price__features li .bs-icon { color: #fff; }
-.bs-price__btn { width: 100%; margin-top: auto; }
+.bs-price__btn { width: 100%; margin-top: auto; white-space: normal; text-align: center; }
 .bs-price.is-featured .bs-price__btn { background: linear-gradient(135deg, var(--pa), var(--bs-secondary)); border-color: transparent; color: #fff; }
 .bs-price--gradient .bs-price__btn { background: #fff !important; color: var(--pa) !important; border-color: #fff; }
 

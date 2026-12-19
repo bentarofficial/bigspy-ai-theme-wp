@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Price Table tách kiểu chữ khỏi mẫu giá cũ, căn nút gói nổi bật và hỗ trợ focus bàn phím.
 - Team Member căn hàng liên kết, giữ ảnh tròn và hiển thị đủ tiểu sử dài trên lớp phủ kể cả khi thiếu ảnh.
 - Testimonial giữ đúng căn lề tác giả, ảnh đại diện tròn và khoảng cách linh hoạt khi hiển thị nhiều nhận xét trong Row.
 - Image Box giữ tỷ lệ ảnh khi xếp dọc, tự giãn lớp phủ theo mô tả dài và hỗ trợ focus bàn phím cùng tùy chọn giảm chuyển động.
