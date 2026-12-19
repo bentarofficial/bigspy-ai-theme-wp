@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Image Box giữ tỷ lệ ảnh khi xếp dọc, tự giãn lớp phủ theo mô tả dài và hỗ trợ focus bàn phím cùng tùy chọn giảm chuyển động.
 - Icon Box co biểu tượng và khoảng đệm trên màn hình hẹp, căn nút cuối thẻ trong cùng hàng và phản hồi khi dùng bàn phím. Tắt hiệu ứng nâng thẻ khi người xem chọn giảm chuyển động.
 
 - Chuyển tiếp khi cuộn giữa tiêu đề, hàng và cột trong phần nội dung, có thể tắt ở Hiệu suất. Cuộn ngang vuốt trực tiếp trên điện thoại, giảm khựng khi chuyển bước, xếp thẻ và rời ảnh Zoom Hero.
