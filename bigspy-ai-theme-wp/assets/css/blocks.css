@@ -3264,7 +3264,8 @@ div.bs-price:is(:hover, :focus-within) { box-shadow: 0 16px 40px rgba(15, 23, 42
 .bs-price__features li.is-off { opacity: .45; text-decoration: line-through; }
 .bs-price__features li.is-off .bs-icon { color: var(--bs-alert, #dc2626); }
 .bs-price--gradient .bs-price__features li .bs-icon { color: #fff; }
-.bs-price__btn { width: 100%; margin-top: auto; white-space: normal; text-align: center; }
+.bs-price .bs-price__btn { width: 100%; margin-top: auto; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.bs-price__btn > .rich-text { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .bs-price.is-featured .bs-price__btn { background: linear-gradient(135deg, var(--pa), var(--bs-secondary)); border-color: transparent; color: #fff; }
 .bs-price--gradient .bs-price__btn { background: #fff !important; color: var(--pa) !important; border-color: #fff; }
 

@@ -10,7 +10,7 @@ function column(style, editor, long) {
 		<h3 class="bs-price__title">Plan</h3>
 		<div class="bs-price__amount"><span class="bs-price__value">$90</span><span class="bs-price__period">/month</span></div>
 		<ul class="bs-price__features"><li><span>${'Feature'.repeat(long ? 45 : 1)}</span></li></ul>
-		<${tag} class="bs-btn bs-price__btn">${editor ? '<span>Buy</span>' : 'Buy'}</${editor ? 'span' : 'a'}></div>`;
+		<${tag} class="bs-btn bs-price__btn">${editor ? '<span>Buy</span>' : 'Buy'.repeat(long ? 30 : 1)}</${editor ? 'span' : 'a'}></div>`;
 	return '<div class="bs-column">' + (editor ? '<div class="bst-column-inner">' + card + '</div>' : card) + '</div>';
 }
 
@@ -25,7 +25,7 @@ function column(style, editor, long) {
 			for (const name of editor ? ['main','blocks','editor'] : ['main','blocks']) {
 				await page.addStyleTag({ path: path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets/css', name + '.css') });
 			}
-			for (const width of [1200, 768, 375]) {
+			for (const width of [1920, 1200, 768, 375, 320]) {
 				await page.setViewportSize({ width, height: 700 });
 				await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 				await page.evaluate(() => window.scrollTo(0, 0));
