@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Có thể bật riêng ngày cập nhật trên thẻ blog và trang bài viết. Ngày này chỉ hiện khi bài được sửa ít nhất 24 giờ sau lúc đăng.
+
 - Trong Tùy biến → Liên hệ, chọn loại và tên nhà xuất bản cho JSON-LD. Chỉ đưa thông tin liên hệ vào khi bật tùy chọn, luôn bỏ địa chỉ cá nhân.
 
 - Cho phép tùy chỉnh mô tả website, danh sách trang và số bài mới trong llms.txt (0–50).

@@ -981,6 +981,27 @@ bst_test( bst_seo_fallback_on() && false !== strpos( $bst_h, '<meta name="descri
 preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $bst_h, $bst_m );
 $bst_types = $bst_m ? wp_list_pluck( (array) ( json_decode( $bst_m[1], true )['@graph'] ?? array() ), '@type' ) : array();
 bst_test( ! array_diff( array( 'Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Person', 'BlogPosting' ), $bst_types ), 'seo: JSON-LD graph with breadcrumb, author and article ' . implode( ',', $bst_types ) );
+bst_test( ! in_array( 'updated', bst_blog_meta_selected( 'blog' ), true ) && ! in_array( 'updated', bst_blog_meta_selected( 'single' ), true ), 'updated: off by default' );
+set_theme_mod( 'single_meta_updated', true );
+bst_test( in_array( 'updated', bst_blog_meta_selected( 'single' ), true ) && ! in_array( 'updated', bst_blog_meta_selected( 'blog' ), true ), 'updated: independent single setting' );
+remove_theme_mod( 'single_meta_updated' );
+set_theme_mod( 'blog_meta_updated', true );
+bst_test( in_array( 'updated', bst_blog_meta_selected( 'blog' ), true ) && ! in_array( 'updated', bst_blog_meta_selected( 'single' ), true ), 'updated: independent card setting' );
+remove_theme_mod( 'blog_meta_updated' );
+$bst_original_post = get_post();
+$GLOBALS['post'] = clone $bst_original_post;
+$GLOBALS['post']->post_date = $GLOBALS['post']->post_date_gmt = '2025-01-01 12:00:00';
+$GLOBALS['post']->post_modified = $GLOBALS['post']->post_modified_gmt = '2025-01-02 11:59:59';
+ob_start();
+bst_post_meta( array( 'updated' ) );
+bst_test( '' === ob_get_clean(), 'updated: under 24 hours leaves no empty wrapper' );
+$GLOBALS['post']->post_modified = $GLOBALS['post']->post_modified_gmt = '2025-01-02 12:00:00';
+ob_start();
+bst_post_meta( array( 'date', 'updated' ) );
+$bst_meta_html = ob_get_clean();
+bst_test( 2 === substr_count( $bst_meta_html, '<time ' ) && false !== strpos( $bst_meta_html, 'bs-meta__updated' ) && false !== strpos( $bst_meta_html, get_the_modified_date( DATE_W3C ) ), 'updated: at 24 hours both dates appear' );
+$GLOBALS['post'] = $bst_original_post;
+
 $bst_acc = '<!-- wp:bst/accordion {"faqSchema":true} --><!-- wp:bst/accordion-item {"title":"How?"} --><p>Answer</p><!-- /wp:bst/accordion-item --><!-- /wp:bst/accordion -->';
 $bst_html = do_blocks( $bst_acc . $bst_acc . str_replace( 'How?', 'Why?', $bst_acc ) );
 ob_start();
