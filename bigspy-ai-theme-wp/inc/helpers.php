@@ -474,7 +474,7 @@ function bst_sidebar_position() {
 
 	// A sidebar without widgets must not reserve an empty column.
 	// Admins still see the column with an "Add widgets" link so the setting does not look broken.
-	if ( 'none' !== $position && ! is_active_sidebar( bst_sidebar_id() ) && ! current_user_can( 'edit_theme_options' ) ) {
+	if ( 'none' !== $position && ! is_active_sidebar( bst_sidebar_id() ) && ! current_user_can( 'edit_theme_options' ) && ! bst_sidebar_defaults_apply() ) {
 		$position = 'none';
 	}
 	return apply_filters( 'bst_sidebar_position', $position );

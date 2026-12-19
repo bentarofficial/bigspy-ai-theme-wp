@@ -2303,6 +2303,32 @@ a.page-numbers:hover {
 	.bs-sbm-above .bs-layout__sidebar:not(.bs-shop-sidebar) { order: -1; }
 }
 
+/* Default blog sidebar (inc/sidebar-defaults.php): the column stretches so only "On this page" sticks. */
+.bs-sbd__list { margin: 0; padding: 0; list-style: none; }
+.bs-sbd__list li, .bs-sbd__toc li { padding: 0; border: 0; }
+.bs-sbd__list li + li { margin-top: 12px; }
+.bs-sbd__tool, .bs-sbd__post { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+.bs-sbd__tool:hover strong, .bs-sbd__post:hover span { color: var(--bs-primary); }
+.bs-sbd__tool span, .bs-sbd__post span { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.bs-sbd__tool small, .bs-sbd__post time { margin-top: 2px; font-size: .82em; opacity: .7; }
+.bs-sbd__logo { flex: none; width: 40px; height: 40px; object-fit: contain; border: 1px solid var(--bs-border); border-radius: 10px; background: #fff; }
+.bs-sbd__thumb { flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 8px; }
+.bs-sbd__post span { font-weight: 600; font-size: .95em; }
+.bs-sbd__cats { margin: 0; padding: 0; list-style: none; }
+.bs-sbd__cats li { display: flex; justify-content: space-between; gap: 8px; }
+.bs-sbd__cats a { color: inherit; text-decoration: none; }
+.bs-sbd__toc { margin: 0; padding: 0; list-style: none; max-height: calc(100vh - var(--bs-sticky-h, 0px) - 140px); overflow: auto; }
+.bs-sbd__toc a { display: block; padding: 5px 0 5px 14px; border-left: 2px solid var(--bs-border); color: inherit; font-size: .92em; line-height: 1.4; text-decoration: none; opacity: .8; }
+.bs-sbd__toc .bs-sbd__h3 a { padding-left: 26px; font-size: .86em; }
+.bs-sbd__toc a:hover, .bs-sbd__toc a[aria-current] { color: var(--bs-primary); border-left-color: var(--bs-primary); opacity: 1; }
+@media (min-width: 850px) {
+	.bs-layout__sidebar.bs-sidebar--defaults { position: static; align-self: stretch; }
+	body:not(.bs-sidebar-static) .bs-sidebar--defaults .bs-sbd--toc { position: sticky; top: calc(var(--bs-sticky-h, 0px) + 30px); }
+}
+@media (max-width: 849px) {
+	.bs-sbd--toc { display: none; }
+}
+
 /* Main menu styles (1.53). --bs-nav-ind = indicator colour (Header → Main menu → Underline / pill colour). */
 .bs-menu { --bs-nav-ind: var(--bs-nav-indicator, var(--bs-primary)); }
 .bs-menu > li > a { position: relative; transition: color .2s, background-color .2s, box-shadow .2s, transform .2s; }

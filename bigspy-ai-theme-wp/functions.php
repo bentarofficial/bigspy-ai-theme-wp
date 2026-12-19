@@ -50,6 +50,7 @@ $bst_includes = array(
 	'inc/block-attr-presets.php',
 	'inc/sidebar-options.php',
 	'inc/blog-options.php',
+	'inc/sidebar-defaults.php',
 	'inc/blog-layouts.php',
 	'inc/blog-extras.php',
 	'inc/shop-options.php',

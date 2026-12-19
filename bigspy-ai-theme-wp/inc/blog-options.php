@@ -246,7 +246,7 @@ add_filter(
 );
 
 /** Add ids to H2/H3 and put a "Contents" list on top when there are at least $min headings. Also used by listing pages. */
-function bst_toc_apply( $content, $min = 3 ) {
+function bst_toc_apply( $content, $min = 3, &$items = null ) {
 		$items = array();
 		$used  = array();
 		$content = preg_replace_callback(

@@ -1004,3 +1004,46 @@ remove_theme_mod( 'sec_users' );
 remove_theme_mod( 'sec_login_errors' );
 wp_set_current_user( $bst_uid );
 wp_delete_post( $bst_seo, true );
+
+if ( 2 === $pass ) {
+	bst_t_blog_sidebar();
+}
+
+function bst_t_blog_sidebar() {
+	global $wp_the_query, $wp_query;
+	$previous = $wp_the_query;
+	$user_id  = get_current_user_id();
+	wp_set_current_user( 0 );
+	$empty = '__return_empty_array';
+	add_filter( 'sidebars_widgets', $empty );
+	set_theme_mod( 'single_toc', false );
+	set_theme_mod( 'single_sidebar', 'right' );
+	set_theme_mod( 'blog_sidebar', 'left' );
+	$id = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Sidebar fixture', 'post_content' => '<h2>Intro</h2><h3>Intro</h3>' ) );
+	$wp_the_query = new WP_Query( array( 'p' => $id ) );
+	$wp_query     = $wp_the_query;
+	the_post();
+	$content = apply_filters( 'the_content', get_the_content() );
+	ob_start();
+	bst_layout_close();
+	$html = ob_get_clean();
+	bst_test( 'right' === bst_sidebar_position() && str_contains( $html, 'bs-sidebar--defaults' ) && str_contains( $html, 'href="#intro-2"' ) && str_contains( $content, 'id="intro-2"' ), 'blog sidebar: guest sees matching links for duplicate headings' );
+	set_theme_mod( 'single_toc', true );
+	bst_test( ! str_contains( bst_sidebar_default_html(), 'bs-sbd--toc' ), 'blog sidebar: no duplicate inline contents' );
+	set_theme_mod( 'sidebar_defaults', false );
+	bst_test( 'none' === bst_sidebar_position() && '' === bst_sidebar_default_html(), 'blog sidebar: opt out collapses guest column' );
+	set_theme_mod( 'sidebar_defaults', true );
+	$wp_query = new WP_Query( array( 's' => 'Sidebar' ) );
+	$html = bst_sidebar_default_html();
+	bst_test( 'left' === bst_sidebar_position() && str_contains( $html, 'bs-sbd--search' ) && str_contains( $html, 'bs-sbd--recent' ) && str_contains( $html, 'bs-sbd--cats' ), 'blog sidebar: search defaults' );
+	remove_filter( 'sidebars_widgets', $empty );
+	$widgets = static function () {
+		return array( 'sidebar-blog' => array( 'search-2' ) );
+	};
+	add_filter( 'sidebars_widgets', $widgets );
+	bst_test( 'left' === bst_sidebar_position() && '' === bst_sidebar_default_html(), 'blog sidebar: shared widgets take priority' );
+	remove_filter( 'sidebars_widgets', $widgets );
+	$wp_the_query = $previous;
+	wp_reset_query();
+	wp_set_current_user( $user_id );
+}

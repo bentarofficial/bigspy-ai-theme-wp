@@ -14411,3 +14411,15 @@ msgstr ""
 msgid "In Settings → Reading, choose a static homepage and select your published page."
 msgstr ""
 
+msgid "Default blog sidebar when no widgets are added"
+msgstr ""
+
+msgid "Posts show the tools they link to, latest posts and a sticky \"On this page\" list. Archives show search, latest posts and categories. Adding any widget replaces them."
+msgstr ""
+
+msgid "Tools in this article"
+msgstr ""
+
+msgid "On this page"
+msgstr ""
+

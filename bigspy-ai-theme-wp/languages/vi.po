@@ -12360,3 +12360,15 @@ msgstr "Xem thử trên điện thoại, kiểm tra menu rồi xuất bản khi 
 msgid "In Settings → Reading, choose a static homepage and select your published page."
 msgstr "Vào Cài đặt → Đọc, chọn trang chủ tĩnh và chọn trang vừa xuất bản."
 
+msgid "Default blog sidebar when no widgets are added"
+msgstr "Sidebar blog mặc định khi chưa thêm widget"
+
+msgid "Posts show the tools they link to, latest posts and a sticky \"On this page\" list. Archives show search, latest posts and categories. Adding any widget replaces them."
+msgstr "Bài viết hiện các công cụ được liên kết trong bài, bài mới nhất và danh sách \"Trong bài này\" dính theo khi cuộn. Trang lưu trữ hiện ô tìm kiếm, bài mới nhất và chuyên mục. Thêm bất kỳ widget nào sẽ thay thế chúng."
+
+msgid "Tools in this article"
+msgstr "Công cụ trong bài"
+
+msgid "On this page"
+msgstr "Trong bài này"
+

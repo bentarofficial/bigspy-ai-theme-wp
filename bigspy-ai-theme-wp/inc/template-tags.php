@@ -24,10 +24,13 @@ function bst_layout_close() {
 		$id = bst_sidebar_id();
 		$is_shop_sidebar = function_exists( 'is_woocommerce' ) && ! is_product() && ( is_shop() || is_product_taxonomy() );
 		$sidebar_id      = $is_shop_sidebar ? 'bs-shop-sidebar' : 'bs-layout-sidebar';
-		$sidebar_class   = 'bs-layout__sidebar widget-area' . ( $is_shop_sidebar ? ' bs-shop-sidebar' : '' );
+		$defaults        = $is_shop_sidebar || is_active_sidebar( $id ) || ! function_exists( 'bst_sidebar_default_html' ) ? '' : bst_sidebar_default_html();
+		$sidebar_class   = 'bs-layout__sidebar widget-area' . ( $is_shop_sidebar ? ' bs-shop-sidebar' : '' ) . ( '' !== $defaults ? ' bs-sidebar--defaults' : '' );
 		echo '<aside id="' . esc_attr( $sidebar_id ) . '" class="' . esc_attr( $sidebar_class ) . '" aria-label="' . esc_attr( $is_shop_sidebar ? __( 'Product filters and shop widgets', 'bigspy-ai-theme-wp' ) : __( 'Sidebar', 'bigspy-ai-theme-wp' ) ) . '"' . ( $is_shop_sidebar ? ' tabindex="-1"' : '' ) . bst_sidebar_edit_attr( $id ) . '>';
 		if ( is_active_sidebar( $id ) ) {
 			dynamic_sidebar( $id );
+		} elseif ( '' !== $defaults ) {
+			echo $defaults; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped while building.
 		} elseif ( current_user_can( 'edit_theme_options' ) ) {
 			echo '<p class="bs-header-hint"><a href="' . esc_url( admin_url( 'widgets.php' ) ) . '">' . esc_html__( 'Add widgets to this sidebar', 'bigspy-ai-theme-wp' ) . '</a></p>';
 		}
