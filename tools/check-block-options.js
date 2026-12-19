@@ -3,7 +3,7 @@
  * Warn about block attributes that nothing uses (G-129).
  *
  * For every bigspy-ai-theme-wp/blocks/<slug>/block.json, each attribute should appear
- * in the block's render.php (or inc/listing/blocks.php for listing blocks) and in at
+ * in the renderer or a delegated source for this block, and in at
  * least one editor script. Attributes read through bst_part_vars( $a, '<block>', '<part>' )
  * / bstEditor.partVars(a, '<block>', '<part>') count as used when they start with <part>.
  * Only prints warnings; always exits 0.
@@ -23,7 +23,19 @@ const editorFiles = fs.readdirSync(path.join(THEME, 'assets', 'js'))
 	.filter((f) => /^(blocks-|block-design|editor-|search-editor)/.test(f) && f.endsWith('.js'))
 	.map((f) => read(path.join(THEME, 'assets', 'js', f)));
 const editorSrc = editorFiles.join('\n');
-const listingSrc = read(path.join(THEME, 'inc', 'listing', 'blocks.php')) + read(path.join(THEME, 'inc', 'search-block.php'));
+// Include only renderers reached by this block. A search setting must not
+// hide an unrelated block's missing implementation just because it has the same name.
+function renderSource(slug) {
+	const src = read(path.join(BLOCKS, slug, 'render.php'));
+	const files = [];
+	if (/\bbst_render_(?:category_grid|listing_grid|listing_elements|listing_search)\s*\(/.test(src)) files.push('inc/listing/blocks.php');
+	if (/\bbst_render_(?:listing_search|search_form)\s*\(/.test(src)) files.push('inc/search-block.php');
+	if (/\bbst_render_(?:listing_grid|listing_elements|sponsored)\s*\(/.test(src)) files.push('inc/listing/sponsored.php');
+	if (/\bbst_native_form_markup\s*\(/.test(src)) files.push('inc/form-native.php');
+	// The parent builds the tab buttons from the individual panels' attributes.
+	if (slug === 'tab') files.push('blocks/tabs/render.php');
+	return [src, ...files.map((f) => read(path.join(THEME, f)))].join('\n');
+}
 
 function used(src, name) {
 	return new RegExp("['\"]" + name + "['\"]|\\b(a|attributes|attrs|props\\.attributes)\\." + name + '\\b').test(src);
@@ -37,20 +49,23 @@ function partPrefixes(src) {
 	return out;
 }
 
+const editorParts = partPrefixes(editorSrc);
 let warnings = 0;
 let blocks = 0;
 for (const slug of fs.readdirSync(BLOCKS).sort()) {
 	const json = read(path.join(BLOCKS, slug, 'block.json'));
 	if (!json) continue;
-	let attrs;
-	try { attrs = JSON.parse(json).attributes || {}; } catch (e) { console.log(`! ${slug}: block.json is not valid JSON`); warnings++; continue; }
+	let attrs, metadata;
+	try { metadata = JSON.parse(json); attrs = metadata.attributes || {}; } catch (e) { console.log(`! ${slug}: block.json is not valid JSON`); warnings++; continue; }
 	blocks++;
-	const render = read(path.join(BLOCKS, slug, 'render.php')) + '\n' + listingSrc;
+	const render = renderSource(slug);
 	const renderParts = partPrefixes(render);
-	const editorParts = partPrefixes(editorSrc);
+	const provided = new Set(Object.values(metadata.providesContext || {}));
 	for (const name of Object.keys(attrs)) {
 		const viaPart = (parts) => parts.some((p) => name.startsWith(p) && name !== p);
-		const inRender = used(render, name) || viaPart(renderParts);
+		const responsive = /^(align|direction)(Tablet|Mobile)$/.exec(name);
+		const deviceKey = slug === 'buttons' && responsive && render.includes("'" + responsive[1] + "' . $dev") && render.includes("'" + responsive[2] + "'");
+		const inRender = provided.has(name) || deviceKey || used(render, name) || viaPart(renderParts);
 		const inEditor = used(editorSrc, name) || viaPart(editorParts);
 		if (!inRender || !inEditor) {
 			warnings++;
