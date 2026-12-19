@@ -11,6 +11,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 - llms.txt bỏ qua nội dung có mật khẩu hoặc đánh dấu noindex bởi Yoast và Rank Math, tôn trọng thiết lập lập chỉ mục và nhường cho plugin cung cấp tệp.
 
+- Theme nhường JSON-LD và FAQ cho Schema Pro và SASWP, vẫn giữ mô tả và Open Graph khi chỉ dùng plugin schema.
 - Accordion gộp câu hỏi trùng vào một FAQPage trên mỗi trang và ngừng xuất schema khi plugin SEO tiếp quản.
 - Mẫu danh bạ bỏ tài nguyên thư viện ảnh WooCommerce khi không dùng và trì hoãn chạy JavaScript xoay quảng cáo.
 

@@ -13,11 +13,20 @@ defined( 'ABSPATH' ) || exit;
 
 /** True when an SEO plugin handles meta tags and schema. */
 function bst_seo_plugin_active() {
-	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) || defined( 'SLIM_SEO_VER' );
+	$active = defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' )
+		|| defined( 'THE_SEO_FRAMEWORK_VERSION' ) || defined( 'SLIM_SEO_VER' ) || defined( 'SQ_VERSION' )
+		|| class_exists( 'WPSEO_Options' ) || function_exists( 'aioseo' ) || function_exists( 'the_seo_framework' );
+	return (bool) apply_filters( 'bst_seo_plugin_active', $active );
 }
 
 function bst_seo_fallback_on() {
 	return (bool) apply_filters( 'bst_seo_fallback', ! bst_seo_plugin_active() );
+}
+
+/** Schema-only plugins leave the theme's social cards and description in place. */
+function bst_seo_schema_enabled() {
+	$external = defined( 'BSF_AIOSRS_PRO_VER' ) || defined( 'SASWP_VERSION' );
+	return bst_seo_fallback_on() && (bool) apply_filters( 'bst_schema_fallback_enabled', ! $external );
 }
 
 /** Plain text, one line, at most $len characters, cut on a word. */
@@ -313,7 +322,7 @@ add_action(
 	'wp_head',
 	function () {
 		// Products: WooCommerce and BIGSPY AI List print their own Product / listing schema.
-		if ( ! bst_seo_fallback_on() || is_404() || is_search() || is_singular( 'product' ) ) {
+		if ( ! bst_seo_schema_enabled() || is_404() || is_search() || is_singular( 'product' ) ) {
 			return;
 		}
 		$graph = apply_filters( 'bst_seo_graph', bst_seo_graph() );
@@ -336,7 +345,7 @@ function bst_seo_accordion_faq( $items = null ) {
 
 	$entities  = array_values( $questions );
 	$questions = array();
-	if ( $entities && bst_seo_fallback_on() ) {
+	if ( $entities && bst_seo_schema_enabled() ) {
 		echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 }
