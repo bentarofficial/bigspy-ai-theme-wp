@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Posts tự ngắt tiêu đề dài, làm rõ viền nút đọc tiếp khi dùng bàn phím và tôn trọng tùy chọn giảm chuyển động.
 - Ngừng đề xuất Horizontal Scroll và bỏ ghim cuộn dọc trên trang cũ. Thêm hai mẫu Row là Numbered Steps và Project Grid.
 
 - Thu gọn dấu +, chữ và khoảng đệm trên các nút thêm khối trong List View.

@@ -26,6 +26,13 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 					${'<div class="bs-ticker__slide"><a href="#quote">Quote</a></div>'.repeat(4)}
 				</div></div>
 			</div>
+			<div class="bs-posts-block bs-posts--center bs-posts-hover--lift">
+				<div class="bs-block-grid bs-posts bs-posts--grid">
+					${['Project'.repeat(12), 'Short', 'Third'].map(title => `<article class="bs-card bs-card--shadow">
+						<div class="bs-card__body"><h3 class="bs-card__title"><a href="#quote">${title}</a></h3>
+						<a class="bs-card__more bs-card__more--button" href="#quote">Read more</a></div></article>`).join('')}
+				</div>
+			</div>
 			<div class="bs-row">${cards}</div><section class="bs-section" id="quote"><a class="bs-btn" href="#masthead">Back</a></section>
 			<footer style="height:120vh"></footer></main></body>`);
 		for (const file of ['main','blocks']) await page.addStyleTag({ path: path.join(assets, 'css', file + '.css') });
@@ -62,7 +69,15 @@ const cell = i => `<a href="#quote" class="bs-bgrid__item bs-bgrid__item--${i}">
 			await page.keyboard.press('Tab');
 			assert.equal(await ticker.evaluate(el => el.scrollLeft), 0);
 			await page.emulateMedia({ reducedMotion: 'reduce' });
-			await item.click();
+			const more = page.locator('.bs-card__more').first();
+			await more.hover();
+			assert.ok(await page.locator('.bs-card').evaluateAll(cards => cards.every(card => {
+				const button = card.querySelector('.bs-card__more');
+				return card.scrollWidth <= card.clientWidth && getComputedStyle(card).transform === 'none' &&
+					getComputedStyle(button).transform === 'none' &&
+					Math.abs(button.offsetLeft * 2 + button.offsetWidth - card.clientWidth) <= 2;
+			})), 'post layout or reduced motion at ' + width);
+			await (width === 768 ? more : item).click();
 			await page.waitForSelector('.is-stuck');
 			await page.waitForFunction(() => document.querySelector('#quote').getBoundingClientRect().top < 200);
 			const gap = await page.evaluate(() => document.querySelector('#quote').getBoundingClientRect().top -
