@@ -4,15 +4,24 @@
 
 	var map = window.bstPreviewVars || {};
 	var root = document.documentElement;
+	// Only mirror the Customizer-backed presets in bst_theme_json_data().
+	var palette = ['primary', 'secondary', 'success', 'alert', 'heading', 'text', 'light', 'border'];
 
 	Object.keys(map).forEach(function (key) {
+		var properties = [map[key][0]];
+		var slug = key.slice(6);
+		if (key.indexOf('color_') === 0 && palette.indexOf(slug) !== -1) {
+			properties.push('--wp--preset--color--' + slug);
+		}
 		api(key, function (setting) {
 			setting.bind(function (value) {
-				if (value === '' || value === null || typeof value === 'undefined') {
-					root.style.removeProperty(map[key][0]);
-				} else {
-					root.style.setProperty(map[key][0], value + map[key][1]);
-				}
+				properties.forEach(function (property) {
+					if (value === '' || value === null || typeof value === 'undefined') {
+						root.style.removeProperty(property);
+					} else {
+						root.style.setProperty(property, value + map[key][1]);
+					}
+				});
 			});
 		});
 	});
