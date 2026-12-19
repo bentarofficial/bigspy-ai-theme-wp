@@ -163,6 +163,9 @@ function bst_customizer_fields() {
 		array( 'id' => 'header_html_3', 'section' => 'bst_header_html', 'type' => 'html', 'label' => __( 'HTML 3', 'bigspy-ai-theme-wp' ) ),
 
 		// Contact & social.
+		array( 'id' => 'schema_org_type', 'section' => 'bst_contact', 'type' => 'select', 'label' => __( 'Publisher type in structured data', 'bigspy-ai-theme-wp' ), 'choices' => bst_seo_org_types() ),
+		array( 'id' => 'schema_org_name', 'section' => 'bst_contact', 'type' => 'text', 'label' => __( 'Publisher name (defaults to site title)', 'bigspy-ai-theme-wp' ) ),
+		array( 'id' => 'schema_org_contact', 'section' => 'bst_contact', 'type' => 'checkbox', 'label' => __( 'Publish phone, email and business address in theme structured data', 'bigspy-ai-theme-wp' ), 'description' => __( 'Personal profiles omit the address. SEO plugins may provide their own structured data.', 'bigspy-ai-theme-wp' ) ),
 		array( 'id' => 'contact_phone', 'section' => 'bst_contact', 'type' => 'text', 'label' => __( 'Phone / hotline', 'bigspy-ai-theme-wp' ) ),
 		array( 'id' => 'contact_email', 'section' => 'bst_contact', 'type' => 'text', 'label' => __( 'Email', 'bigspy-ai-theme-wp' ) ),
 		array( 'id' => 'contact_address', 'section' => 'bst_contact', 'type' => 'text', 'label' => __( 'Address', 'bigspy-ai-theme-wp' ) ),

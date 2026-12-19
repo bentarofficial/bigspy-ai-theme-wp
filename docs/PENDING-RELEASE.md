@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Trong Tùy biến → Liên hệ, chọn loại và tên nhà xuất bản cho JSON-LD. Chỉ đưa thông tin liên hệ vào khi bật tùy chọn, luôn bỏ địa chỉ cá nhân.
+
 - Cho phép tùy chỉnh mô tả website, danh sách trang và số bài mới trong llms.txt (0–50).
 - Trong Tùy biến → Nâng cao, chọn nội dung llms.txt gồm giới thiệu website, hướng dẫn dựng trang hoặc cả hai. Có thể tắt llms.txt của theme mà vẫn giữ hồ sơ JSON.
 

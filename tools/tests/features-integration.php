@@ -988,6 +988,30 @@ bst_seo_accordion_faq();
 bst_seo_accordion_faq();
 $bst_json = ob_get_clean();
 bst_test( false === strpos( $bst_html, 'FAQPage' ) && 1 === substr_count( $bst_json, '"FAQPage"' ) && array( 'How?', 'Why?' ) === wp_list_pluck( json_decode( strip_tags( $bst_json ), true )['mainEntity'] ?? array(), 'name' ), 'seo: multiple accordions share one FAQPage with unique questions' );
+set_theme_mod( 'contact_phone', '12345' );
+set_theme_mod( 'contact_email', 'team@example.org' );
+set_theme_mod( 'contact_address', '10 Main St' );
+$bst_org = bst_seo_graph()[0];
+bst_test( 'Organization' === $bst_org['@type'] && ! array_intersect( array_keys( $bst_org ), array( 'telephone', 'email', 'address' ) ), 'seo: contact fields require opt-in' );
+set_theme_mod( 'schema_org_contact', true );
+set_theme_mod( 'schema_org_name', 'Example Store' );
+set_theme_mod( 'schema_org_type', 'Store' );
+$bst_nodes = bst_seo_graph();
+$bst_org   = $bst_nodes[0];
+bst_test( 'Store' === $bst_org['@type'] && 'Example Store' === $bst_org['name'] && $bst_org['@id'] === $bst_nodes[1]['publisher']['@id'] && $bst_nodes[1]['name'] !== $bst_org['name'], 'seo: publisher identity independent of site title' );
+bst_test( '12345' === $bst_org['telephone'] && 'team@example.org' === $bst_org['email'] && '10 Main St' === $bst_org['address']['streetAddress'], 'seo: business contacts included after opt-in' );
+set_theme_mod( 'schema_org_type', 'Person' );
+set_theme_mod( 'contact_email', 'invalid' );
+$bst_org = bst_seo_graph()[0];
+bst_test( 'Person' === $bst_org['@type'] && ! isset( $bst_org['address'] ) && ! isset( $bst_org['email'] ), 'seo: omit personal address and invalid email' );
+set_theme_mod( 'schema_org_type', 'Invalid' );
+set_theme_mod( 'schema_org_name', ' ' );
+$bst_nodes = bst_seo_graph();
+bst_test( 'Organization' === $bst_nodes[0]['@type'] && $bst_nodes[1]['name'] === $bst_nodes[0]['name'], 'seo: unknown publisher type and blank name use defaults' );
+foreach ( array( 'schema_org_type', 'schema_org_name', 'schema_org_contact', 'contact_phone', 'contact_email', 'contact_address' ) as $bst_key ) {
+	remove_theme_mod( $bst_key );
+}
+
 add_filter( 'bst_schema_fallback_enabled', '__return_false' );
 ob_start();
 do_action( 'wp_head' );

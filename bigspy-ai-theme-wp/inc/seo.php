@@ -199,15 +199,49 @@ function bst_seo_trail() {
 	return $trail;
 }
 
+/** Supported publisher types for the Customizer and stored settings. */
+function bst_seo_org_types() {
+	return array(
+		'Organization'            => __( 'Organization', 'bigspy-ai-theme-wp' ),
+		'LocalBusiness'           => __( 'Local business', 'bigspy-ai-theme-wp' ),
+		'ProfessionalService'     => __( 'Professional service', 'bigspy-ai-theme-wp' ),
+		'Store'                   => __( 'Store', 'bigspy-ai-theme-wp' ),
+		'Restaurant'              => __( 'Restaurant', 'bigspy-ai-theme-wp' ),
+		'MedicalBusiness'         => __( 'Medical business', 'bigspy-ai-theme-wp' ),
+		'HealthAndBeautyBusiness' => __( 'Health and beauty business', 'bigspy-ai-theme-wp' ),
+		'EducationalOrganization' => __( 'Educational organization', 'bigspy-ai-theme-wp' ),
+		'Person'                  => __( 'Person', 'bigspy-ai-theme-wp' ),
+	);
+}
+
 /** JSON-LD graph of the current view. */
 function bst_seo_graph() {
 	$home  = home_url( '/' );
 	$name  = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
-	$org   = array( '@type' => 'Organization', '@id' => $home . '#organization', 'name' => $name, 'url' => $home );
+	$type  = bst_choice( bst_mod( 'schema_org_type' ), array_keys( bst_seo_org_types() ), 'Organization' );
+	$title = sanitize_text_field( bst_mod( 'schema_org_name' ) );
+	$org   = array( '@type' => $type, '@id' => $home . '#organization', 'name' => '' !== $title ? $title : $name, 'url' => $home );
+	if ( bst_mod( 'schema_org_contact' ) ) {
+		$phone   = sanitize_text_field( bst_mod( 'contact_phone' ) );
+		$email   = trim( (string) bst_mod( 'contact_email' ) );
+		$address = sanitize_text_field( bst_mod( 'contact_address' ) );
+		if ( '' !== $phone ) {
+			$org['telephone'] = $phone;
+		}
+		if ( is_email( $email ) ) {
+			$org['email'] = $email;
+		}
+		if ( 'Person' !== $type && '' !== $address ) {
+			$org['address'] = array( '@type' => 'PostalAddress', 'streetAddress' => $address );
+		}
+	}
 	$logo  = (int) get_theme_mod( 'custom_logo' );
 	$lsrc  = $logo ? wp_get_attachment_image_src( $logo, 'full' ) : false;
 	if ( $lsrc ) {
-		$org['logo'] = array( '@type' => 'ImageObject', 'url' => $lsrc[0], 'width' => (int) $lsrc[1], 'height' => (int) $lsrc[2] );
+		$org[ 'Person' === $type ? 'image' : 'logo' ] = array( '@type' => 'ImageObject', 'url' => $lsrc[0], 'width' => (int) $lsrc[1], 'height' => (int) $lsrc[2] );
+	}
+	if ( $lsrc && ! in_array( $type, array( 'Organization', 'EducationalOrganization', 'Person' ), true ) ) {
+		$org['image'] = $lsrc[0];
 	}
 	$same = bst_seo_same_as();
 	if ( $same ) {
