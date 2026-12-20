@@ -16,6 +16,11 @@ $hover   = bst_choice( $a['hover'] ?? 'zoom', array( 'none', 'zoom', 'glow' ), '
 $overlay = bst_block_color( $a, 'overlayColor' );
 $link    = esc_url( $a['link'] ?? '' );
 
+$overlay_end = bst_block_color( $a, 'overlayEnd' );
+if ( $overlay && $overlay_end ) {
+	$overlay = sprintf( 'linear-gradient(%sdeg,%s,%s)', bst_block_num( $a, 'overlayAngle', 180, 0, 360 ), $overlay, $overlay_end );
+}
+
 $classes = "bs-banner bs-banner--x-$pos_x bs-banner--y-$pos_y bs-banner--hover-$hover is-scheme-$scheme has-text-align-$align";
 $style   = bst_style_vars(
 	array(

@@ -53,6 +53,14 @@
 			"type": "string",
 			"default": "#000000"
 		},
+		"overlayEnd": {
+			"type": "string",
+			"default": ""
+		},
+		"overlayAngle": {
+			"type": "number",
+			"default": 180
+		},
 		"overlayOpacity": {
 			"type": "number",
 			"default": 35

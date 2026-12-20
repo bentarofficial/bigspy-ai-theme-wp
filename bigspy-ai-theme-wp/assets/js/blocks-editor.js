@@ -1217,6 +1217,10 @@
 	register('banner', function (props) {
 		var a = props.attributes;
 		var bind = B.binder(props);
+		var overlay = a.overlayColor;
+		if (overlay && a.overlayEnd) {
+			overlay = 'linear-gradient(' + Math.max(0, Math.min(360, a.overlayAngle)) + 'deg,' + overlay + ',' + a.overlayEnd + ')';
+		}
 		var classes = 'bs-banner bs-banner--x-' + a.posX + ' bs-banner--y-' + a.posY + ' is-scheme-' + a.textScheme + ' has-text-align-' + a.textAlign + (a.heightMode === 'image' && a.imgRatio ? ' bs-banner--h-image' : '');
 		var blockProps = useBlockProps({
 			className: classes,
@@ -1276,10 +1280,14 @@
 				),
 				el(Panel, { title: __('Overlay & link', 'bigspy-ai-theme-wp'), initialOpen: false },
 					el(Range, Object.assign({ label: __('Overlay opacity (%)', 'bigspy-ai-theme-wp'), max: 100, reset: 35 }, bind('overlayOpacity'))),
+					a.overlayColor && a.overlayEnd ? el(Range, Object.assign({ label: __('Gradient angle (°)', 'bigspy-ai-theme-wp'), min: 0, max: 360, reset: 180 }, bind('overlayAngle'))) : null,
 					el(Text, Object.assign({ label: __('Link the whole banner (URL)', 'bigspy-ai-theme-wp'), type: 'url' }, bind('link'))),
 					a.link ? el(Toggle, Object.assign({ label: __('Open in new tab', 'bigspy-ai-theme-wp') }, bind('linkNewTab', true))) : null
 				),
-				el(B.ColorPanel, { title: __('Overlay color', 'bigspy-ai-theme-wp'), settings: [{ label: __('Overlay', 'bigspy-ai-theme-wp'), value: a.overlayColor, onChange: function (v) { props.setAttributes({ overlayColor: v || '' }); } }] }),
+				el(B.ColorPanel, { title: __('Overlay color', 'bigspy-ai-theme-wp'), settings: [
+					{ label: __('Overlay', 'bigspy-ai-theme-wp'), value: a.overlayColor, onChange: function (v) { props.setAttributes({ overlayColor: v || '' }); } },
+					{ label: __('Gradient end', 'bigspy-ai-theme-wp'), value: a.overlayEnd, onChange: function (v) { props.setAttributes({ overlayEnd: v || '' }); } }
+				] }),
 				codeBgPanels(a, props, bind)
 			),
 			el('div', blockProps,
@@ -1290,7 +1298,7 @@
 						a.codeBg || wp.data.select('core/block-editor').getBlockCount(props.clientId) > 0 ? null : el(be.MediaPlaceholder, { icon: 'format-image', labels: { title: __('Banner image', 'bigspy-ai-theme-wp') }, accept: 'image/*', allowedTypes: ['image'], onSelect: function (m) { setImage({ id: m.id, url: m.url }); } })
 				),
 				codeBgLayer(a, 'banner', props.clientId),
-				a.overlayColor && (a.imageUrl || a.codeBg) ? el('div', { className: 'bs-banner__overlay', style: { background: a.overlayColor, opacity: a.overlayOpacity / 100 } }) : null,
+				overlay ? el('div', { className: 'bs-banner__overlay', style: { background: overlay, opacity: a.overlayOpacity / 100 } }) : null,
 				el('div', { className: 'bs-banner__content' }, el('div', innerProps))
 			)
 		);
