@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Tên website dài ở đầu trang tự rút gọn khi thiếu chỗ để giữ nút điều hướng. Chân trang tự ngắt email và liên kết dài trong cột.
+
 - Banner hỗ trợ lớp phủ chuyển sắc hai màu theo góc tùy chỉnh. Gutenberg cũng hiển thị lớp phủ khi không có ảnh nền.
 - Nút trong Bảng giá tự ngắt nhãn dài để không tràn khung trên màn hình nhỏ và trong Gutenberg.
 - Khi đổi hoặc đặt lại màu trong Customizer, các khối dùng bảng màu WordPress cập nhật ngay cùng màu của theme trong bản xem trước.

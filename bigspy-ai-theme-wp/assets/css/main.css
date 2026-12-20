@@ -322,6 +322,25 @@ body.bs-layout-boxed {
 	justify-content: flex-end;
 }
 
+/* Keep the controls reachable when a centered site name runs long. */
+.bs-header-row__inner:has(.bs-header-zone--center .bs-logo__text) > .bs-header-zone:not(.bs-header-zone--center) {
+	min-width: min-content;
+}
+
+.bs-header-el--logo {
+	min-width: 0;
+}
+
+.bs-header-el--logo .bs-logo__text {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.bs-header-el--logo .bs-logo {
+	max-width: 100%;
+}
+
 .bs-header-row--top {
 	min-height: var(--bs-top-h);
 	background: var(--bs-top-bg);
@@ -1633,6 +1652,7 @@ a.page-numbers:hover {
 
 /* ---------------------------------------------------------------- Footer */
 .bs-footer {
+	overflow-wrap: anywhere;
 	flex-shrink: 0;
 }
 
