@@ -123,7 +123,7 @@
 		var quote = document.createElement('output');
 		quote.style.overflowWrap = 'anywhere';
 		forms[0].prepend(quote);
-		var surcharge = forms[0].querySelector('select[name="fare_surcharge"]:not([data-bs-search])');
+		var surcharges = forms[0].querySelectorAll('select[name="fare_surcharge"]:not([data-bs-search]), select[name="fare_surcharge_return"]:not([data-bs-search])');
 		// Only add whole amounts in the pattern's dot-grouped format.
 		function amount(text) {
 			return /^(?:0|[1-9]\d*|[1-9]\d{0,2}(?:\.\d{3})+)$/.test(text) ? Number(text.replace(/\./g, '')) : NaN;
@@ -131,7 +131,8 @@
 		function updateQuote() {
 			var values = fields.map(function (field) { return field.value; });
 			var price = matches(values) && fares.get(JSON.stringify(values));
-			if (price && surcharge && !surcharge.disabled) {
+			var surcharge = Array.prototype.find.call(surcharges, function (field) { return !field.disabled; });
+			if (price && surcharge) {
 				var fee = amount(surcharge.value);
 				var total = amount(price) + fee;
 				if (fee > 0 && Number.isSafeInteger(total)) {
@@ -141,12 +142,17 @@
 			quote.hidden = !price;
 			quote.textContent = price ? values.join(' · ') + ' — ' + price : '';
 		}
-		fields.forEach(function (field) { field.addEventListener('change', updateQuote); });
-		if (surcharge) {
-			surcharge.addEventListener('change', updateQuote);
+		// Native Form applies visibility on document change. Read the enabled fee afterwards.
+		function refreshQuote() {
+			if (surcharges.length > 1 && window.bsNfApply) {
+				window.bsNfApply(forms[0]);
+			}
+			updateQuote();
 		}
-		forms[0].addEventListener('reset', function () { setTimeout(updateQuote, 0); });
-		updateQuote();
+		fields.forEach(function (field) { field.addEventListener('change', refreshQuote); });
+		surcharges.forEach(function (field) { field.addEventListener('change', updateQuote); });
+		forms[0].addEventListener('reset', function () { setTimeout(refreshQuote, 0); });
+		refreshQuote();
 	}
 
 	function init() {

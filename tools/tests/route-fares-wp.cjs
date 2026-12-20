@@ -52,7 +52,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			const table = page.locator('.bs-table[data-bs-fares]');
 			const form = page.locator('form[data-bs-native-form]');
 			assert.equal(await table.locator('tbody tr').count(), 4);
-			assert.equal(await form.locator('select').count(), 4);
+			assert.equal(await form.locator('select').count(), 5);
 			if (javaScriptEnabled) {
 				await form.locator('[name=phone]').fill('0901234567');
 				await table.locator('input[type=search]').fill('Hạ Long');
@@ -75,14 +75,20 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				await checkSelection('Khứ hồi', '16 chỗ');
 				assert.ok((await form.locator('output').textContent()).endsWith('Liên hệ'));
 				await form.locator('[name=car]').selectOption('7 chỗ');
-				assert.ok((await form.locator('output').textContent()).endsWith('3.200.000'));
+				const returnFee = form.locator('[name=fare_surcharge_return]');
+				assert.ok(await fee.isDisabled());
+				await returnFee.selectOption('200.000');
+				assert.ok((await form.locator('output').textContent()).endsWith('3.300.000'));
+				await form.locator('[name=trip]').selectOption('Một chiều');
+				assert.ok(await returnFee.isDisabled());
+				assert.ok((await form.locator('output').textContent()).endsWith('1.900.000'));
 				await fee.selectOption('Không phụ thu');
-				assert.ok((await form.locator('output').textContent()).endsWith('3.100.000'));
+				assert.ok((await form.locator('output').textContent()).endsWith('1.800.000'));
 				await form.locator('[name=route]').selectOption('Tuyến khác');
 				assert.equal(await form.locator('output').textContent(), '');
 			}
 			async function checkSelection(trip, car) {
-				assert.deepEqual(await form.locator('select:not([name=fare_surcharge])').evaluateAll(fields => fields.map(f => f.value)),
+				assert.deepEqual(await form.locator('select:not([name^=fare_surcharge])').evaluateAll(fields => fields.map(f => f.value)),
 					['Hà Nội – Hạ Long', trip, car]);
 				assert.equal(await form.locator(':focus').getAttribute('name'), 'route');
 				assert.equal(await form.locator('[name=phone]').inputValue(), '0901234567');

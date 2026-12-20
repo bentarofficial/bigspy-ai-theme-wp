@@ -12,7 +12,8 @@ const { chromium } = require('../lib/env.cjs').playwright();
 	const [head, ...rows] = table.data.split('\n').map(row => row.split(' | '));
 	const cells = (row, tag) => row.map(value => '<' + tag + '>' + value + '</' + tag + '>').join('');
 	const selects = attrs('form').fields.filter(f => f.type === 'select').map(f =>
-		'<select name="' + f.name + '">' + cells(f.options.split('\n'), 'option') + '</select>').join('');
+		'<div data-bs-field="' + f.id + '"' + (f.show ? " data-bs-show='" + JSON.stringify(f.show) + "'" : '') +
+		'><select name="' + f.name + '">' + cells(f.options.split('\n'), 'option') + '</select></div>').join('');
 	const section = '<section class="bs-section"><figure class="bs-table bs-table--m-cards" data-bs-table="search" data-bs-fares>' +
 		'<div class="bs-table__scroll"><table><thead><tr>' + cells(head, 'th') + '</tr></thead><tbody>' +
 		rows.map(row => '<tr>' + cells(row, 'td') + '</tr>').join('') + '</tbody></table></div></figure>' +
@@ -36,7 +37,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				if (r === 2) await button.click();
 				else await button.press('Enter');
 				assert.deepEqual(await target.locator('form').evaluate(f => Object.fromEntries(new FormData(f))),
-					{ route: rows[r][0], trip: rows[r][1], car: head[c], fare_surcharge: 'Không phụ thu', phone: '123' });
+					{ route: rows[r][0], trip: rows[r][1], car: head[c], [r === 2 ? 'fare_surcharge' : 'fare_surcharge_return']: 'Không phụ thu', phone: '123' });
 				assert.equal(await page.locator(':focus').getAttribute('name'), 'route');
 				assert.ok((await target.locator('output').textContent()).endsWith(rows[r][c]));
 				assert.ok(await button.evaluate(b => b.getBoundingClientRect().right <= innerWidth), String(width));
@@ -44,9 +45,14 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		}
 		await target.locator('[name=car]').selectOption(head[3]);
 		assert.ok((await target.locator('output').textContent()).endsWith(rows[3][3]));
-		const fee = target.locator('[name=fare_surcharge]');
+		const fee = target.locator('[name=fare_surcharge_return]');
 		await fee.selectOption('200.000');
 		assert.ok((await target.locator('output').textContent()).endsWith('3.100.000 + 200.000 = 3.300.000'));
+		await target.locator('[name=trip]').selectOption('Một chiều');
+		assert.equal(await fee.isDisabled(), true);
+		assert.equal(await target.locator('[name=fare_surcharge] option').count(), 2);
+		assert.ok((await target.locator('output').textContent()).endsWith(rows[2][3]));
+		await target.locator('[name=trip]').selectOption('Khứ hồi');
 		await fee.evaluate(f => { f.selectedOptions[0].value = '2.50'; f.dispatchEvent(new Event('change')); });
 		assert.ok((await target.locator('output').textContent()).endsWith('3.100.000'));
 		await target.locator('[name=route]').selectOption('Tuyến khác');
