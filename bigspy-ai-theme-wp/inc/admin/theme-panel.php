@@ -402,6 +402,9 @@ function bst_panel_options_page() {
 	bst_panel_header( __( 'Theme Options', 'bigspy-ai-theme-wp' ), __( 'Site-wide settings that do not need a live preview. They are the same settings as in Appearance → Customize → Advanced.', 'bigspy-ai-theme-wp' ) );
 	if ( ! empty( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
+		if ( 'scripts' === $tab ) {
+			echo '<p>' . esc_html__( 'If verification still fails, clear the CDN cache at your hosting provider and check the public homepage again.', 'bigspy-ai-theme-wp' ) . '</p>';
+		}
 	}
 	echo '<nav class="nav-tab-wrapper">';
 	unset( $tabs['settings'], $tabs['tracking'] );
@@ -424,6 +427,7 @@ function bst_panel_tracking_page() {
 	bst_panel_header( __( 'Tracking codes', 'bigspy-ai-theme-wp' ), __( 'Enter only the IDs; the theme adds the official code to every page. IDs in the wrong format are ignored. Other scripts go in Theme Options → Scripts & code.', 'bigspy-ai-theme-wp' ) );
 	if ( ! empty( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
+		echo '<p>' . esc_html__( 'If verification still fails, clear the CDN cache at your hosting provider and check the public homepage again.', 'bigspy-ai-theme-wp' ) . '</p>';
 	}
 	$rejected = isset( $_GET['bst_rejected'] ) ? array_map( 'sanitize_key', explode( ',', sanitize_text_field( wp_unslash( $_GET['bst_rejected'] ) ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$labels   = bst_tracking_fields();

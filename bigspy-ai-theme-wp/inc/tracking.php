@@ -5,6 +5,26 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/** Global tags affect every cached page. The options panel writes one mod at a time. */
+function bst_tracking_refresh_cache( $option, $before, $after ) {
+	static $requested = false;
+	if ( $requested || 0 !== strpos( $option, 'theme_mods_' ) || 'theme_mods_' . get_stylesheet() !== $option ) {
+		return;
+	}
+	$keys = array_merge( array_keys( bst_tracking_fields() ), array( 'scripts_head', 'scripts_body', 'scripts_footer' ) );
+	foreach ( $keys as $key ) {
+		if ( ( $before[ $key ] ?? '' ) !== ( $after[ $key ] ?? '' ) ) {
+			$requested = true;
+			do_action( 'litespeed_purge_all' );
+			break;
+		}
+	}
+}
+add_action( 'updated_option', 'bst_tracking_refresh_cache', 10, 3 );
+add_action( 'added_option', function ( $option, $value ) {
+	bst_tracking_refresh_cache( $option, array(), $value );
+}, 10, 2 );
+
 /** Settings: key => array( label, help, pattern the cleaned value must match ). */
 function bst_tracking_fields() {
 	return array(
