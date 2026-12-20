@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:bst/section {"paddingDesktop":60} -->
 <!-- wp:bst/title {"text":"Bảng giá xe theo tuyến","subtitle":"Giá tham khảo","align":"left"} /-->
 
-<!-- wp:bst/table {"header":true,"firstColumn":true,"mobile":"cards","search":true,"caption":"Giá mẫu (đồng/xe), chưa gồm phí cầu đường. Phụ thu sau 22 giờ là 100.000 đồng/lượt.","data":"Tuyến | Hành trình | 4 chỗ | 7 chỗ | 16 chỗ\nHà Nội – Nội Bài | Một chiều | 250.000 | 300.000 | 500.000\nHà Nội – Nội Bài | Khứ hồi | 450.000 | 550.000 | 900.000\nHà Nội – Hạ Long | Một chiều | 1.500.000 | 1.800.000 | 2.400.000\nHà Nội – Hạ Long | Khứ hồi | 2.600.000 | 3.100.000 | Liên hệ"} /-->
+<!-- wp:bst/table {"header":true,"firstColumn":true,"mobile":"cards","farePicker":true,"search":true,"caption":"Giá mẫu (đồng/xe), chưa gồm phí cầu đường. Phụ thu sau 22 giờ là 100.000 đồng/lượt.","data":"Tuyến | Hành trình | 4 chỗ | 7 chỗ | 16 chỗ\nHà Nội – Nội Bài | Một chiều | 250.000 | 300.000 | 500.000\nHà Nội – Nội Bài | Khứ hồi | 450.000 | 550.000 | 900.000\nHà Nội – Hạ Long | Một chiều | 1.500.000 | 1.800.000 | 2.400.000\nHà Nội – Hạ Long | Khứ hồi | 2.600.000 | 3.100.000 | Liên hệ"} /-->
 
 <!-- wp:bst/title {"text":"Nhận báo giá cho chuyến đi","align":"left"} /-->
 

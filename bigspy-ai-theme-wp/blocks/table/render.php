@@ -91,7 +91,10 @@ $wrap   = array(
 		)
 	),
 );
-if ( ! empty( $a['sortable'] ) || ! empty( $a['search'] ) ) {
+if ( ! empty( $a['farePicker'] ) ) {
+	$wrap['data-bs-fares'] = '1';
+}
+if ( ! empty( $a['sortable'] ) || ! empty( $a['search'] ) || ! empty( $a['farePicker'] ) ) {
 	$wrap['data-bs-table'] = trim( ( ! empty( $a['sortable'] ) ? 'sort ' : '' ) . ( ! empty( $a['search'] ) ? 'search' : '' ) );
 	wp_enqueue_script( 'bst-table', BST_URI . '/assets/js/table.js', array(), bst_asset_version( 'assets/js/table.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'bst-table', 'bstTableL10n', array( 'search' => __( 'Search the table', 'bigspy-ai-theme-wp' ), 'sort' => __( 'Sort by this column', 'bigspy-ai-theme-wp' ) ) );

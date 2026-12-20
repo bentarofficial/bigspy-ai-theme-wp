@@ -14,6 +14,10 @@
 	],
 	"textdomain": "bigspy-ai-theme-wp",
 	"attributes": {
+		"farePicker": {
+			"type": "boolean",
+			"default": false
+		},
 		"data": {
 			"type": "string",
 			"default": "Tính năng | Gói A | Gói B\nTên miền | Có | Có\nHosting | 1 năm | 1 năm\nBài viết SEO | 20 | 30"

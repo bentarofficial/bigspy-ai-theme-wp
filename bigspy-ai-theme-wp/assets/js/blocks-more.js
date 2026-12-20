@@ -219,6 +219,7 @@
 					toggle(props, __('Sticky header row', T), 'stickyHead'),
 					toggle(props, __('Sticky first column', T), 'stickyCol'),
 					choice(props, __('On phones', T), 'mobile', [['scroll', __('Scroll sideways', T)], ['cards', __('Stack rows as cards (needs a header row)', T)]]),
+					toggle(props, __('Fill the route, trip and car fields from fare cells', T), 'farePicker'),
 					toggle(props, __('Visitors can sort columns', T), 'sortable'),
 					toggle(props, __('Search box above the table', T), 'search')
 				),

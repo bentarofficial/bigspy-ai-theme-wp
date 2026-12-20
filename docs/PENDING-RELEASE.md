@@ -6,7 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
-- Mẫu Bảng giá xe theo tuyến hiển thị giá một chiều, khứ hồi và ô Liên hệ ngay cả khi tắt JavaScript, kèm Form yêu cầu báo giá.
+- Mẫu Bảng giá xe theo tuyến hiển thị giá một chiều, khứ hồi và ô Liên hệ ngay cả khi tắt JavaScript, kèm Form yêu cầu báo giá. Khi bật JavaScript, chọn giá hoặc Liên hệ để điền tuyến, hành trình và loại xe vào Form.
 
 - Đồng hồ đếm ngược giữ giây cuối đến đúng hạn, kể cả khi trang tải giữa giây.
 

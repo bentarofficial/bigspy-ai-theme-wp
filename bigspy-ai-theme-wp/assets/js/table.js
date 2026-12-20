@@ -67,6 +67,54 @@
 		});
 	}
 
+	// Route fare pattern: match editable row labels and vehicle headings to the local form.
+	function initFares(fig, table) {
+		var section = fig.closest('.bs-section');
+		var forms = section && section.querySelectorAll('form[data-bs-native-form]');
+		if (!forms || forms.length !== 1 || !table.tHead || !table.tBodies.length) {
+			return;
+		}
+		var fields = ['route', 'trip', 'car'].map(function (name) {
+			return forms[0].querySelector('select[name="' + name + '"]:not([data-bs-search])');
+		});
+		if (fields.some(function (field) { return !field; })) {
+			return;
+		}
+		function matches(values) {
+			return fields.every(function (field, i) {
+				return !field.disabled && values[i] && Array.prototype.some.call(field.options, function (option) {
+					return !option.disabled && option.value === values[i];
+				});
+			});
+		}
+		Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+			Array.prototype.forEach.call(row.cells, function (cell, i) {
+				var price = cellText(row, i);
+				if (i < 2 || !price || cell.children.length) {
+					return;
+				}
+				var values = [cellText(row, 0), cellText(row, 1), cellText(table.tHead.rows[0], i)];
+				if (!matches(values)) {
+					return;
+				}
+				var button = document.createElement('button');
+				button.type = 'button';
+				button.textContent = price;
+				button.setAttribute('aria-label', [price].concat(values).join(', '));
+				button.style.cssText = 'background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:32px';
+				button.addEventListener('click', function () {
+					if (!matches(values)) {
+						return;
+					}
+					fields.forEach(function (field, index) { field.value = values[index]; });
+					fields.forEach(function (field) { field.dispatchEvent(new Event('change', { bubbles: true })); });
+					fields[0].focus();
+				});
+				cell.replaceChildren(button);
+			});
+		});
+	}
+
 	function init() {
 		document.querySelectorAll('[data-bs-table]').forEach(function (fig) {
 			if (fig._bsTable) {
@@ -83,6 +131,9 @@
 			}
 			if (mode.indexOf('search') !== -1) {
 				initSearch(fig, table);
+			}
+			if (fig.hasAttribute('data-bs-fares')) {
+				initFares(fig, table);
 			}
 		});
 	}
