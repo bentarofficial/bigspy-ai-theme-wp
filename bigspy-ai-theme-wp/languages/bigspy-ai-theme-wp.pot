@@ -14489,3 +14489,9 @@ msgstr ""
 msgid "Change the address selection before removing this field. Used by:"
 msgstr ""
 
+msgid "Delivery by distance (demo prices)"
+msgstr ""
+
+msgid "To enable delivery by distance, add a distance field and enter valid Photon and OSRM URLs."
+msgstr ""
+

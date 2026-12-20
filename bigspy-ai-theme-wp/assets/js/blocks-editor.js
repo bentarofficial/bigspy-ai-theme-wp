@@ -3588,7 +3588,10 @@
 		);
 	}
 	/* Form price presets (G-58). Every price is demo data the owner must replace. */
-	function nfPresets() {
+	function nfPresets(fields) {
+		var service = fields.find(function (f) {
+			return f.type === 'distance' && nfServiceUrl(f.geocoder) && nfServiceUrl(f.router);
+		});
 		var T = 'bigspy-ai-theme-wp';
 		var contact = [
 			{ id: 'f_your-name', type: 'text', name: 'your-name', label: __('Full name', T), placeholder: '', required: true, width: 'half' },
@@ -3641,6 +3644,18 @@
 					] }
 				};
 			}()),
+			distance: {
+				label: __('Delivery by distance (demo prices)', T),
+				disabled: !service,
+				fields: contact.concat([
+					{ id: 'f_pickup', type: 'text', name: 'pickup', label: __('Pickup address', T), required: true, width: 'full' },
+					{ id: 'f_address', type: 'text', name: 'address', label: __('Delivery address', T), required: true, width: 'full' },
+					{ id: 'f_km', type: 'distance', name: 'km', label: __('Distance', T), from: 'f_pickup', to: 'f_address', geocoder: service ? service.geocoder.trim() : '', router: service ? service.router.trim() : '', required: false, width: 'full' }
+				]),
+				pricing: { enabled: true, symbol: '₫', decimals: 0, note: __('Demo prices: replace them with your own before publishing.', T), lines: [
+					{ id: 'l_distance', label: __('Distance', T), expr: 'max(15000, {f_km} * 4000)' }
+				] }
+			},
 			delivery: (function () {
 				// Same idea for shipping: zones with a distance, weight bands with tier().
 				var z = [[__('Inner city (up to 5 km)', T), 5], [__('Suburbs (about 15 km)', T), 15], [__('Neighbouring province (about 60 km)', T), 60]];
@@ -3818,12 +3833,13 @@
 						: el('p', { className: 'description' }, q.status === 'incomplete' ? __('Fill the required fields to see the price.', T) : __('Price to be confirmed: check the formulas and test values.', T))
 				);
 			}
-			var presets = nfPresets();
+			var presets = nfPresets(fields);
 			body = el(Fragment, null,
 				el(c.ToggleControl, { label: __('Show a price quote before sending', T), help: __('The visitor sees an estimate; the server computes it again when the form is sent. No booking or payment.', T), checked: !!pricing.enabled, onChange: function (v) { setPricing({ enabled: v, lines: lines.length ? lines : [{ id: 'l_' + Math.random().toString(36).slice(2, 8), label: __('Price', T), expr: '' }] }); }, __nextHasNoMarginBottom: true }),
 				el('div', { className: 'bst-nf-row' }, Object.keys(presets).map(function (k) {
-					return el(c.Button, { key: k, variant: 'secondary', size: 'small', onClick: function () { if (window.confirm(__('Replace the fields and prices of this form with the preset?', T))) { props.setAttributes({ fields: presets[k].fields, pricing: presets[k].pricing }); } } }, presets[k].label);
+					return el(c.Button, { key: k, disabled: !!presets[k].disabled, variant: 'secondary', size: 'small', onClick: function () { if (window.confirm(__('Replace the fields and prices of this form with the preset?', T))) { props.setAttributes({ fields: presets[k].fields, pricing: presets[k].pricing }); } } }, presets[k].label);
 				})),
+				presets.distance.disabled ? el('p', { className: 'description' }, __('To enable delivery by distance, add a distance field and enter valid Photon and OSRM URLs.', T)) : null,
 				pricing.enabled ? el(Fragment, null,
 					el('div', { className: 'bst-nf-row' },
 						el(c.TextControl, { label: __('Currency symbol', T), value: pricing.symbol === undefined ? '₫' : pricing.symbol, onChange: function (v) { setPricing({ symbol: v }); }, __nextHasNoMarginBottom: true }),

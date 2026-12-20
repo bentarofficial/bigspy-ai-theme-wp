@@ -19,3 +19,25 @@ for (const patch of [{ from: '' }, { to: a.id }, { to: 'f_missing' }, { router: 
 assert.equal(problems([a, { ...b, type: 'file' }, km])[km.id].length, 1);
 assert.deepEqual(problems([{ ...a, show: { rules: [{ field: km.id }] } }, b, km]), {});
 console.log('Distance editor checks passed');
+const presetSource = source.slice(source.indexOf('function nfPresets('), source.indexOf('function nfQuoteProblems('));
+const presets = new Function('__', helpers + presetSource + '\nreturn nfPresets;')(s => s);
+assert.equal(presets([]).distance.disabled, true);
+assert.equal(presets([{ ...km, router: 'bad' }]).distance.disabled, true);
+const demo = presets([{ ...km, geocoder: '' }, km, { ...km, router: 'https://other.example.org' }]).distance;
+assert.equal(demo.disabled, false);
+assert.deepEqual(problems(demo.fields), {});
+const distance = demo.fields.find(f => f.type === 'distance');
+assert.equal(distance.geocoder, km.geocoder);
+assert.equal(distance.router, km.router);
+for (const id of [distance.from, distance.to]) {
+	assert.ok(demo.fields.some(f => f.id === id && f.type === 'text' && f.required));
+}
+global.window = {};
+require('../../bigspy-ai-theme-wp/assets/js/form-quote.js');
+const quote = value => window.bsQuote.compute({
+	...demo.pricing, ok: true, types: { [distance.id]: 'distance' }, prices: {}
+}, { visible: () => true, required: () => false, value: id => id === distance.id ? value : '' });
+assert.equal(quote('').status, 'incomplete');
+assert.equal(quote('2').total, 15000);
+assert.equal(quote('12.5').total, 50000);
+console.log('Distance preset checks passed');

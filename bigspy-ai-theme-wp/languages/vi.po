@@ -12438,3 +12438,9 @@ msgstr "Nhập URL hợp lệ cho Photon và OSRM, không kèm thông tin đăng
 msgid "Change the address selection before removing this field. Used by:"
 msgstr "Đổi ô địa chỉ trước khi xóa ô này. Trường đang dùng:"
 
+msgid "Delivery by distance (demo prices)"
+msgstr "Giao hàng theo quãng đường (giá mẫu)"
+
+msgid "To enable delivery by distance, add a distance field and enter valid Photon and OSRM URLs."
+msgstr "Để bật mẫu giao hàng theo quãng đường, hãy thêm trường Quãng đường và nhập URL hợp lệ cho Photon và OSRM."
+

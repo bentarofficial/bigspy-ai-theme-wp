@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form có mẫu giao hàng theo quãng đường, dùng lại cặp URL Photon và OSRM hợp lệ đầu tiên trong biểu mẫu.
+
 - Form gợi ý tối đa 5 địa chỉ từ Photon khi nhập từ 3 ký tự vào ô đi hoặc đến dạng văn bản. Người dùng vẫn có thể nhập tay.
 
 - Trình sửa Form chặn xóa ô địa chỉ đang dùng để đo quãng đường và cảnh báo khi chọn thiếu hoặc trùng địa chỉ hay cấu hình sai URL Photon/OSRM.
