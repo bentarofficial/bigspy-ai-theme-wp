@@ -1,0 +1,54 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('../lib/env.cjs').playwright();
+
+(async () => {
+	const browser = await chromium.launch({ executablePath: process.env.BST_CHROME || undefined });
+	try {
+		const page = await browser.newPage();
+		const assets = path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets');
+		await page.setContent(`<!doctype html><div class="bs-form"><form data-bs-native-form class="bs-native-form">
+			<p data-bs-field="a"><input value="Hanoi"></p><p data-bs-field="b"><input></p>
+			<p data-bs-field="km" class="bs-nf-field"><label><input readonly data-bs-distance='{"from":"a","to":"b"}'
+				data-distance-error="Không đo được quãng đường. Hãy kiểm tra hai địa chỉ và thử lại."></label></p>
+		</form></div>`);
+		await page.addStyleTag({ path: path.join(assets, 'css/blocks.css') });
+		await page.evaluate(() => {
+			window.pending = [];
+			window.fetch = () => new Promise(resolve => pending.push(data => resolve({ json: () => data })));
+		});
+		await page.addScriptTag({ path: path.join(assets, 'js/blocks.js') });
+		const dest = page.locator('[data-bs-field="b"] input');
+		const km = page.locator('[readonly]');
+		const request = async value => {
+			await dest.fill(value);
+			await dest.dispatchEvent('change');
+			await page.waitForFunction(() => pending.length, null, { timeout: 2500 });
+		};
+		const reply = ok => page.evaluate(ok => pending.shift()({ ok, km: 12 }), ok);
+		await request('Hue');
+		await dest.fill('');
+		await reply(true);
+		assert.equal(await km.inputValue(), '', 'cleared address');
+		await request('Saigon');
+		await page.evaluate(() => document.forms[0].reset());
+		await page.waitForFunction(() => !document.querySelector('[data-state]'));
+		await reply(true);
+		assert.equal(await km.inputValue(), '', 'reset');
+		await request('Unknown');
+		await reply(false);
+		const status = page.locator('[role=status]');
+		assert.match(await status.textContent({ timeout: 1500 }), /Không đo/);
+		for (const width of [320, 375, 480, 768, 1024, 1280, 1440, 1920]) {
+			await page.setViewportSize({ width, height: 800 });
+			assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width));
+		}
+		await request('Hue');
+		await reply(true);
+		assert.equal(await status.textContent(), '');
+		assert.equal(await km.inputValue(), '12');
+		await dest.fill('Haiphong');
+		assert.equal(await km.inputValue(), '');
+		console.log('Distance response, reset, error and recovery OK');
+	} finally { await browser.close(); }
+})();

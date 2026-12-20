@@ -14477,3 +14477,6 @@ msgstr ""
 msgid "Edge to edge"
 msgstr ""
 
+msgid "Could not measure the distance. Check both addresses and try again."
+msgstr ""
+

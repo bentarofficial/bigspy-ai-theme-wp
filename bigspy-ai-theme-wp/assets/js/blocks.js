@@ -1644,16 +1644,32 @@ function bsNfDistance(input) {
 		input.value = v;
 		input.dispatchEvent(new Event('input', { bubbles: true }));
 	};
-	var measure = function () {
+	var status = document.createElement('span');
+	status.setAttribute('role', 'status');
+	box.appendChild(status);
+	var update = function (state) {
+		if (state) { box.setAttribute('data-state', state); }
+		else { box.removeAttribute('data-state'); }
+		status.textContent = state === 'fail' ? input.getAttribute('data-distance-error') || '' : '';
+	};
+	var measure = function (delay) {
 		var a = ctl(cfg.from), b = ctl(cfg.to);
 		var from = a ? a.value.trim() : '', to = b ? b.value.trim() : '';
 		var key = from + '\n' + to;
-		if (key === last) { return; }
+		if (key === last && (delay || !timer)) { return; }
+		clearTimeout(timer);
+		timer = 0;
+		var mine = ++seq;
 		last = key;
 		set('');
-		if (from.length < 3 || to.length < 3) { box.removeAttribute('data-state'); return; }
-		var mine = ++seq;
-		box.setAttribute('data-state', 'busy');
+		if (from.length < 3 || to.length < 3) { update(''); return; }
+		update('busy');
+		timer = setTimeout(function () {
+			timer = 0;
+			send(from, to, mine);
+		}, delay);
+	};
+	var send = function (from, to, mine) {
 		var data = new FormData();
 		data.append('action', 'bst_form_distance');
 		data.append('key', form.getAttribute('data-key') || '');
@@ -1665,22 +1681,28 @@ function bsNfDistance(input) {
 			.then(function (r) { return r.json(); })
 			.then(function (j) {
 				if (mine !== seq) { return; }
-				box.setAttribute('data-state', j && j.ok ? 'ok' : 'fail');
+				update(j && j.ok ? 'ok' : 'fail');
 				set(j && j.ok ? String(j.km) : '');
 			})
-			.catch(function () { if (mine === seq) { box.setAttribute('data-state', 'fail'); } });
+			.catch(function () { if (mine === seq) { update('fail'); } });
 	};
 	var later = function (e) {
 		var t = e.target;
 		if (t === input || !t.closest) { return; }
 		var b = t.closest('[data-bs-field]');
 		if (!b || [cfg.from, cfg.to].indexOf(b.getAttribute('data-bs-field')) === -1) { return; }
-		clearTimeout(timer);
-		timer = setTimeout(measure, e.type === 'change' ? 0 : 900);
+		measure(e.type === 'change' ? 0 : 900);
 	};
 	form.addEventListener('input', later);
 	form.addEventListener('change', later);
-	form.addEventListener('reset', function () { last = ''; setTimeout(function () { input.value = ''; box.removeAttribute('data-state'); }, 0); });
+	form.addEventListener('reset', function () {
+		clearTimeout(timer);
+		timer = 0;
+		++seq;
+		last = '';
+		update('');
+		input.value = '';
+	});
 }
 document.querySelectorAll('input[data-bs-distance]').forEach(bsNfDistance);
 

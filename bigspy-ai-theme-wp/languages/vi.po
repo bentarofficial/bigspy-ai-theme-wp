@@ -12426,3 +12426,6 @@ msgstr "Tiêu đề và cột chuyển động nhẹ khi vào màn hình. Khối
 msgid "Edge to edge"
 msgstr "Sát hai mép"
 
+msgid "Could not measure the distance. Check both addresses and try again."
+msgstr "Không đo được quãng đường. Hãy kiểm tra hai địa chỉ và thử lại."
+

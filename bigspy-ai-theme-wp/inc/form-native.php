@@ -197,7 +197,7 @@ function bst_native_form_markup( $a ) {
 				break;
 			case 'distance':
 				// Read-only: the site measures it from the two address fields (inc/form-distance.php).
-				$control = '<input type="text" class="wpcf7-form-control wpcf7-text bs-nf-distance" name="' . esc_attr( $name ) . '" readonly tabindex="-1" placeholder="' . esc_attr( $ph ? $ph : __( 'Measured from the addresses', 'bigspy-ai-theme-wp' ) ) . '" data-bs-distance="' . esc_attr( wp_json_encode( array( 'from' => (string) ( $f['from'] ?? '' ), 'to' => (string) ( $f['to'] ?? '' ) ) ) ) . '" aria-live="polite">';
+				$control = '<input type="text" class="wpcf7-form-control wpcf7-text bs-nf-distance" name="' . esc_attr( $name ) . '" readonly tabindex="-1" placeholder="' . esc_attr( $ph ? $ph : __( 'Measured from the addresses', 'bigspy-ai-theme-wp' ) ) . '" data-distance-error="' . esc_attr__( 'Could not measure the distance. Check both addresses and try again.', 'bigspy-ai-theme-wp' ) . '" data-bs-distance="' . esc_attr( wp_json_encode( array( 'from' => (string) ( $f['from'] ?? '' ), 'to' => (string) ( $f['to'] ?? '' ) ) ) ) . '" aria-live="polite">';
 				break;
 			case 'acceptance':
 				$control = '<span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . ( $req ? ' required' : '' ) . ( $st['visible'] ? '' : ' disabled' ) . '> <span class="wpcf7-list-item-label">' . wp_kses_post( $ph ? $ph : $label ) . '</span></label></span></span>';

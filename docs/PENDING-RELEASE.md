@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form xóa ngay số km cũ khi đổi địa chỉ, bỏ qua kết quả đến muộn và báo khi không đo được quãng đường.
+
 - Tên website dài ở đầu trang tự rút gọn khi thiếu chỗ để giữ nút điều hướng. Chân trang tự ngắt email và liên kết dài trong cột.
 
 - Banner hỗ trợ lớp phủ chuyển sắc hai màu theo góc tùy chỉnh. Gutenberg cũng hiển thị lớp phủ khi không có ảnh nền.
