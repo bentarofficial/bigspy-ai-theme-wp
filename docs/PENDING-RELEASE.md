@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form tích hợp kiểm tra số điện thoại trước khi chuyển bước và khi gửi, bỏ qua email bị vô hiệu hóa và mở lại bước có lỗi máy chủ.
+
 - Mẫu bảng giá tuyến xe mới chỉ cho chọn phụ thu hai lượt khi đi khứ hồi.
 
 - Mẫu bảng giá tuyến cho phép chọn tổng phụ thu sau 22 giờ và xem phép cộng trong Form, giữ nguyên giá “Liên hệ”.

@@ -1765,9 +1765,9 @@ function bsNfStep(form, i) {
 		first.focus({ preventScroll: true });
 	}
 }
-function bsNfStepValid(form, step) {
-	step.querySelectorAll('.wpcf7-not-valid-tip').forEach(function (n) { n.remove(); });
-	step.querySelectorAll('.wpcf7-not-valid').forEach(function (n) { n.classList.remove('wpcf7-not-valid'); });
+function bsNfFieldsValid(form, scope) {
+	scope.querySelectorAll('.wpcf7-not-valid-tip').forEach(function (n) { n.remove(); });
+	scope.querySelectorAll('.wpcf7-not-valid').forEach(function (n) { n.classList.remove('wpcf7-not-valid'); });
 	var ok = true;
 	var tip = function (ctl, msg) {
 		var wrap = ctl.closest('.wpcf7-form-control-wrap');
@@ -1780,14 +1780,20 @@ function bsNfStepValid(form, step) {
 		}
 		ok = false;
 	};
-	step.querySelectorAll('[required]:not(:disabled)').forEach(function (ctl) {
+	scope.querySelectorAll('[required]:not(:disabled)').forEach(function (ctl) {
 		if (ctl.type === 'checkbox' ? !ctl.checked : !String(ctl.value).trim()) {
 			tip(ctl, form.getAttribute('data-msg-required'));
 		}
 	});
-	step.querySelectorAll('input[type="email"]:not(:disabled)').forEach(function (ctl) {
+	scope.querySelectorAll('input[type="email"]:not(:disabled)').forEach(function (ctl) {
 		if (ctl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ctl.value)) {
 			tip(ctl, form.getAttribute('data-msg-email'));
+		}
+	});
+	scope.querySelectorAll('input[type="tel"]:not(:disabled)').forEach(function (ctl) {
+		var value = ctl.value.trim();
+		if (value && !/^[+0-9 ().-]{8,20}$/.test(value)) {
+			tip(ctl, form.getAttribute('data-msg-tel'));
 		}
 	});
 	return ok;
@@ -1805,7 +1811,7 @@ document.addEventListener('click', function (e) {
 		return;
 	}
 	var step = form.querySelector('[data-bs-step="' + at + '"]');
-	if (step && bsNfStepValid(form, step)) {
+	if (step && bsNfFieldsValid(form, step)) {
 		bsNfStep(form, at + 1);
 	}
 });
@@ -1831,8 +1837,6 @@ document.addEventListener('submit', function (e) {
 	e.preventDefault();
 	var out = form.querySelector('.wpcf7-response-output');
 	var btn = form.querySelector('[type="submit"]');
-	form.querySelectorAll('.wpcf7-not-valid-tip').forEach(function (n) { n.remove(); });
-	form.querySelectorAll('.wpcf7-not-valid').forEach(function (n) { n.classList.remove('wpcf7-not-valid'); });
 	var tip = function (name, msg) {
 		var wrap = form.querySelector('.wpcf7-form-control-wrap[data-name="' + name + '"]');
 		if (!wrap) {
@@ -1847,33 +1851,21 @@ document.addEventListener('submit', function (e) {
 		s.textContent = msg;
 		wrap.appendChild(s);
 	};
-	var bad = false;
-	form.querySelectorAll('[required]:not(:disabled)').forEach(function (ctl) {
-		var empty = ctl.type === 'checkbox' ? !ctl.checked : !String(ctl.value).trim();
-		if (empty) {
-			bad = true;
-			tip(ctl.name.replace('[]', ''), form.getAttribute('data-msg-required'));
-		}
-	});
-	form.querySelectorAll('input[type="email"]').forEach(function (ctl) {
-		if (ctl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ctl.value)) {
-			bad = true;
-			tip(ctl.name, form.getAttribute('data-msg-email'));
-		}
-	});
 	var show = function (msg, ok) {
 		out.hidden = false;
 		out.textContent = msg;
 		form.classList.remove('sent', 'invalid', 'failed');
 		form.classList.add(ok ? 'sent' : (ok === null ? 'invalid' : 'failed'));
 	};
-	if (bad) {
-		// Multi-step form: show the step that holds the first error.
+	var revealError = function () {
 		var firstBad = form.querySelector('.wpcf7-not-valid');
 		var badStep = firstBad && firstBad.closest('[data-bs-step]');
 		if (badStep) {
 			bsNfStep(form, +badStep.getAttribute('data-bs-step'));
 		}
+	};
+	if (!bsNfFieldsValid(form, form)) {
+		revealError();
 		return;
 	}
 	var data = new FormData(form);
@@ -1893,6 +1885,7 @@ document.addEventListener('submit', function (e) {
 		if (res.errors) {
 			Object.keys(res.errors).forEach(function (n) { tip(n, res.errors[n]); });
 			show(res.message, null);
+			revealError();
 			return;
 		}
 		show(res.message, !!res.ok);
