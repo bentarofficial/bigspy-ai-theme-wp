@@ -47,6 +47,39 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			assert.equal(await page.textContent('[aria-current=step]'), 'Contact');
 			assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 		}
-		console.log('Form step validation, back and server errors OK at 8 widths');
+		await page.evaluate(() => {
+			document.querySelector('[data-bs-next]').insertAdjacentHTML('beforebegin', `
+				<span data-bs-field="extras" data-bs-req="1" class="wpcf7-form-control-wrap">
+					<input type="checkbox" name="extras[]" value="A"><input type="checkbox" name="extras[]" value="B">
+				</span>
+				<span data-bs-field="details" data-bs-req-when='{"rules":[{"field":"extras","op":"is","value":"B"}]}' class="wpcf7-form-control-wrap">
+					<input type="checkbox" name="details[]" value="C">
+				</span>`);
+		});
+		const extras = page.locator('[data-bs-field=extras] input');
+		for (const width of [320, 375, 414, 768, 1024, 1280, 1440, 1920]) {
+			await page.setViewportSize({ width, height: 800 });
+			await page.click('[data-bs-next]');
+			assert.deepEqual(await tip.allTextContents(), ['Required']);
+			await extras.last().check();
+			await page.click('[data-bs-next]');
+			assert.equal(await page.locator('[data-bs-field=details] .wpcf7-not-valid-tip').count(), 1);
+			assert.deepEqual(await tip.allTextContents(), ['Required']);
+			const details = page.locator('[data-bs-field=details] input');
+			await details.check();
+			await page.click('[data-bs-next]');
+			assert.equal(await page.textContent('[aria-current=step]'), 'Confirm');
+			await page.click('[data-bs-back]');
+			await details.uncheck();
+			await extras.last().uncheck();
+			await extras.first().check();
+			await page.click('[data-bs-next]');
+			assert.equal(await page.textContent('[aria-current=step]'), 'Confirm');
+			await extras.first().evaluate(el => { el.checked = false; });
+			await page.click('[type=submit]');
+			assert.deepEqual(await tip.allTextContents(), ['Required']);
+			assert.equal(await page.textContent('[aria-current=step]'), 'Contact');
+		}
+		console.log('Form step validation, checkbox groups, back and server errors OK at 8 widths');
 	} finally { await browser.close(); }
 })();

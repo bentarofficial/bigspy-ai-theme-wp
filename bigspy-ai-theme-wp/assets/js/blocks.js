@@ -1489,6 +1489,9 @@ function bsNfApply(form) {
 		var rw = b.getAttribute('data-bs-req-when');
 		var req = on && (b.getAttribute('data-bs-req') === '1' || (rw ? met(JSON.parse(rw)) : false));
 		b.hidden = !on;
+		if (rw) {
+			b.toggleAttribute('data-bs-required-now', req);
+		}
 		b.querySelectorAll('input:not([data-bs-skip]), select, textarea').forEach(function (c) {
 			c.disabled = !on;
 			if (c.type !== 'radio' && !(c.type === 'checkbox' && /\[\]$/.test(c.name))) {
@@ -1783,6 +1786,13 @@ function bsNfFieldsValid(form, scope) {
 	scope.querySelectorAll('[required]:not(:disabled)').forEach(function (ctl) {
 		if (ctl.type === 'checkbox' ? !ctl.checked : !String(ctl.value).trim()) {
 			tip(ctl, form.getAttribute('data-msg-required'));
+		}
+	});
+	// Checkbox groups require one choice, not every individual checkbox.
+	scope.querySelectorAll('[data-bs-req="1"], [data-bs-required-now]').forEach(function (box) {
+		var choices = box.querySelectorAll('input[type="checkbox"][name$="[]"]:not(:disabled)');
+		if (choices.length && !Array.prototype.some.call(choices, function (c) { return c.checked; })) {
+			tip(choices[0], form.getAttribute('data-msg-required'));
 		}
 	});
 	scope.querySelectorAll('input[type="email"]:not(:disabled)').forEach(function (ctl) {
