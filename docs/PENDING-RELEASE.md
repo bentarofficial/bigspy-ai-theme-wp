@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Mẫu bảng giá tuyến cho phép chọn tổng phụ thu sau 22 giờ và xem phép cộng trong Form, giữ nguyên giá “Liên hệ”.
+
 - Table có nút bổ sung tuyến, hành trình và loại xe còn thiếu vào Form cùng Section, giữ nguyên lựa chọn đã nhập.
 
 - Banner đầu trang tải trước đúng ảnh theo màn hình. Hiệu ứng cuộn gom các lần đo bố cục theo khung hình và không ghi đè hàm cập nhật header khi đổi kích thước.
