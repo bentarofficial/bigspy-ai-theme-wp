@@ -112,10 +112,13 @@ function bst_image_find_hero( $blocks, $depth = 0 ) {
 			return null;
 		}
 		if ( 'bst/banner' === $name ) {
-			if ( ! empty( $a['imageMobileId'] ) || ! empty( $a['imageMobileUrl'] ) ) {
-				return null; // A separate phone image: preloading one of the two would waste a download.
-			}
-			return array( 'id' => (int) ( $a['imageId'] ?? 0 ), 'url' => (string) ( $a['imageUrl'] ?? '' ), 'size' => 'full', 'sizes' => '100vw' );
+			return array(
+				'id'     => (int) ( $a['imageId'] ?? 0 ),
+				'url'    => (string) ( $a['imageUrl'] ?? '' ),
+				'size'   => 'full',
+				'sizes'  => '100vw',
+				'mobile' => bst_banner_phone_source( $a ),
+			);
 		}
 		if ( 'bst/zoom-hero' === $name ) {
 			// Zoom hero prints a plain full-size <img>, so preload exactly that file (no srcset).
@@ -130,9 +133,18 @@ function bst_image_find_hero( $blocks, $depth = 0 ) {
 	return null;
 }
 
-/**
- * Preloads the hero image in <head> so the browser starts it before CSS and scripts.
- */
+/** Keep the preload and the banner picture on the same phone crop and candidate list. */
+function bst_banner_phone_source( $attrs ) {
+	$id  = (int) ( $attrs['imageMobileId'] ?? 0 );
+	$url = $id ? (string) wp_get_attachment_image_url( $id, 'large' ) : '';
+	$set = $url ? (string) wp_get_attachment_image_srcset( $id, 'large' ) : '';
+	if ( '' === $url ) {
+		$url = esc_url_raw( $attrs['imageMobileUrl'] ?? '' );
+	}
+	return $url ? array( 'url' => $url, 'set' => $set, 'media' => '(max-width: 549px)' ) : null;
+}
+
+/** Preload the matching hero before CSS and scripts. */
 add_action(
 	'wp_head',
 	function () {
@@ -165,10 +177,20 @@ add_action(
 		if ( '' === $href ) {
 			return;
 		}
+		$phone = $hero['mobile'] ?? null;
+		if ( $phone ) {
+			printf(
+				'<link rel="preload" as="image" media="%s" href="%s"%s fetchpriority="high">' . "\n",
+				esc_attr( $phone['media'] ),
+				esc_url( $phone['url'] ),
+				$phone['set'] ? ' imagesrcset="' . esc_attr( $phone['set'] ) . '" imagesizes="100vw"' : ''
+			);
+		}
 		printf(
-			'<link rel="preload" as="image" href="%1$s"%2$s fetchpriority="high">' . "\n",
+			'<link rel="preload" as="image" href="%1$s"%2$s%3$s fetchpriority="high">' . "\n",
 			esc_url( $href ),
-			$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $hero['sizes'] ? $hero['sizes'] : (string) wp_get_attachment_image_sizes( $hero['id'], $hero['size'] ) ) . '"' : ''
+			$srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $hero['sizes'] ? $hero['sizes'] : (string) wp_get_attachment_image_sizes( $hero['id'], $hero['size'] ) ) . '"' : '',
+			$phone ? ' media="not all and ' . esc_attr( $phone['media'] ) . '"' : ''
 		);
 	},
 	2

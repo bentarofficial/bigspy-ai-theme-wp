@@ -522,14 +522,21 @@
 	var scrollers = doc.querySelectorAll('[data-bs-scroll]');
 	if (scrollers.length && !reduceMotion) {
 		var ticking = false;
-		var update = function () {
+		var updateMotion = function () {
 			ticking = false;
 			var vh = window.innerHeight;
+			// Read all geometry before writing transforms to avoid repeated style recalculation.
+			var visible = [];
 			scrollers.forEach(function (el) {
 				var r = el.getBoundingClientRect();
 				if (r.bottom < -100 || r.top > vh + 100) {
 					return;
 				}
+				visible.push({ el: el, rect: r });
+			});
+			visible.forEach(function (item) {
+				var el = item.el;
+				var r = item.rect;
 				var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2); // -1 (top) … 1 (bottom)
 				p = Math.max(-1, Math.min(1, p));
 				var s = parseInt(el.getAttribute('data-bs-scroll-strength'), 10) || 5;
@@ -544,14 +551,15 @@
 				}
 			});
 		};
-		window.addEventListener('scroll', function () {
+		var scheduleMotion = function () {
 			if (!ticking) {
 				ticking = true;
-				window.requestAnimationFrame(update);
+				window.requestAnimationFrame(updateMotion);
 			}
-		}, { passive: true });
-		window.addEventListener('resize', update);
-		update();
+		};
+		window.addEventListener('scroll', scheduleMotion, { passive: true });
+		window.addEventListener('resize', scheduleMotion);
+		updateMotion();
 	}
 
 	/* 3D tilt on hover. */

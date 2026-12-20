@@ -9,6 +9,14 @@ function bst_test( $ok, $label ) {
     $checks[] = array( 'pass' => (bool) $ok, 'test' => $label );
     if ( ! $ok ) { throw new Exception( 'FAILED: ' . $label ); }
 }
+$banner = array( 'blockName' => 'bst/banner', 'attrs' => array( 'imageUrl' => 'https://example.org/full.jpg', 'imageMobileUrl' => 'https://example.org/phone.jpg' ) );
+$hero = bst_image_find_hero( array( array( 'blockName' => 'bst/section', 'innerBlocks' => array( $banner ) ) ) );
+bst_test( $hero['mobile']['url'] === $banner['attrs']['imageMobileUrl'] && '(max-width: 549px)' === $hero['mobile']['media'], 'Nested banner uses the phone crop for its mobile preload' );
+$markup = render_block( $banner + array( 'innerBlocks' => array(), 'innerContent' => array(), 'innerHTML' => '' ) );
+bst_test( false !== strpos( $markup, '<source media="(max-width: 549px)" srcset="https://example.org/phone.jpg"' ), 'Banner picture matches the preload candidate' );
+$banner['attrs']['loadPriority'] = 'lazy';
+bst_test( null === bst_image_find_hero( array( $banner ) ), 'Explicit lazy banner is never preloaded' );
+unset( $banner, $hero, $markup );
 $task = wp_insert_post( array( 'post_type' => 'bst_aid_task', 'post_status' => 'private', 'post_title' => 'Integration tests', 'post_author' => 1 ) );
 $GLOBALS['bst_aid_task_id'] = $task;
 bst_aid_task_set( $task, '_bst_aid_run', array( 'active' => true ) );

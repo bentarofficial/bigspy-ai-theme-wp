@@ -60,17 +60,9 @@ if ( ! $image && ! empty( $a['imageUrl'] ) ) {
 
 // Optional phone image (<= 549px), e.g. a portrait crop with the text area kept clear.
 if ( $image ) {
-	$mobile_src = '';
-	$mobile_set = '';
-	if ( ! empty( $a['imageMobileId'] ) ) {
-		$mobile_src = (string) wp_get_attachment_image_url( (int) $a['imageMobileId'], 'large' );
-		$mobile_set = (string) wp_get_attachment_image_srcset( (int) $a['imageMobileId'], 'large' );
-	}
-	if ( '' === $mobile_src && ! empty( $a['imageMobileUrl'] ) ) {
-		$mobile_src = esc_url_raw( $a['imageMobileUrl'] );
-	}
-	if ( '' !== $mobile_src ) {
-		$image = '<picture class="bs-banner__picture"><source media="(max-width: 549px)" srcset="' . esc_attr( '' !== $mobile_set ? $mobile_set : $mobile_src ) . '" sizes="100vw">' . $image . '</picture>';
+	$phone = bst_banner_phone_source( $a );
+	if ( $phone ) {
+		$image = '<picture class="bs-banner__picture"><source media="' . esc_attr( $phone['media'] ) . '" srcset="' . esc_attr( $phone['set'] ?: $phone['url'] ) . '" sizes="100vw">' . $image . '</picture>';
 	}
 }
 ?>
