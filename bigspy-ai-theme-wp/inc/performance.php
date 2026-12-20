@@ -161,6 +161,7 @@ function bst_perf_block_css_file( $families ) {
 			return '';
 		}
 	}
+	bst_perf_mark_css_used( $dir[0] . '/' . $name );
 	return $dir[1] . '/' . $name;
 }
 
@@ -267,6 +268,7 @@ add_action(
 			if ( ! file_exists( $file ) && false === file_put_contents( $file, $css ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 				continue;
 			}
+			bst_perf_mark_css_used( $file );
 			$styles->add_data( $handle, 'after', array() );
 			wp_register_style( $handle . '-gen', $dir[1] . '/' . $name, array( $handle ), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 			$new[] = $handle . '-gen';
@@ -276,20 +278,39 @@ add_action(
 	1
 );
 
-/*
- * Files are named after their content, so a change simply creates a new file. Cached pages
- * may still link old ones, so only files older than 30 days are removed, once the folder
- * holds many (per-page CSS can produce variants).
- */
+/** Refresh the usage timestamp at most weekly, without creating a sidecar file. */
+function bst_perf_mark_css_used( $file ) {
+	$modified = filemtime( $file );
+	if ( $modified && $modified < time() - WEEK_IN_SECONDS && ! is_link( $file ) && is_writable( $file ) ) {
+		touch( $file );
+	}
+}
+
+/** Give existing pages a full observation period before pruning generated CSS. */
 add_action(
 	'bst_perf_daily',
 	function () {
+		$cutoff = time() - 30 * DAY_IN_SECONDS;
+		$since  = (int) get_option( 'bst_css_usage_since', 0 );
+		if ( ! $since ) {
+			add_option( 'bst_css_usage_since', time(), '', false );
+			return;
+		}
+		if ( $since > $cutoff ) {
+			return;
+		}
 		$dir   = bst_perf_dir( 'css' );
 		$files = $dir ? (array) glob( $dir[0] . '/*.css' ) : array();
-		if ( count( $files ) > 300 ) {
-			foreach ( $files as $file ) {
-				if ( filemtime( $file ) < time() - 30 * DAY_IN_SECONDS ) {
-					wp_delete_file( $file );
+		$limit = 25;
+		foreach ( $files as $file ) {
+			if ( ! preg_match( '/^(?:blocks-[a-f0-9]{12}|[a-f0-9]{32})\.css$/D', basename( $file ) ) || is_link( $file ) || ! is_file( $file ) ) {
+				continue;
+			}
+			$modified = filemtime( $file );
+			if ( $modified && $modified < $cutoff && is_writable( $file ) ) {
+				wp_delete_file( $file );
+				if ( 0 === --$limit ) {
+					break;
 				}
 			}
 		}
