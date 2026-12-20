@@ -14480,3 +14480,12 @@ msgstr ""
 msgid "Could not measure the distance. Check both addresses and try again."
 msgstr ""
 
+msgid "Choose two different address fields."
+msgstr ""
+
+msgid "Enter valid Photon and OSRM URLs without credentials or query parameters."
+msgstr ""
+
+msgid "Change the address selection before removing this field. Used by:"
+msgstr ""
+

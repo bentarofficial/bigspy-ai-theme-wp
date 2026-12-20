@@ -3515,6 +3515,20 @@
 		['show', 'requiredWhen'].forEach(function (k) { ((f[k] && f[k].rules) || []).forEach(function (r) { if (out.indexOf(r.field) === -1) { out.push(r.field); } }); });
 		return out;
 	}
+	function nfAddressField(f) {
+		return f && ['text', 'textarea', 'select'].indexOf(f.type) !== -1;
+	}
+	function nfDistanceUsers(fields, id) {
+		return fields.filter(function (x) { return x.id !== id && x.type === 'distance' && (x.from === id || x.to === id); });
+	}
+	function nfServiceUrl(value) {
+		var raw = String(value || '').trim();
+		if (!/^https?:\/\//.test(raw) || /[?#]/.test(raw)) { return false; }
+		try {
+			var url = new URL(raw);
+			return !!url.hostname && !url.username && !url.password;
+		} catch (e) { return false; }
+	}
 	function nfProblems(fields) {
 		var ids = {}, names = {}, out = {};
 		var add = function (id, msg) { (out[id] = out[id] || []).push(msg); };
@@ -3522,6 +3536,14 @@
 		fields.forEach(function (f) {
 			if (names[f.name]) { add(f.id, __('Another field already uses this field name.', 'bigspy-ai-theme-wp')); }
 			names[f.name] = true;
+			if (f.type === 'distance') {
+				if (f.from === f.to || !nfAddressField(ids[f.from]) || !nfAddressField(ids[f.to])) {
+					add(f.id, __('Choose two different address fields.', 'bigspy-ai-theme-wp'));
+				}
+				if (!nfServiceUrl(f.geocoder) || !nfServiceUrl(f.router)) {
+					add(f.id, __('Enter valid Photon and OSRM URLs without credentials or query parameters.', 'bigspy-ai-theme-wp'));
+				}
+			}
 			nfRefs(f).forEach(function (r) {
 				if (r === f.id) { add(f.id, __('A condition reads this same field.', 'bigspy-ai-theme-wp')); } else if (!ids[r]) { add(f.id, __('A condition reads a field that no longer exists.', 'bigspy-ai-theme-wp')); }
 			});
@@ -3731,7 +3753,7 @@
 							i > 0 && f.step !== undefined && f.step !== false ? el(c.TextControl, { label: __('Step title', T), help: __('Shown in the progress bar at the top of the form.', T), value: f.step || '', onChange: function (v) { upd(i, 'step', v); }, __nextHasNoMarginBottom: true }) : null,
 							f.type === 'distance' ? el('div', { className: 'bst-nf-distance-set' },
 								el('p', { className: 'description' }, __('Driving distance between two address fields, measured by your own free OpenStreetMap services (Photon and OSRM). No paid API. Use this field in a price formula as', T) + ' {' + f.id + '}'),
-								[['from', __('Start address field', T)], ['to', __('End address field', T)]].map(function (p) { return el(c.SelectControl, { key: p[0], label: p[1], value: f[p[0]] || '', options: [{ value: '', label: '—' }].concat(fields.filter(function (x) { return x.id !== f.id && ['text', 'textarea', 'select'].indexOf(x.type) !== -1; }).map(function (x) { return { value: x.id, label: x.label || x.name }; })), onChange: function (v) { upd(i, p[0], v); }, __nextHasNoMarginBottom: true }); }),
+								[['from', __('Start address field', T)], ['to', __('End address field', T)]].map(function (p) { return el(c.SelectControl, { key: p[0], label: p[1], value: f[p[0]] || '', options: [{ value: '', label: '—' }].concat(fields.filter(nfAddressField).map(function (x) { return { value: x.id, label: x.label || x.name }; })), onChange: function (v) { upd(i, p[0], v); }, __nextHasNoMarginBottom: true }); }),
 								el(c.TextControl, { label: __('Geocoder URL (Photon)', T), help: __('For example https://photon.example.com – your own server.', T), value: f.geocoder || '', onChange: function (v) { upd(i, 'geocoder', v); }, __nextHasNoMarginBottom: true }),
 								el(c.TextControl, { label: __('Router URL (OSRM)', T), help: __('For example https://osrm.example.com – your own server. If it cannot measure, no price is shown and the visitor can still send the form.', T), value: f.router || '', onChange: function (v) { upd(i, 'router', v); }, __nextHasNoMarginBottom: true })
 							) : null,
@@ -3739,6 +3761,10 @@
 							el(NfCondition, { title: __('Show this field', T), addLabel: __('Only show when…', T), self: f.id, fields: fields, value: f.show, onChange: function (v) { upd(i, 'show', v); } }),
 							f.required ? null : el(NfCondition, { title: __('Required', T), addLabel: __('Required only when…', T), self: f.id, fields: fields, value: f.requiredWhen, onChange: function (v) { upd(i, 'requiredWhen', v); } }),
 							(function () {
+								var routes = nfDistanceUsers(fields, f.id);
+								if (routes.length) {
+									return el(c.Notice, { status: 'warning', isDismissible: false }, __('Change the address selection before removing this field. Used by:', T) + ' ' + routes.map(function (x) { return x.label || x.name; }).join(', '));
+								}
 								var users = fields.filter(function (x) { return x.id !== f.id && nfRefs(x).indexOf(f.id) !== -1; }).concat(nfFieldUsedByPrice(pricing, f.id));
 								return users.length
 									? el(c.Notice, { status: 'warning', isDismissible: false }, __('Used by the conditions of:', T) + ' ' + users.map(function (x) { return x.label || x.name; }).join(', ') + '. ' + __('Change those conditions before removing this field.', T))

@@ -12429,3 +12429,12 @@ msgstr "Sát hai mép"
 msgid "Could not measure the distance. Check both addresses and try again."
 msgstr "Không đo được quãng đường. Hãy kiểm tra hai địa chỉ và thử lại."
 
+msgid "Choose two different address fields."
+msgstr "Chọn hai ô địa chỉ khác nhau."
+
+msgid "Enter valid Photon and OSRM URLs without credentials or query parameters."
+msgstr "Nhập URL hợp lệ cho Photon và OSRM, không kèm thông tin đăng nhập hoặc tham số truy vấn."
+
+msgid "Change the address selection before removing this field. Used by:"
+msgstr "Đổi ô địa chỉ trước khi xóa ô này. Trường đang dùng:"
+

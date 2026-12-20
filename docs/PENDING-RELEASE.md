@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Trình sửa Form chặn xóa ô địa chỉ đang dùng để đo quãng đường và cảnh báo khi chọn thiếu hoặc trùng địa chỉ hay cấu hình sai URL Photon/OSRM.
+
 - Form xóa ngay số km cũ khi đổi địa chỉ, bỏ qua kết quả đến muộn và báo khi không đo được quãng đường.
 
 - Tên website dài ở đầu trang tự rút gọn khi thiếu chỗ để giữ nút điều hướng. Chân trang tự ngắt email và liên kết dài trong cột.
