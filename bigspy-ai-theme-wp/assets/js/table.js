@@ -87,6 +87,7 @@
 				});
 			});
 		}
+		var fares = new Map();
 		Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
 			Array.prototype.forEach.call(row.cells, function (cell, i) {
 				var price = cellText(row, i);
@@ -97,6 +98,9 @@
 				if (!matches(values)) {
 					return;
 				}
+				// Duplicate combinations cannot be quoted unambiguously.
+				var key = JSON.stringify(values);
+				fares.set(key, fares.has(key) ? '' : price);
 				var button = document.createElement('button');
 				button.type = 'button';
 				button.textContent = price;
@@ -113,6 +117,21 @@
 				cell.replaceChildren(button);
 			});
 		});
+		if (!fares.size) {
+			return;
+		}
+		var quote = document.createElement('output');
+		quote.style.overflowWrap = 'anywhere';
+		forms[0].prepend(quote);
+		function updateQuote() {
+			var values = fields.map(function (field) { return field.value; });
+			var price = matches(values) && fares.get(JSON.stringify(values));
+			quote.hidden = !price;
+			quote.textContent = price ? values.join(' · ') + ' — ' + price : '';
+		}
+		fields.forEach(function (field) { field.addEventListener('change', updateQuote); });
+		forms[0].addEventListener('reset', function () { setTimeout(updateQuote, 0); });
+		updateQuote();
 	}
 
 	function init() {

@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form đặt xe hiển thị giá từ bảng theo tuyến, hành trình và loại xe đang chọn, tự ẩn khi không có giá tương ứng.
+
 - CSS do theme tạo được ghi nhận khi dùng và dọn tối đa 25 tệp/ngày sau 30 ngày theo dõi, kể cả thư mục dưới 300 tệp.
 
 - Tracking codes kiểm tra HTML công khai, cảnh báo trùng hoặc khác biệt cache, giữ ID cũ nếu nhập sai. Yêu cầu xóa cache qua Hostinger Tools khi có API và đủ quyền. Tối ưu chọn CSS theo lớp block, đối chiếu trên năm trang.

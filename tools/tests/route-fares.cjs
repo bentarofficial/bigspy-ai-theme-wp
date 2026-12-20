@@ -38,9 +38,17 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				assert.deepEqual(await target.locator('form').evaluate(f => Object.fromEntries(new FormData(f))),
 					{ route: rows[r][0], trip: rows[r][1], car: head[c], phone: '123' });
 				assert.equal(await page.locator(':focus').getAttribute('name'), 'route');
+				assert.ok((await target.locator('output').textContent()).endsWith(rows[r][c]));
 				assert.ok(await button.evaluate(b => b.getBoundingClientRect().right <= innerWidth), String(width));
 			}
 		}
+		await target.locator('[name=car]').selectOption(head[3]);
+		assert.ok((await target.locator('output').textContent()).endsWith(rows[3][3]));
+		await target.locator('[name=route]').selectOption('Tuyến khác');
+		assert.equal(await target.locator('output').textContent(), '');
+		await target.locator('form').evaluate(f => f.reset());
+		await target.locator('output').waitFor({ state: 'visible' });
+		assert.ok((await target.locator('output').textContent()).endsWith(rows[0][2]));
 		assert.equal(await page.locator('select').first().inputValue(), rows[0][0]);
 		assert.deepEqual(errors, []);
 		console.log('OK route fares, keyboard, isolation and fallback, 320–1920');

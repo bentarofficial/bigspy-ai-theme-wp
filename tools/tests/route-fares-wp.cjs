@@ -41,8 +41,14 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				if (!javaScriptEnabled) continue;
 				await table.getByRole('button', { name: /^1\.800\.000,/ }).click();
 				await checkSelection('Một chiều', '7 chỗ');
+				assert.ok((await form.locator('output').textContent()).endsWith('1.800.000'));
 				await table.getByRole('button', { name: /^Liên hệ,/ }).press('Enter');
 				await checkSelection('Khứ hồi', '16 chỗ');
+				assert.ok((await form.locator('output').textContent()).endsWith('Liên hệ'));
+				await form.locator('[name=car]').selectOption('7 chỗ');
+				assert.ok((await form.locator('output').textContent()).endsWith('3.100.000'));
+				await form.locator('[name=route]').selectOption('Tuyến khác');
+				assert.equal(await form.locator('output').textContent(), '');
 			}
 			async function checkSelection(trip, car) {
 				assert.deepEqual(await form.locator('select').evaluateAll(fields => fields.map(f => f.value)),
