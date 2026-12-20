@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form gợi ý tối đa 5 địa chỉ từ Photon khi nhập từ 3 ký tự vào ô đi hoặc đến dạng văn bản. Người dùng vẫn có thể nhập tay.
+
 - Trình sửa Form chặn xóa ô địa chỉ đang dùng để đo quãng đường và cảnh báo khi chọn thiếu hoặc trùng địa chỉ hay cấu hình sai URL Photon/OSRM.
 
 - Form xóa ngay số km cũ khi đổi địa chỉ, bỏ qua kết quả đến muộn và báo khi không đo được quãng đường.

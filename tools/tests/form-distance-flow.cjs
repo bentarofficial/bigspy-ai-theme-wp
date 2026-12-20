@@ -15,7 +15,10 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		await page.addStyleTag({ path: path.join(assets, 'css/blocks.css') });
 		await page.evaluate(() => {
 			window.pending = [];
-			window.fetch = () => new Promise(resolve => pending.push(data => resolve({ json: () => data })));
+			window.fetch = (_, { body }) => {
+				window.lastBody = Object.fromEntries(body);
+				return new Promise(resolve => pending.push(data => resolve({ json: () => data })));
+			};
 		});
 		await page.addScriptTag({ path: path.join(assets, 'js/blocks.js') });
 		const dest = page.locator('[data-bs-field="b"] input');
@@ -26,7 +29,23 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			await page.waitForFunction(() => pending.length, null, { timeout: 2500 });
 		};
 		const reply = ok => page.evaluate(ok => pending.shift()({ ok, km: 12 }), ok);
+		const origin = page.locator('[data-bs-field="a"] input');
+		const suggest = async query => {
+			await origin.fill(query);
+			await page.waitForFunction(() => pending.length, null, { timeout: 2000 });
+			assert.equal(await page.evaluate(() => lastBody.suggest), query);
+		};
+		await suggest('Hà N');
+		await origin.fill('Hà');
+		await page.evaluate(() => pending.shift()({ suggestions: ['stale'] }));
+		assert.equal(await page.locator('option').count(), 0);
+		await suggest('Hà Nội');
+		await page.evaluate(() => pending.shift()({ suggestions: ['Hà Nội, Việt Nam'] }));
+		assert.equal(await origin.evaluate(el => el.list.options[0].value), 'Hà Nội, Việt Nam');
+		await origin.fill('Hà Nội, Việt Nam');
+		assert.equal(await page.locator('option').count(), 0);
 		await request('Hue');
+		assert.equal(await page.evaluate(() => lastBody.from), 'Hà Nội, Việt Nam');
 		await dest.fill('');
 		await reply(true);
 		assert.equal(await km.inputValue(), '', 'cleared address');

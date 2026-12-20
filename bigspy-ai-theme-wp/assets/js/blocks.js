@@ -1631,6 +1631,7 @@ function bsNfCombo(sel) {
 document.querySelectorAll('select[data-bs-search]').forEach(bsNfCombo);
 /* Distance field (G-219-c): asks this site for the km between two address fields; the site asks
    the owner's own Photon/OSRM servers and measures again when the form is sent. */
+var bsNfAddressId = 0;
 function bsNfDistance(input) {
 	var form = input.closest('[data-bs-native-form]');
 	var box = input.closest('[data-bs-field]');
@@ -1669,16 +1670,51 @@ function bsNfDistance(input) {
 			send(from, to, mine);
 		}, delay);
 	};
-	var send = function (from, to, mine) {
+	var request = function (fields) {
 		var data = new FormData();
 		data.append('action', 'bst_form_distance');
 		data.append('key', form.getAttribute('data-key') || '');
 		data.append('post', form.getAttribute('data-post') || '0');
 		data.append('field', box.getAttribute('data-bs-field'));
-		data.append('from', from);
-		data.append('to', to);
-		fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' })
-			.then(function (r) { return r.json(); })
+		Object.keys(fields).forEach(function (key) { data.append(key, fields[key]); });
+		return fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' })
+			.then(function (r) { return r.json(); });
+	};
+	[cfg.from, cfg.to].forEach(function (id) {
+		var field = ctl(id);
+		if (!field || !field.matches('input:not([list])') || ['text', 'search'].indexOf(field.type) < 0) { return; }
+		var list = document.createElement('datalist');
+		list.id = 'bs-nf-address-' + (++bsNfAddressId);
+		form.appendChild(list);
+		field.setAttribute('list', list.id);
+		var wait, version = 0;
+		var clear = function () {
+			clearTimeout(wait);
+			++version;
+			list.textContent = '';
+		};
+		field.addEventListener('input', function (event) {
+			var query = field.value.trim();
+			var selected = Array.prototype.some.call(list.options, function (o) { return o.value === query; });
+			clear();
+			if (selected || event.isComposing || query.length < 3 || query.length > 200) { return; }
+			var current = version;
+			wait = setTimeout(function () {
+				request({ suggest: query }).then(function (result) {
+					if (version !== current || !result || !Array.isArray(result.suggestions)) { return; }
+					result.suggestions.forEach(function (label) {
+						var option = document.createElement('option');
+						option.value = label;
+						list.appendChild(option);
+					});
+				}).catch(function () { /* Manual entry still works. */ });
+			}, 400);
+		});
+		field.addEventListener('change', clear);
+		form.addEventListener('reset', clear);
+	});
+	var send = function (from, to, mine) {
+		request({ from: from, to: to })
 			.then(function (j) {
 				if (mine !== seq) { return; }
 				update(j && j.ok ? 'ok' : 'fail');

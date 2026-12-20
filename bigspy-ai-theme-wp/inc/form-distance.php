@@ -92,7 +92,39 @@ function bst_form_distance_fill( $fields, $values ) {
 	return $values;
 }
 
-/** Browser preview: km for one distance field of a saved form. */
+/** Return plain address labels only. Coordinates are always resolved again for routing. */
+function bst_form_distance_suggestions( $f, $query ) {
+	$geo = bst_form_distance_base( $f['geocoder'] ?? '' );
+	if ( ! $geo || mb_strlen( $query ) < 3 ) {
+		return array();
+	}
+	$data   = bst_form_distance_get( $geo . '/api?limit=5&q=' . rawurlencode( $query ) );
+	$labels = array();
+	foreach ( (array) ( $data['features'] ?? array() ) as $feature ) {
+		$p = $feature['properties'] ?? null;
+		if ( ! is_array( $p ) ) {
+			continue;
+		}
+		$parts = array( 'name' => '', 'housenumber' => '' );
+		foreach ( array( 'name', 'housenumber', 'street', 'district', 'city', 'state', 'country' ) as $key ) {
+			if ( isset( $p[ $key ] ) && is_scalar( $p[ $key ] ) ) {
+				$parts[ $key ] = sanitize_text_field( $p[ $key ] );
+			}
+		}
+		$parts['housenumber'] = trim( ( $parts['housenumber'] ?? '' ) . ' ' . ( $parts['street'] ?? '' ) );
+		unset( $parts['street'] );
+		$label = implode( ', ', array_unique( array_filter( $parts ) ) );
+		if ( '' !== $label && mb_strlen( $label ) <= 200 && ! in_array( $label, $labels, true ) ) {
+			$labels[] = $label;
+			if ( 5 === count( $labels ) ) {
+				break;
+			}
+		}
+	}
+	return $labels;
+}
+
+/** Browser preview for one distance field of a saved form. */
 function bst_form_distance_ajax() {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- public form; the service URLs come from the saved block and the visitor is rate limited.
 	$key   = isset( $_POST['key'] ) ? sanitize_key( wp_unslash( $_POST['key'] ) ) : '';
@@ -100,8 +132,10 @@ function bst_form_distance_ajax() {
 	$field = isset( $_POST['field'] ) ? sanitize_key( wp_unslash( $_POST['field'] ) ) : '';
 	$from  = isset( $_POST['from'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST['from'] ) ), 0, 200 ) : '';
 	$to    = isset( $_POST['to'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST['to'] ) ), 0, 200 ) : '';
+	$query = isset( $_POST['suggest'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST['suggest'] ) ), 0, 200 ) : null;
 	// phpcs:enable
-	$rate = 'bst_dist_rate_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	// Typing must not exhaust the quota for actual measurements.
+	$rate = ( null === $query ? 'bst_dist_rate_' : 'bst_suggest_rate_' ) . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$hits = (int) get_transient( $rate );
 	if ( $hits >= 30 ) {
 		wp_send_json( array( 'ok' => false ), 429 );
@@ -116,6 +150,9 @@ function bst_form_distance_ajax() {
 	}
 	if ( ! $f ) {
 		wp_send_json( array( 'ok' => false ), 404 );
+	}
+	if ( null !== $query ) {
+		wp_send_json( array( 'suggestions' => bst_form_distance_suggestions( $f, $query ) ) );
 	}
 	$km = bst_form_distance_km( $f, $from, $to );
 	wp_send_json( array( 'ok' => null !== $km, 'km' => $km ) );

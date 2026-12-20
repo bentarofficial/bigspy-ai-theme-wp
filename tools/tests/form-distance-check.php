@@ -29,6 +29,9 @@ function remove_accents( $s ) {
 }
 function add_action() {
 }
+function sanitize_text_field( $text ) {
+	return trim( strip_tags( $text ) );
+}
 function apply_filters( $hook, $v ) {
 	return 'bst_form_distance_allow_local' === $hook ? $GLOBALS['bst_local'] : $v;
 }
@@ -51,6 +54,10 @@ function bst_fake( $url ) {
 	$GLOBALS['bst_calls'][] = $url;
 	if ( false !== strpos( $url, 'down.example' ) ) {
 		return array( 'code' => 500, 'body' => '' );
+	}
+	if ( false !== strpos( $url, '/api?limit=5&q=H%C3%A0%20N' ) ) {
+		$row = array( 'properties' => array( 'street' => 'Huế', 'city' => '<b>Hà Nội</b>', 'state' => 'Hà Nội' ) );
+		return array( 'code' => 200, 'body' => json_encode( array( 'features' => array( null, $row, $row ) ) ) );
 	}
 	if ( false !== strpos( $url, '/api?' ) ) {
 		$q = urldecode( substr( $url, strpos( $url, 'q=' ) + 2 ) );
@@ -106,4 +113,7 @@ t( '120.3' === $v['km'], 'server measures again on submit' );
 $v = bst_form_distance_fill( $fields, array( 'from' => 'Nowhere', 'to' => 'Hai Phong', 'km' => '5' ) );
 t( '' === $v['km'], 'unmeasured distance is empty, not the browser value' );
 
+t( array( 'Huế, Hà Nội' ) === bst_form_distance_suggestions( $f, 'Hà N' ), 'unique plain Photon labels in address order' );
+$n = count( $GLOBALS['bst_calls'] );
+t( array() === bst_form_distance_suggestions( $f, 'Hà' ) && count( $GLOBALS['bst_calls'] ) === $n, 'skip short queries' );
 exit( $fail ? 1 : 0 );
