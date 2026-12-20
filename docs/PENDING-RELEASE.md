@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Table có nút bổ sung tuyến, hành trình và loại xe còn thiếu vào Form cùng Section, giữ nguyên lựa chọn đã nhập.
+
 - Banner đầu trang tải trước đúng ảnh theo màn hình. Hiệu ứng cuộn gom các lần đo bố cục theo khung hình và không ghi đè hàm cập nhật header khi đổi kích thước.
 
 - Form đặt xe hiển thị giá từ bảng theo tuyến, hành trình và loại xe đang chọn, tự ẩn khi không có giá tương ứng.

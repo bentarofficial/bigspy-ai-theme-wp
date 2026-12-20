@@ -163,9 +163,60 @@
 		);
 	});
 
+	function tableRows(value) {
+		return String(value || '').replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() !== ''; }).map(function (l) { return l.split('|').map(function (x) { return x.trim(); }); });
+	}
+
+	// Save choices in the form so native validation and no-script submissions agree.
+	function addFareChoices(props) {
+		var editor = wp.data.select('core/block-editor');
+		var section = editor.getBlock(editor.getBlockRootClientId(props.clientId));
+		var forms = section && section.name === 'bst/section' && section.innerBlocks.filter(function (b) { return b.name === 'bst/form'; });
+		var form = forms && forms.length === 1 && forms[0];
+		var fields = form && form.attributes.fields;
+		var names = ['route', 'trip', 'car'];
+		var notices = wp.data.dispatch('core/notices');
+		if (!form || form.attributes.provider !== 'bigspy' || !Array.isArray(fields) || !names.every(function (name) {
+			var matching = fields.filter(function (f) { return f.name === name; });
+			return matching.length === 1 && matching[0].type === 'select';
+		})) {
+			return notices.createWarningNotice(__('Place the table and one BIGSPY Form with route, trip and car dropdowns directly in the same Section.', T));
+		}
+		var rows = tableRows(props.attributes.data);
+		var head = rows.shift() || [];
+		var choices = names.map(function () { return new Set(); });
+		var skipped = false;
+		rows.forEach(function (row) {
+			row.forEach(function (price, i) {
+				if (i < 2 || !price) return;
+				var labels = [row[0], row[1], head[i]];
+				if (labels.every(function (v) { return v && v !== '0' && !/[,<>]|&(#?\w+);/.test(v); })) {
+					labels.forEach(function (v, j) { choices[j].add(v); });
+				} else {
+					skipped = true;
+				}
+			});
+		});
+		var changed = false;
+		var updated = fields.map(function (field) {
+			var additions = choices[names.indexOf(field.name)];
+			if (!additions) return field;
+			var old = field.options || '';
+			old.split(/[\r\n,]/).forEach(function (v) { additions.delete(v.trim()); });
+			if (!additions.size) return field;
+			changed = true;
+			return Object.assign({}, field, { options: (old ? old + '\n' : '') + Array.from(additions).join('\n') });
+		});
+		if (changed) wp.data.dispatch('core/block-editor').updateBlockAttributes(form.clientId, { fields: updated });
+		if (skipped) {
+			return notices.createWarningNotice(__('Some fares were skipped. Check the route, trip and car labels. Use plain text without commas.', T));
+		}
+		notices.createInfoNotice(changed ? __('Added missing fare choices to the form.', T) : __('No new fare choices found.', T), { type: 'snackbar' });
+	}
+
 	/* Cell grid that reads and writes the "a | b" rows string. */
 	function TableGrid(props) {
-		var rows = String(props.value).replace(/\r/g, '').split('\n').filter(function (l) { return l.trim() !== ''; }).map(function (l) { return l.split('|').map(function (x) { return x.trim(); }); });
+		var rows = tableRows(props.value);
 		if (!rows.length) {
 			rows = [['', '']];
 		}
@@ -220,6 +271,7 @@
 					toggle(props, __('Sticky first column', T), 'stickyCol'),
 					choice(props, __('On phones', T), 'mobile', [['scroll', __('Scroll sideways', T)], ['cards', __('Stack rows as cards (needs a header row)', T)]]),
 					toggle(props, __('Fill the route, trip and car fields from fare cells', T), 'farePicker'),
+					props.attributes.farePicker && props.attributes.header && el(c.Button, { variant: 'secondary', onClick: function () { addFareChoices(props); } }, __('Add missing fare choices to Form', T)),
 					toggle(props, __('Visitors can sort columns', T), 'sortable'),
 					toggle(props, __('Search box above the table', T), 'search')
 				),
