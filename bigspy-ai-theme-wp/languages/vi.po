@@ -12450,3 +12450,36 @@ msgstr "1.117.0 — Form gợi ý địa chỉ bằng Photon, cập nhật báo 
 msgid "If verification still fails, clear the CDN cache at your hosting provider and check the public homepage again."
 msgstr "Nếu vẫn không xác minh được, hãy xóa bộ nhớ đệm CDN tại nhà cung cấp hosting rồi kiểm tra lại trang chủ công khai."
 
+msgid "Hostinger cache cleared."
+msgstr "Đã xóa bộ nhớ đệm Hostinger."
+
+msgid "Hostinger did not confirm the purge. Clear cache in hPanel."
+msgstr "Hostinger chưa xác nhận đã xóa bộ nhớ đệm. Hãy xóa trong hPanel."
+
+msgid "Check saved tags on the public homepage"
+msgstr "Kiểm tra mã đã lưu trên trang chủ công khai"
+
+msgid "Checks HTML only. Tags loaded inside GTM and events received by vendors are not visible here."
+msgstr "Chỉ kiểm tra HTML. Không thể xem các thẻ được tải bên trong GTM hoặc sự kiện mà nền tảng đã nhận."
+
+msgid "Could not read the complete homepage. Check redirects and firewall rules."
+msgstr "Không đọc được toàn bộ trang chủ. Hãy kiểm tra chuyển hướng và tường lửa."
+
+msgid "No supported tags found."
+msgstr "Không tìm thấy mã thuộc loại được hỗ trợ."
+
+msgid "Found in public HTML"
+msgstr "Đã tìm thấy trong HTML công khai"
+
+msgid "Possible duplicate. Check theme scripts, Site Kit and other plugins."
+msgstr "Có thể trùng mã. Hãy kiểm tra mã trong theme, Site Kit và các plugin khác."
+
+msgid "Only found on a new URL. Clear the CDN cache and retry."
+msgstr "Chỉ tìm thấy trên URL mới. Hãy xóa bộ nhớ đệm CDN và thử lại."
+
+msgid "Missing from public HTML. Check the saved code and consent settings."
+msgstr "Thiếu trong HTML công khai. Hãy kiểm tra mã đã lưu và cài đặt chấp thuận cookie."
+
+msgid "Invalid ID. Previous settings kept for %s."
+msgstr "ID không hợp lệ. Giữ nguyên cài đặt trước cho %s."
+

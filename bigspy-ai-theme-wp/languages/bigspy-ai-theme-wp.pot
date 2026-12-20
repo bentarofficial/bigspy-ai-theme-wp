@@ -14501,3 +14501,36 @@ msgstr ""
 msgid "If verification still fails, clear the CDN cache at your hosting provider and check the public homepage again."
 msgstr ""
 
+msgid "Hostinger cache cleared."
+msgstr ""
+
+msgid "Hostinger did not confirm the purge. Clear cache in hPanel."
+msgstr ""
+
+msgid "Check saved tags on the public homepage"
+msgstr ""
+
+msgid "Checks HTML only. Tags loaded inside GTM and events received by vendors are not visible here."
+msgstr ""
+
+msgid "Could not read the complete homepage. Check redirects and firewall rules."
+msgstr ""
+
+msgid "No supported tags found."
+msgstr ""
+
+msgid "Found in public HTML"
+msgstr ""
+
+msgid "Possible duplicate. Check theme scripts, Site Kit and other plugins."
+msgstr ""
+
+msgid "Only found on a new URL. Clear the CDN cache and retry."
+msgstr ""
+
+msgid "Missing from public HTML. Check the saved code and consent settings."
+msgstr ""
+
+msgid "Invalid ID. Previous settings kept for %s."
+msgstr ""
+

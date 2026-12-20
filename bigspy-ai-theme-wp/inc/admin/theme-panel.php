@@ -319,6 +319,7 @@ add_action(
 			// An ID the theme could not read is dropped; remember it so the page can say which box.
 			if ( 'tracking' === ( $field['type'] ?? '' ) && '' === $clean && is_string( $raw ) && '' !== trim( $raw ) ) {
 				$rejected[] = $field['id'];
+				continue;
 			}
 			set_theme_mod( $field['id'], $clean );
 		}
@@ -424,6 +425,7 @@ function bst_panel_options_page() {
 
 /* ---------------------------------------------------------------- Tracking codes */
 function bst_panel_tracking_page() {
+	require_once __DIR__ . '/tracking-check.php';
 	bst_panel_header( __( 'Tracking codes', 'bigspy-ai-theme-wp' ), __( 'Enter only the IDs; the theme adds the official code to every page. IDs in the wrong format are ignored. Other scripts go in Theme Options → Scripts & code.', 'bigspy-ai-theme-wp' ) );
 	if ( ! empty( $_GET['saved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'bigspy-ai-theme-wp' ) . '</p></div>';
@@ -439,8 +441,9 @@ function bst_panel_tracking_page() {
 	}
 	if ( $names ) {
 		/* translators: %s: list of field names. */
-		echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Could not find a valid ID in: %s. These boxes were left empty — check the example under each box.', 'bigspy-ai-theme-wp' ), implode( ', ', $names ) ) ) . '</p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Invalid ID. Previous settings kept for %s.', 'bigspy-ai-theme-wp' ), implode( ', ', $names ) ) ) . '</p></div>';
 	}
+	bst_tracking_check_panel();
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	wp_nonce_field( 'bst_panel_save' );
 	echo '<input type="hidden" name="action" value="bst_panel_save"><input type="hidden" name="tab" value="tracking"><table class="form-table" role="presentation"><tbody>';

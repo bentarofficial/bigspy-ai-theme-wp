@@ -16,9 +16,23 @@ function bst_tracking_refresh_cache( $option, $before, $after ) {
 		if ( ( $before[ $key ] ?? '' ) !== ( $after[ $key ] ?? '' ) ) {
 			$requested = true;
 			do_action( 'litespeed_purge_all' );
+			if ( defined( 'HOSTINGER_PLUGIN_REST_API_BASE' ) && current_user_can( 'manage_options' ) ) {
+				add_action( 'shutdown', 'bst_tracking_hostinger_purge', 0 );
+			}
 			break;
 		}
 	}
+}
+
+/** Use Hostinger Tools' own authenticated route after all settings have been saved. */
+function bst_tracking_hostinger_purge() {
+	$route = '/' . trim( HOSTINGER_PLUGIN_REST_API_BASE, '/' ) . '/clear-cache';
+	if ( ! isset( rest_get_server()->get_routes()[ $route ] ) ) {
+		return;
+	}
+	$response = rest_do_request( new WP_REST_Request( 'DELETE', $route ) );
+	$data     = $response->get_data();
+	set_transient( 'bst_cdn_result_' . get_current_user_id(), ! $response->is_error() && ! empty( $data['data']['purged'] ) ? 'ok' : 'failed', 120 );
 }
 add_action( 'updated_option', 'bst_tracking_refresh_cache', 10, 3 );
 add_action( 'added_option', function ( $option, $value ) {

@@ -100,14 +100,28 @@ function bst_perf_block_css_buffer( $html ) {
 			}
 		}
 	}
+	// Index exact class names and their dash/underscore boundaries once per page.
+	$families = bst_perf_families();
+	$longest  = 0;
+	foreach ( $families as $prefixes ) {
+		foreach ( (array) $prefixes as $prefix ) {
+			$longest = max( $longest, strlen( $prefix ) );
+		}
+	}
+	foreach ( array_keys( $tokens ) as $token ) {
+		$limit = min( strlen( $token ) - 1, $longest );
+		for ( $i = 2; $i <= $limit; ++$i ) {
+			if ( '-' === $token[ $i ] || '_' === $token[ $i ] ) {
+				$tokens[ substr( $token, 0, $i ) ] = true;
+			}
+		}
+	}
 	$need = array();
-	foreach ( bst_perf_families() as $family => $prefixes ) {
-		foreach ( array_keys( $tokens ) as $t ) {
-			foreach ( (array) $prefixes as $p ) {
-				if ( $t === $p || 0 === strpos( $t, $p . '-' ) || 0 === strpos( $t, $p . '_' ) ) {
-					$need[] = $family;
-					continue 3;
-				}
+	foreach ( $families as $family => $prefixes ) {
+		foreach ( (array) $prefixes as $p ) {
+			if ( isset( $tokens[ $p ] ) ) {
+				$need[] = $family;
+				break;
 			}
 		}
 	}
