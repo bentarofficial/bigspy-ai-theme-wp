@@ -10,6 +10,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 - **SEO, AEO, GEO chung cho mọi site:** Customizer → Nâng cao → SEO & AI. `/llms.txt` mặc định mô tả chính website (tóm tắt, trang chính từ ô nhập hoặc Menu chính, bài mới, liên hệ) và vẫn liên kết hướng dẫn dựng trang JSON (tuỳ chọn chèn cả hướng dẫn bên dưới); chọn được chế độ cũ hoặc tắt; nhường cho module llms.txt của Rank Math. Schema dự phòng Organization/LocalBusiness, WebSite, BlogPosting chỉ in khi không có plugin SEO. Tuỳ chọn H1 dự phòng (ẩn/hiện, mặc định tắt) cho trang và bài chưa có H1. Mục meta "Ngày cập nhật gần nhất" (mặc định tắt, chỉ hiện khi sửa sau hơn 1 ngày). Kiểm thử: lint, Playground WP 6.5 (llms.txt 3 chế độ, schema trang chủ và bài viết, H1 ẩn/hiện/tắt, không thêm khi đã có H1). Khi phát hành: Có gì mới, kiến thức AI nếu cần.
 
+- **Khối Posts có phân trang:** thuộc tính `paginate` (mặc định tắt): bật thì khối Posts (lưới/danh sách) hiện số trang và đọc trang hiện tại từ truy vấn, dùng cho trang Blog có hơn số bài mỗi trang. Chưa có nút bật trong bảng chỉnh khối (đặt qua markup `{"paginate":true}`). Kiểm thử: JSON hợp lệ, đọc lại diff; chưa chạy được PHP lint/Playground trên máy này. Khi phát hành: Có gì mới nếu cần.
+
 ## Mẫu ghi chú cho mỗi đợt cập nhật
 
 - **Yêu cầu/tính năng:** mô tả ngắn.

@@ -21,6 +21,13 @@ $args = array(
 	'ignore_sticky_posts' => true,
 	'no_found_rows'       => true,
 );
+$paginate = ! empty( $a['paginate'] ) && 'slider' !== $layout;
+if ( $paginate ) {
+	$paged                 = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+	$args['paged']         = $paged;
+	$args['no_found_rows'] = false;
+	unset( $args['offset'] );
+}
 if ( ! empty( $a['category'] ) ) {
 	$args['cat'] = (int) $a['category'];
 }
@@ -70,6 +77,21 @@ while ( $query->have_posts() ) {
 wp_reset_postdata();
 $items = ob_get_clean();
 
+$pagination = '';
+if ( $paginate && $query->max_num_pages > 1 ) {
+	$pagination = '<nav class="bs-posts-pagination navigation pagination" aria-label="' . esc_attr__( 'Posts pagination', 'bigspy-ai-theme-wp' ) . '">' . paginate_links(
+		array(
+			'base'      => str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) ),
+			'format'    => '',
+			'current'   => $paged,
+			'total'     => (int) $query->max_num_pages,
+			'mid_size'  => 1,
+			'prev_text' => esc_html__( 'Previous', 'bigspy-ai-theme-wp' ),
+			'next_text' => esc_html__( 'Next', 'bigspy-ai-theme-wp' ),
+		)
+	) . '</nav>';
+}
+
 $d = bst_block_num( $a, 'columns', 3, 1, 6 );
 $t = bst_block_num( $a, 'columnsTablet', 2, 1, 4 );
 $m = bst_block_num( $a, 'columnsMobile', 1, 1, 2 );
@@ -82,7 +104,7 @@ if ( 'slider' === $layout ) {
 		$t = 1;
 		$m = 1;
 	}
-	$html = '<div class="bs-block-grid bs-posts bs-posts--' . esc_attr( $layout ) . '" style="' . esc_attr( bst_style_vars( array( '--bs-cols-d' => $d, '--bs-cols-t' => $t, '--bs-cols-m' => $m ) ) ) . '">' . $items . '</div>';
+	$html = '<div class="bs-block-grid bs-posts bs-posts--' . esc_attr( $layout ) . '" style="' . esc_attr( bst_style_vars( array( '--bs-cols-d' => $d, '--bs-cols-t' => $t, '--bs-cols-m' => $m ) ) ) . '">' . $items . '</div>' . $pagination;
 }
 ?>
 <?php

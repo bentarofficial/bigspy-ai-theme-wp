@@ -147,6 +147,10 @@
 		"peek": {
 			"type": "number",
 			"default": 0
+		},
+		"paginate": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {
