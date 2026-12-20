@@ -1737,7 +1737,7 @@ function bsNfDistance(input) {
 		++seq;
 		last = '';
 		update('');
-		input.value = '';
+		set('');
 	});
 }
 document.querySelectorAll('input[data-bs-distance]').forEach(bsNfDistance);

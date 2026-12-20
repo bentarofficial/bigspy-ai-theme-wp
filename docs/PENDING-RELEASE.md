@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form giao hàng xóa báo giá cũ khi đặt lại biểu mẫu sau khi đo quãng đường.
+
 - Khi thay đổi Tracking codes hoặc Scripts & code, theme yêu cầu LiteSpeed làm mới cache một lần mỗi lượt lưu. CDN riêng có thể cần xóa cache tại nhà cung cấp.
 
 Đã phát hành [1.117.0](https://github.com/bentarofficial/bigspy-ai-theme-wp/releases/tag/v1.117.0) ngày 20/12/2026 từ commit 388c048 trên nhánh feature/g-197-blog-customizer. Chi tiết xem README-UPDATES.md. Bao gồm sửa ánh xạ Marquee item về Marquee trong AI Designer và cập nhật kiểm tra cho Horizontal Scroll đã ngừng đề xuất. Kiểm tra: cú pháp PHP/JS/JSON đạt; AI Designer 212/212; nâng cấp ZIP thực từ 1.116.0 lên 1.117.0 đạt 17/17; luồng quãng đường và fixture kiểm tra tùy chọn khối đạt. Đã xác minh GitHub Latest, ZIP công khai và SHA-256 f44964b37a8274034199997496aae42b2d2d0c4b7b02189bab06ad4c750ce36e.
