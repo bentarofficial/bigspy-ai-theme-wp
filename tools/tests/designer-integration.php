@@ -375,13 +375,13 @@ $motion_fixtures = array(
     array( 'name' => 'bigspy/scroll-story', 'attrs' => array( 'mediaSide' => 'left' ), 'inner' => array( array( 'name' => 'bigspy/story-step', 'attrs' => array( 'mediaAlt' => 'Step illustration' ), 'inner' => array( $motion_text ) ) ) ),
     array( 'name' => 'bigspy/stack-cards', 'attrs' => array( 'step' => 40 ), 'inner' => array( array( 'name' => 'bigspy/stack-card', 'attrs' => array( 'background' => '#123456' ), 'inner' => array( $motion_text ) ) ) ),
     array( 'name' => 'bigspy/hover-reveal', 'inner' => array( array( 'name' => 'bigspy/hover-reveal-item', 'attrs' => array( 'title' => 'Project title', 'meta' => 'Project category' ) ) ) ),
-    array( 'name' => 'bigspy/horizontal-scroll', 'attrs' => array( 'label' => 'Horizontal projects' ), 'inner' => array( array( 'name' => 'bigspy/hscroll-panel', 'inner' => array( $motion_text ) ) ) ),
     array( 'name' => 'bigspy/zoom-hero', 'attrs' => array( 'imageAlt' => 'Hero illustration' ), 'inner' => array( $motion_text ) ),
     array( 'name' => 'bigspy/video-cards', 'inner' => array( array( 'name' => 'bigspy/video-card', 'attrs' => array( 'title' => 'Video title', 'text' => 'Video description' ) ) ) ),
     array( 'name' => 'bigspy/bento', 'attrs' => array( 'label' => 'Feature tiles' ), 'inner' => array( array( 'name' => 'bigspy/bento-cell', 'attrs' => array( 'size' => 'wide' ), 'inner' => array( $motion_text ) ) ) ),
     array( 'name' => 'bigspy/animated-text', 'attrs' => array( 'text' => 'Editable animated headline' ) ),
     array( 'name' => 'bigspy/line-draw', 'attrs' => array( 'shape' => 'arrow', 'color' => '#123456' ) ),
 );
+bst_test( ! isset( bst_aid_block_types()['bigspy/horizontal-scroll'] ), 'Retired Horizontal Scroll is unavailable for new AI layouts' );
 foreach ( $motion_fixtures as $fixture ) {
     $created = bst_test_run( 'create_page', array( 'title' => 'Motion round trip ' . $fixture['name'], 'blocks' => array( $fixture ) ) );
     bst_test( empty( $created['error'] ) && ! empty( $created['id'] ), 'AI creates complete native family: ' . $fixture['name'] );

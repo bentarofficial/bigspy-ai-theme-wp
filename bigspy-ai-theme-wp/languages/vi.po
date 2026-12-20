@@ -12444,3 +12444,6 @@ msgstr "Giao hàng theo quãng đường (giá mẫu)"
 msgid "To enable delivery by distance, add a distance field and enter valid Photon and OSRM URLs."
 msgstr "Để bật mẫu giao hàng theo quãng đường, hãy thêm trường Quãng đường và nhập URL hợp lệ cho Photon và OSRM."
 
+msgid "1.117.0 — Forms suggest addresses with Photon, keep distance quotes current and offer a delivery preset using your configured servers. Build responsive layouts with two-color Banner overlays, device-specific Button widths and linked headings and tabs. Refine llms.txt, publisher schema, listing facts and optional last-updated dates in the Customizer."
+msgstr "1.117.0 — Form gợi ý địa chỉ bằng Photon, cập nhật báo giá quãng đường và có mẫu giao hàng dùng máy chủ đã cấu hình. Dựng bố cục linh hoạt với lớp phủ Banner hai màu, chiều rộng Button theo thiết bị và liên kết cho tiêu đề, tab. Tùy chỉnh llms.txt, schema nhà xuất bản, thông tin listing và ngày cập nhật trong Tùy biến."
+

@@ -14495,3 +14495,6 @@ msgstr ""
 msgid "To enable delivery by distance, add a distance field and enter valid Photon and OSRM URLs."
 msgstr ""
 
+msgid "1.117.0 — Forms suggest addresses with Photon, keep distance quotes current and offer a delivery preset using your configured servers. Build responsive layouts with two-color Banner overlays, device-specific Button widths and linked headings and tabs. Refine llms.txt, publisher schema, listing facts and optional last-updated dates in the Customizer."
+msgstr ""
+

@@ -4,6 +4,15 @@
 
 ## Updates
 
+### 1.117.0 — Distance forms, responsive design and SEO
+
+* Forms: suggest addresses with Photon, clear stale distance results, explain routing failures and protect address fields used by distance calculations. Add a distance delivery quote preset that reuses configured Photon and OSRM services.
+* Design: add two-color Banner overlays, responsive Button widths and alignment, linked headings, per-tab links, edge-to-edge Sections, and Numbered Steps and Project Grid row presets.
+* Responsive layouts: improve typography, long labels, header and footer text, gallery images, cards and automatic block padding in the editor and on the front end.
+* Accessibility and motion: improve keyboard focus and reduced-motion behavior across cards, galleries, Posts and WooCommerce; retire pinned Horizontal Scroll and improve scroll transitions.
+* SEO and AI: customize llms.txt content while respecting indexing preferences and plugin routes; coordinate JSON-LD and FAQ output with schema providers and configure publisher identity.
+* Listings and blog: improve offer price parsing, listing quick facts and structured data, add optional last-updated dates, and show a configurable default sidebar when no widgets are assigned.
+
 ### 1.116.0 — Studio homepage and section navigation
 * Create a Web design studio draft with editable sections, original artwork and a built-in enquiry form.
 * Navigate between services, process, FAQ and contact on desktop and mobile before assigning a menu.
