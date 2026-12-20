@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Đồng hồ đếm ngược giữ giây cuối đến đúng hạn, kể cả khi trang tải giữa giây.
+
 - Form giao hàng xóa báo giá cũ khi đặt lại biểu mẫu sau khi đo quãng đường.
 
 - Khi thay đổi Tracking codes hoặc Scripts & code, theme yêu cầu LiteSpeed làm mới cache một lần mỗi lượt lưu. CDN riêng có thể cần xóa cache tại nhà cung cấp.
