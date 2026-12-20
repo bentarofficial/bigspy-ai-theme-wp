@@ -42,7 +42,7 @@ function bst_listing_card( $post_id, $args = array() ) {
 	$text   = trim( wp_strip_all_tags( (string) get_post_field( 'post_excerpt', $post_id ) ) );
 	$text   = '' !== $text ? $text : (string) bst_listing_field( 'tool_tagline', $post_id, '' );
 	$text   = '' !== $text ? $text : wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ) );
-	$logo   = get_the_post_thumbnail( $post_id, 'thumbnail', array( 'class' => 'bst-lcard__logo', 'alt' => '', 'loading' => 'lazy' ) );
+	$logo   = get_the_post_thumbnail( $post_id, 'thumbnail', array( 'class' => 'bst-lcard__logo', 'alt' => sprintf( /* translators: %s: tool name */ __( '%s logo', 'bigspy-ai-theme-wp' ), $title ), 'loading' => 'lazy' ) );
 	$logo   = $logo ? $logo : '<span class="bst-lcard__logo bst-lcard__logo--text" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( $title, 0, 1 ) ) ) . '</span>';
 	$paid   = bst_listing_is_paid( $post_id );
 	$feat   = ! $paid && bst_listing_card_toggle( $args['showFeatured'], 'featured', true ) && function_exists( 'wc_get_product' ) && ( $product = wc_get_product( $post_id ) ) && $product->is_featured(); // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
