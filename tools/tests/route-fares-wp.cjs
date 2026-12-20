@@ -17,6 +17,31 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				data: { title: 'Route fares', status: 'publish', content: pattern.content } });
 			return page.id;
 		});
+		await admin.goto(url + '/wp-admin/post.php?post=' + id + '&action=edit', { waitUntil: 'domcontentloaded' });
+		await admin.waitForFunction(() => window.wp?.data?.select('core/block-editor')?.getBlocks()
+			.some(block => block.innerBlocks.some(child => child.name === 'bst/table')));
+		await admin.keyboard.press('Escape');
+		const original = await admin.evaluate(() => {
+			const blocks = wp.data.select('core/block-editor').getBlocks().flatMap(b => b.innerBlocks);
+			const table = blocks.find(b => b.name === 'bst/table');
+			const form = blocks.find(b => b.name === 'bst/form');
+			const editor = wp.data.dispatch('core/block-editor');
+			editor.updateBlockAttributes(table.clientId, { data: table.attributes.data + '\nTest route | Test trip | 100 | 200' });
+			editor.selectBlock(table.clientId);
+			return { id: form.clientId, fields: form.attributes.fields };
+		});
+		const panel = admin.getByRole('button', { name: 'Scrolling & mobile' });
+		if (await panel.getAttribute('aria-expanded') !== 'true') await panel.click();
+		const sync = admin.getByRole('button', { name: 'Add missing fare choices to Form' });
+		for (let i = 0; i < 2; i++) {
+			await sync.click();
+			const fields = await admin.evaluate(id => wp.data.select('core/block-editor').getBlockAttributes(id).fields, original.id);
+			const expected = structuredClone(original.fields);
+			expected[0].options += '\nTest route';
+			expected[1].options += '\nTest trip';
+			assert.deepEqual(fields, expected);
+		}
+		console.log('OK Gutenberg fare choices, repeated sync preserves existing fields');
 		await admin.close();
 		for (const javaScriptEnabled of [false, true]) {
 			const page = await browser.newPage({ javaScriptEnabled });
