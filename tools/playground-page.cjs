@@ -19,6 +19,10 @@ const { runCLI } = require(path.join(base, '@wp-playground/cli'));
     { hostPath: path.join(repo, 'bigspy-ai-theme-wp'), vfsPath: '/wordpress/wp-content/themes/bigspy-ai-theme-wp' },
     { hostPath: path.join(__dirname, 'playground/mu-autologin.php'), vfsPath: '/wordpress/wp-content/mu-plugins/bst-autologin.php' },
   ];
+  if (process.argv.includes('--test-form')) mount.push({
+    hostPath: path.join(__dirname, 'playground/mu-test-form.php'),
+    vfsPath: '/wordpress/wp-content/mu-plugins/bst-test-form.php',
+  });
   if (woo) mount.push({ hostPath: woo, vfsPath: '/wordpress/wp-content/plugins/woocommerce' });
   const steps = [{ step: 'activateTheme', themeFolderName: 'bigspy-ai-theme-wp' }];
   if (woo) steps.push({ step: 'activatePlugin', pluginPath: 'woocommerce/woocommerce.php' });

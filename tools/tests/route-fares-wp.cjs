@@ -1,4 +1,4 @@
-// Run with tools/playground-page.cjs on a disposable local WordPress instance.
+// Add --submit after the port with tools/playground-page.cjs --test-form for local submissions.
 const assert = require('node:assert/strict');
 const { chromium } = require('../lib/env.cjs').playwright();
 
@@ -47,7 +47,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			const page = await browser.newPage({ javaScriptEnabled });
 			const errors = [];
 			page.on('pageerror', error => errors.push(error.message));
-			await page.goto(url + '/?page_id=' + id);
+			const response = await page.goto(url + '/?page_id=' + id);
 			page.setDefaultTimeout(5000);
 			const table = page.locator('.bs-table[data-bs-fares]');
 			const form = page.locator('form[data-bs-native-form]');
@@ -86,6 +86,32 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				assert.ok((await form.locator('output').textContent()).endsWith('1.800.000'));
 				await form.locator('[name=route]').selectOption('Tuyến khác');
 				assert.equal(await form.locator('output').textContent(), '');
+			}
+			if (javaScriptEnabled && process.argv.includes('--submit')) {
+				assert.equal(await response.headerValue('x-bst-test-mail'), 'disabled', 'Start Playground with --test-form');
+				// Respect the native spam guard's minimum three seconds.
+				await page.waitForFunction(() => Date.now() / 1000 >= Number(document.querySelector('form[data-bs-native-form]').dataset.ts) + 4);
+				await submitFare('Một chiều', 'fare_surcharge_return', 100000);
+				await submitFare('Khứ hồi', 'fare_surcharge', 200000);
+				console.log('OK server saved selected surcharges and cleared hidden fees');
+			}
+			async function submitFare(trip, hidden, fee) {
+				await table.getByRole('button', { name: /^1\.800\.000,/ }).click();
+				await form.locator('[name=phone]').fill('0901234567');
+				await form.locator('[name=trip]').selectOption(trip);
+				await form.locator('select[name^=fare_surcharge]:enabled').selectOption(trip === 'Một chiều' ? '100.000' : '200.000');
+				// Send both fees to check PHP independently of disabled controls.
+				await form.evaluate((el, name) => el.addEventListener('formdata', e => {
+					e.formData.set(name, name === 'fare_surcharge' ? '100.000' : '200.000');
+				}, { once: true }), hidden);
+				const pending = page.waitForResponse(r => r.url().endsWith('/admin-ajax.php') && r.request().method() === 'POST');
+				await form.getByRole('button', { name: 'Yêu cầu báo giá' }).click();
+				const result = await pending;
+				assert.ok(result.request().postData().includes('name="' + hidden + '"'));
+				const body = await result.json();
+				assert.equal(body.ok, true, JSON.stringify(body));
+				assert.equal(await result.headerValue('x-bst-test-fee'), String(fee));
+				assert.equal(await result.headerValue('x-bst-test-empty'), hidden);
 			}
 			async function checkSelection(trip, car) {
 				assert.deepEqual(await form.locator('select:not([name^=fare_surcharge])').evaluateAll(fields => fields.map(f => f.value)),
