@@ -1746,7 +1746,7 @@ function bsNfDistance(input) {
 document.querySelectorAll('input[data-bs-distance]').forEach(bsNfDistance);
 
 /* Multi-step built-in form: one step on screen, Next checks that step first. */
-function bsNfStep(form, i) {
+function bsNfStep(form, i, silent) {
 	var steps = form.querySelectorAll('[data-bs-step]');
 	if (!steps.length) {
 		return;
@@ -1759,6 +1759,9 @@ function bsNfStep(form, i) {
 		if (k === i) { li.setAttribute('aria-current', 'step'); } else { li.removeAttribute('aria-current'); }
 	});
 	form.setAttribute('data-bs-at', i);
+	if (silent) {
+		return;
+	}
 	var top = form.getBoundingClientRect().top;
 	if (top < 0 && form.scrollIntoView) {
 		form.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1902,6 +1905,8 @@ document.addEventListener('submit', function (e) {
 		if (res.ok) {
 			form.reset();
 			bsNfApply(form);
+			// Reset progress without moving focus or scrolling away from the success message.
+			bsNfStep(form, 0, true);
 			form.dispatchEvent(new CustomEvent('wpcf7mailsent', { bubbles: true, detail: { native: true } }));
 			if (res.redirect) {
 				var box = form.closest('.bs-form');

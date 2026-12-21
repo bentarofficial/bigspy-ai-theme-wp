@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form nhiều bước trở về bước đầu sau khi gửi thành công và vẫn hiển thị thông báo xác nhận.
+
 - Form tích hợp yêu cầu chọn ít nhất một ô trong nhóm bắt buộc trước khi chuyển bước hoặc gửi, kể cả khi yêu cầu phụ thuộc câu trả lời trước.
 
 - Form tích hợp kiểm tra số điện thoại trước khi chuyển bước và khi gửi, bỏ qua email bị vô hiệu hóa và mở lại bước có lỗi máy chủ.
