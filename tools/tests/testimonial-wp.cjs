@@ -40,10 +40,24 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		assert.match(await editor.locator('.bs-review-group summary').first().innerText(), /3[.]5 .*2/);
 		const first = editor.locator('.bs-review-group').first();
 		if (await page.locator('.components-modal__screen-overlay').isVisible()) await page.keyboard.press('Escape');
-		await page.evaluate(() => {
+		const selectGroup = () => page.evaluate(() => {
 			const group = wp.data.select('core/block-editor').getBlocks().find(b => b.name === 'bst/review-group');
 			wp.data.dispatch('core/block-editor').selectBlock(group.clientId);
+			wp.data.dispatch('core/edit-post').openGeneralSidebar('edit-post/block');
 		});
+		await selectGroup();
+		const toggle = page.getByLabel('Slider', { exact: true });
+		for (const enabled of [true, false]) {
+			await toggle.click({ timeout: 5000 });
+			assert.equal(await toggle.isChecked(), enabled);
+			await page.evaluate(() => wp.data.dispatch('core/editor').savePost());
+			const saved = await page.evaluate(async id => {
+				const post = await wp.apiFetch({ path: '/wp/v2/pages/' + id + '?context=edit' });
+				const group = wp.blocks.parse(post.content.raw).find(b => b.name === 'bst/review-group');
+				return [group.attributes.slider, group.innerBlocks.length];
+			}, id);
+			assert.deepEqual(saved, [enabled, 2]);
+		}
 		await first.locator(':scope > button').click({ timeout: 5000 });
 		await first.locator('.bs-testimonial').nth(2).waitFor({ state: 'attached', timeout: 5000 });
 		await first.locator('.components-notice').waitFor({ state: 'attached', timeout: 5000 });
