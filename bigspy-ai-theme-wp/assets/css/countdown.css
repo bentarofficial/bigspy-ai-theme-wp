@@ -2,6 +2,8 @@
 .bs-countdown { overflow-wrap: anywhere; }
 .bs-countdown--bar { justify-content: center; padding: 8px 16px; background: var(--bs-primary,#00888c); color: var(--bs-on-primary,#fff); }
 .bs-countdown--bar time { color: inherit; }
-.bs-countdown--boxes time { display: flex; flex-wrap: wrap; gap: 6px; }
+.bs-countdown--boxes time { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
 .bs-countdown--boxes time > span { flex: 1 0 auto; padding: 4px 6px; border: 1px solid currentColor; border-radius: 6px; text-align: center; }
 .bs-countdown--boxes small { display: block; font-size: .625em; font-weight: 400; }
+.bs-countdown-date { position: absolute; inset: 0; display: grid; place-items: center; font-size: .85em; font-weight: inherit; }
+.bs-countdown-date ~ span { visibility: hidden; }

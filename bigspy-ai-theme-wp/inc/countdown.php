@@ -20,8 +20,17 @@ function bst_countdown_render( $a ) {
 	$layout   = $a['layout'] ?? 'text';
 	$modifier = in_array( $layout, array( 'boxes', 'bar' ), true ) ? ' bs-countdown--' . $layout : '';
 	$ended    = $a['ended'] ?? 'Đã kết thúc';
-	$fallback = $expired ? $ended : wp_date( 'd/m/Y H:i T', $deadline );
-	return '<div class="bs-countdown' . esc_attr( $modifier ) . '"' . ( $hide ? ' data-bs-hide-expired' : '' ) . ' data-bs-deadline="' . esc_attr( gmdate( 'c', $deadline ) ) . '" data-bs-ended="' . esc_attr( $ended ) . '"><span>' . esc_html( $a['label'] ?? 'Thời gian còn lại' ) . '</span><time datetime="' . esc_attr( gmdate( 'c', $deadline ) ) . '">' . esc_html( $fallback ) . '</time></div>';
+	$fallback = esc_html( $expired ? $ended : wp_date( 'd/m/Y H:i T', $deadline ) );
+	if ( 'boxes' === $layout && ! $expired ) {
+		// Reserve the live boxes without serving stale readings from a page cache.
+		$days = max( 0, (int) floor( ( $deadline - time() ) / DAY_IN_SECONDS ) );
+		$fallback = '<b class="bs-countdown-date">' . $fallback . '</b>';
+		foreach ( array( 'Ngày', 'Giờ', 'Phút', 'Giây' ) as $index => $unit ) {
+			$digits = 0 === $index ? max( 2, strlen( (string) $days ) ) : 2;
+			$fallback .= '<span aria-hidden="true">' . str_repeat( '0', $digits ) . '<small>' . $unit . '</small></span>';
+		}
+	}
+	return '<div class="bs-countdown' . esc_attr( $modifier ) . '"' . ( $hide ? ' data-bs-hide-expired' : '' ) . ' data-bs-deadline="' . esc_attr( gmdate( 'c', $deadline ) ) . '" data-bs-ended="' . esc_attr( $ended ) . '"><span>' . esc_html( $a['label'] ?? 'Thời gian còn lại' ) . '</span><time datetime="' . esc_attr( gmdate( 'c', $deadline ) ) . '">' . $fallback . '</time></div>';
 }
 add_action( 'init', function () {
 	global $shortcode_tags;
