@@ -37,6 +37,18 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		const editor = page.frameLocator('iframe[name="editor-canvas"]');
 		await editor.locator('.bs-review-group .components-notice').nth(1).waitFor({ state: 'attached' });
 		assert.match(await editor.locator('.bs-review-group summary').innerText(), /3[.]5 .*2/);
+		const first = editor.locator('.bs-review-group').first();
+		if (await page.locator('.components-modal__screen-overlay').isVisible()) await page.keyboard.press('Escape');
+		await page.evaluate(() => {
+			const group = wp.data.select('core/block-editor').getBlocks().find(b => b.name === 'bst/review-group');
+			wp.data.dispatch('core/block-editor').selectBlock(group.clientId);
+		});
+		await first.locator(':scope > button').click({ timeout: 5000 });
+		await first.locator('.bs-testimonial').nth(2).waitFor({ state: 'attached', timeout: 5000 });
+		await first.locator('.components-notice').waitFor({ state: 'attached', timeout: 5000 });
+		assert.equal(await first.locator('summary').count(), 0);
+		await page.evaluate(() => wp.data.dispatch('core/editor').undo());
+		await first.locator('summary').waitFor({ state: 'attached', timeout: 5000 });
 		await go('/?page_id=' + id);
 		const group = page.locator('.bs-review-group');
 		assert.equal(await group.count(), 1);

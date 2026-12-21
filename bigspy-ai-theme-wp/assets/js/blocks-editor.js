@@ -2733,6 +2733,9 @@
 	}
 
 	register('review-group', function (props) {
+		var canAdd = useSelect(function (select) {
+			return select('core/block-editor').canInsertBlockType('bst/testimonial', props.clientId);
+		}, [props.clientId]);
 		var cards = useSelect(function (select) {
 			return select('core/block-editor').getBlocks(props.clientId);
 		}, [props.clientId]);
@@ -2754,7 +2757,19 @@
 				})
 			) : el(c.Notice, { status: 'warning', isDismissible: false },
 				__('This group stays hidden until every testimonial has an HTTPS source and a 1–5 star rating.', 'bigspy-ai-theme-wp')),
-			el(InnerBlocks, { allowedBlocks: ['bst/testimonial'], template: [['bst/testimonial']] })
+			el(InnerBlocks, {
+				allowedBlocks: ['bst/testimonial'],
+				template: [['bst/testimonial']],
+				renderAppender: false
+			}),
+			el(c.Button, {
+				variant: 'secondary',
+				icon: 'plus',
+				disabled: !canAdd,
+				onClick: function () {
+					wp.data.dispatch('core/block-editor').insertBlock(wp.blocks.createBlock('bst/testimonial'), cards.length, props.clientId);
+				}
+			}, __('Testimonial', 'bigspy-ai-theme-wp'))
 		);
 	}, saveInner);
 
