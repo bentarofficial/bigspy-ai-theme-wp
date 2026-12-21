@@ -252,33 +252,50 @@ add_filter(
 function bst_toc_apply( $content, $min = 3, &$items = null ) {
 		$items = array();
 		$used  = array();
+		// Reserve authored anchors before generating any, including later non-headings.
+		$tags = new WP_HTML_Tag_Processor( $content );
+		$has_toc = false;
+		while ( $tags->next_tag() ) {
+			$id = $tags->get_attribute( 'id' );
+			if ( is_string( $id ) && '' !== $id ) {
+				$used[ $id ] = true;
+			}
+			if ( 'DETAILS' === $tags->get_tag() && $tags->has_class( 'bs-toc' ) ) {
+				$has_toc = true;
+			}
+		}
+		$seen = array();
 		$content = preg_replace_callback(
 			'#<h([23])([^>]*)>(.*?)</h\1>#is',
-			function ( $m ) use ( &$items, &$used ) {
+			function ( $m ) use ( &$items, &$used, &$seen ) {
 				$text = trim( wp_strip_all_tags( $m[3] ) );
 				if ( '' === $text ) {
 					return $m[0];
 				}
-				if ( preg_match( '/\sid=["\']([^"\']+)["\']/', $m[2], $id ) ) {
-					$slug = $id[1];
-					$attr = $m[2];
-				} else {
-					$slug = sanitize_title( $text );
+				$heading = new WP_HTML_Tag_Processor( $m[0] );
+				if ( ! $heading->next_tag() ) {
+					return $m[0];
+				}
+				$slug = $heading->get_attribute( 'id' );
+				$authored = is_string( $slug ) && '' !== $slug;
+				if ( ! $authored || isset( $seen[ $slug ] ) ) {
+					$slug = $authored ? $slug : sanitize_title( $text );
 					$slug = '' === $slug ? 'section' : $slug;
 					$base = $slug;
 					$n    = 2;
 					while ( isset( $used[ $slug ] ) ) {
 						$slug = $base . '-' . $n++;
 					}
-					$attr = $m[2] . ' id="' . esc_attr( $slug ) . '"';
+					$heading->set_attribute( 'id', $slug );
 				}
+				$seen[ $slug ] = true;
 				$used[ $slug ] = true;
 				$items[]       = array( (int) $m[1], $slug, $text );
-				return '<h' . $m[1] . $attr . '>' . $m[3] . '</h' . $m[1] . '>';
+				return $heading->get_updated_html();
 			},
 			$content
 		);
-		if ( count( $items ) < max( 1, (int) $min ) ) {
+		if ( $has_toc || count( $items ) < max( 1, (int) $min ) ) {
 			return $content;
 		}
 		$list = '';
