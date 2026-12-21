@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Thanh mua hàng WooCommerce trên di động chừa chỗ cho chân trang và không che nút liên hệ.
 - Thanh liên hệ dưới màn hình tạm ẩn khi nhập liệu trên điện thoại và hiện lại khi rời ô nhập.
 
 - Tabs → Mobile cho phép chỉnh độ bo góc và khoảng cách giữa các nút accordion trên điện thoại.

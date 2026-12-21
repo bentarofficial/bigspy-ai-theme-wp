@@ -34,6 +34,34 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				await page.keyboard.press('Tab');
 				assert.equal(await page.evaluate(() => document.activeElement.tagName), 'A');
 			}
+			await page.addStyleTag({ path: path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets/css/woocommerce.css') });
+			await page.evaluate(() => {
+				document.body.classList.add('bs-product-mobile-bar');
+				document.body.insertAdjacentHTML('afterbegin', '<form class="cart"><input></form>');
+				document.body.insertAdjacentHTML('beforeend', '<div class="bs-product-mobile-purchase" data-product-purchase-bar><button data-product-purchase-trigger>Buy</button></div>');
+			});
+			await page.addScriptTag({ path: path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets/js/woocommerce-product.js') });
+			const buy = page.locator('[data-product-purchase-bar]');
+			for (const width of [320, 549, 550, 767, 768, 1920]) {
+				await page.setViewportSize({ width, height: 640 });
+				await page.evaluate(() => window.scrollTo(0, 0));
+				await page.waitForSelector('.is-form-visible', { state: 'attached' });
+				if (width >= 768) {
+					assert.equal(await buy.isVisible(), false);
+					continue;
+				}
+				await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+				await page.waitForSelector('.is-form-visible', { state: 'detached' });
+				await buy.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+				const purchase = await buy.boundingBox();
+				const contact = await bar.boundingBox();
+				const footer = await page.locator('footer').boundingBox();
+				assert.ok(contact.y + contact.height <= purchase.y + 1, 'contact clears purchase');
+				assert.ok(footer.y + footer.height <= (width < 550 ? contact.y : purchase.y) + 1, 'footer clears fixed bars');
+				await page.locator('textarea').focus();
+				assert.equal(await buy.isVisible(), !touch);
+				await page.locator('textarea').blur();
+			}
 			await page.close();
 		}
 		console.log('Mobile bar: touch and mouse, 320–1920, footer, safe area and keyboard OK');

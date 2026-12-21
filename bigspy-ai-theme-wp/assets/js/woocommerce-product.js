@@ -4,6 +4,16 @@
 	var trigger = document.querySelector('[data-product-purchase-trigger]');
 	var form = document.querySelector('form.cart');
 	if (!bar || !trigger || !form) return;
+	// Prices and button labels can wrap. Reserve the full bar even while the form is visible.
+	var syncHeight = function () {
+		document.body.style.setProperty('--bs-purchase-height', bar.offsetHeight + 'px');
+	};
+	syncHeight();
+	if ('ResizeObserver' in window) {
+		new ResizeObserver(syncHeight).observe(bar, { box: 'border-box' });
+	} else {
+		window.addEventListener('resize', syncHeight);
+	}
 	trigger.addEventListener('click', function () {
 		var firstSelect = form.querySelector('select');
 		if (firstSelect && !firstSelect.value) {
