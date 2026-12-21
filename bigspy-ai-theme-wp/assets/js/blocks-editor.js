@@ -3743,6 +3743,7 @@
 		if (['fields', 'pricing', 'mail', 'mail2', 'messages'].indexOf(tab[0]) === -1) { tab[0] = 'fields'; }
 		if (tab[0] === 'fields') {
 			body = el(Fragment, null,
+				fields.some(function (f, i) { return i > 0 && f.step !== undefined && f.step !== false; }) ? tog('rememberChoices', __('Remember preset choices in this tab until submission', T)) : null,
 				fields.map(function (f, i) {
 					var open = openField[0] === i;
 					var needsOpts = ['select', 'radio', 'checkbox', 'file'].indexOf(f.type) !== -1;

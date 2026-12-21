@@ -319,6 +319,10 @@
 			"type": "boolean",
 			"default": false
 		},
+		"rememberChoices": {
+			"type": "boolean",
+			"default": false
+		},
 		"redirectNewTab": {
 			"type": "boolean",
 			"default": false

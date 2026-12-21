@@ -12483,3 +12483,6 @@ msgstr "Thiếu trong HTML công khai. Hãy kiểm tra mã đã lưu và cài đ
 msgid "Invalid ID. Previous settings kept for %s."
 msgstr "ID không hợp lệ. Giữ nguyên cài đặt trước cho %s."
 
+msgid "Remember preset choices in this tab until submission"
+msgstr "Nhớ các lựa chọn có sẵn trong tab này đến khi gửi thành công"
+

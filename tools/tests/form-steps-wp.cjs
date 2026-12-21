@@ -14,7 +14,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		await page.goto(url + '/wp-admin/post-new.php', { waitUntil: 'domcontentloaded' });
 		await page.waitForFunction(() => window.wp?.apiFetch);
 		const id = await page.evaluate(async () => {
-			const attrs = { provider: 'bigspy', formKey: crypto.randomUUID(), fields: [
+			const attrs = { provider: 'bigspy', rememberChoices: true, formKey: crypto.randomUUID(), fields: [
 				{ id: 'f_phone', name: 'phone', type: 'tel', label: 'Phone', required: true, step: 'Contact' },
 				{ id: 'f_options', name: 'extras', type: 'checkbox', label: 'Extras', required: true, options: 'A\nB' },
 				{ id: 'f_note', name: 'message', type: 'textarea', label: 'Message', step: 'Confirm' },
@@ -43,6 +43,12 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			await choice.uncheck();
 		}
 		await choice.check();
+		const draft = () => page.evaluate(() => Object.keys(sessionStorage).filter(k => k.startsWith('bs-choices:')).map(k => JSON.parse(sessionStorage[k])));
+		assert.deepEqual(await draft(), [[false, true]]);
+		await page.reload();
+		assert.ok(await choice.isChecked());
+		assert.equal(await phone.inputValue(), '');
+		await phone.fill('0901234567');
 		await next.click();
 		await page.waitForFunction(() => Date.now() / 1000 >= Number(document.querySelector('[data-bs-native-form]').dataset.ts) + 4);
 		async function submit() {
@@ -53,6 +59,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		await form.evaluate(el => el.addEventListener('formdata', e => e.formData.set('phone', 'abc'), { once: true }));
 		const rejected = await submit();
 		assert.ok(rejected.errors?.phone, JSON.stringify(rejected));
+		assert.deepEqual(await draft(), [[false, true]]);
 		await form.locator('[data-name=phone] .wpcf7-not-valid-tip').waitFor();
 		assert.ok(await choice.isChecked());
 		await next.click();
@@ -63,6 +70,7 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		assert.ok(await phone.isVisible());
 		assert.equal(await phone.inputValue(), '');
 		assert.equal(await choice.isChecked(), false);
+		assert.deepEqual(await draft(), []);
 		console.log('OK WordPress form steps 320–1920, PHP validation and reset');
 	} finally { await browser.close(); }
 })();

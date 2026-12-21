@@ -237,7 +237,8 @@ function bst_native_form_markup( $a ) {
 		$out .= ( $out_steps ? $out_steps[0]['html'] : '' ) . $tail . $submit;
 	}
 	$out .= '<div class="wpcf7-response-output" aria-live="polite" hidden></div>';
-	return '<form class="wpcf7-form bs-native-form" method="post" action="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" novalidate data-bs-native-form data-key="' . esc_attr( $key ) . '" data-post="' . esc_attr( (string) get_queried_object_id() ) . '" data-ts="' . esc_attr( (string) time() ) . '" data-msg-required="' . esc_attr( $s['msgRequired'] ) . '" data-msg-email="' . esc_attr( $s['msgEmail'] ) . '" data-msg-tel="' . esc_attr( $s['msgTel'] ) . '"' . ( count( $out_steps ) > 1 ? ' data-bs-steps="' . count( $out_steps ) . '"' : '' ) . ( $s['redirectNewTab'] ? ' data-new-tab="1"' : '' ) . '>' . $out . '</form>';
+	$memory = count( $out_steps ) > 1 && ! empty( $a['rememberChoices'] ) ? ' data-bs-choices="' . md5( wp_json_encode( $s['fields'] ) ) . '"' : '';
+	return '<form class="wpcf7-form bs-native-form" method="post" action="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" novalidate data-bs-native-form data-key="' . esc_attr( $key ) . '" data-post="' . esc_attr( (string) get_queried_object_id() ) . '" data-ts="' . esc_attr( (string) time() ) . '" data-msg-required="' . esc_attr( $s['msgRequired'] ) . '" data-msg-email="' . esc_attr( $s['msgEmail'] ) . '" data-msg-tel="' . esc_attr( $s['msgTel'] ) . '"' . ( count( $out_steps ) > 1 ? ' data-bs-steps="' . count( $out_steps ) . '"' : '' ) . $memory . ( $s['redirectNewTab'] ? ' data-new-tab="1"' : '' ) . '>' . $out . '</form>';
 }
 
 /** Find the saved Form block with this key (the page shown, then any post that contains it). */

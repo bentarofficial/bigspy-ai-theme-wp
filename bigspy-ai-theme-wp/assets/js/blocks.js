@@ -1516,6 +1516,35 @@ function bsNfApply(form) {
 document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('[data-bs-native-form]'); if (f) { bsNfApply(f); } });
 document.addEventListener('change', function (e) { var f = e.target.closest && e.target.closest('[data-bs-native-form]'); if (f) { bsNfApply(f); } });
 window.bsNfApply = bsNfApply;
+// Restore before conditions, searchable selects and prices initialize. Store only option indices.
+document.querySelectorAll('[data-bs-native-form][data-bs-choices]').forEach(function (form, index) {
+	var key = ['bs-choices', form.dataset.post, form.dataset.key, form.dataset.bsChoices, index].join(':');
+	var controls = form.querySelectorAll('[data-bs-field] select, [data-bs-field] input[type="radio"], [data-bs-field] input[type="checkbox"][name$="[]"]');
+	try {
+		var saved = JSON.parse(sessionStorage.getItem(key));
+		if (Array.isArray(saved) && saved.length === controls.length) {
+			controls.forEach(function (ctl, i) {
+				if (ctl.options) {
+					if (Number.isInteger(saved[i]) && saved[i] >= 0 && saved[i] < ctl.options.length) {
+						ctl.selectedIndex = saved[i];
+					}
+				} else if (typeof saved[i] === 'boolean') {
+					ctl.checked = saved[i];
+				}
+			});
+		}
+	} catch (err) { /* Storage may be blocked or stale. */ }
+	form.addEventListener('change', function (event) {
+		if (Array.prototype.indexOf.call(controls, event.target) < 0) { return; }
+		var values = Array.prototype.map.call(controls, function (ctl) {
+			return ctl.options ? ctl.selectedIndex : ctl.checked;
+		});
+		try { sessionStorage.setItem(key, JSON.stringify(values)); } catch (err) { /* Optional. */ }
+	});
+	form.addEventListener('reset', function () {
+		try { sessionStorage.removeItem(key); } catch (err) { /* Optional. */ }
+	});
+});
 document.querySelectorAll('[data-bs-native-form]').forEach(bsNfApply);
 
 /* Searchable dropdown (G-219): a type-to-filter box over a normal select. The select keeps the

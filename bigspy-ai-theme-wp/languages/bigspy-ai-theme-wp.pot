@@ -14534,3 +14534,6 @@ msgstr ""
 msgid "Invalid ID. Previous settings kept for %s."
 msgstr ""
 
+msgid "Remember preset choices in this tab until submission"
+msgstr ""
+
