@@ -62,6 +62,22 @@ const { chromium } = require('../lib/env.cjs').playwright();
 				assert.equal(await buy.isVisible(), !touch);
 				await page.locator('textarea').blur();
 			}
+			await page.setViewportSize({ width: 320, height: 640 });
+			await page.locator('form.cart').evaluate(form => {
+				form.innerHTML = '<select><option>Red</option></select><select disabled><option value=""></option></select>' +
+					'<select name="size"><option value="">Size</option><option>L</option></select>' +
+					'<button type="button" class="single_add_to_cart_button disabled">Add</button>';
+				form.querySelector('button').onclick = () => form.dataset.added = 'yes';
+			});
+			const trigger = buy.locator('button');
+			await trigger.evaluate(button => button.click());
+			assert.equal(await page.evaluate(() => document.activeElement.name), 'size');
+			await page.locator('[name=size]').selectOption('L');
+			await trigger.evaluate(button => button.click());
+			assert.equal(await page.locator('form.cart').getAttribute('data-added'), null);
+			await page.locator('.single_add_to_cart_button').evaluate(button => button.classList.remove('disabled'));
+			await trigger.evaluate(button => button.click());
+			assert.equal(await page.locator('form.cart').getAttribute('data-added'), 'yes');
 			await page.close();
 		}
 		console.log('Mobile bar: touch and mouse, 320–1920, footer, safe area and keyboard OK');

@@ -15,14 +15,16 @@
 		window.addEventListener('resize', syncHeight);
 	}
 	trigger.addEventListener('click', function () {
-		var firstSelect = form.querySelector('select');
-		if (firstSelect && !firstSelect.value) {
-			firstSelect.focus();
-			firstSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
-			return;
+		var selects = form.querySelectorAll('select:enabled');
+		for (var i = 0; i < selects.length; i++) {
+			if (!selects[i].value && selects[i].getClientRects().length) {
+				selects[i].focus();
+				selects[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+				return;
+			}
 		}
 		var addButton = form.querySelector('.single_add_to_cart_button');
-		if (!addButton || addButton.disabled) {
+		if (!addButton || addButton.matches(':disabled, .disabled')) {
 			form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 			return;
 		}

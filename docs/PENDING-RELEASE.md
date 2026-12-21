@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Thanh mua hàng di động đưa người mua đến thuộc tính còn thiếu và chờ WooCommerce cho phép thêm biến thể vào giỏ.
+
 - Thanh mua hàng WooCommerce trên di động chừa chỗ cho chân trang và không che nút liên hệ.
 - Thanh liên hệ dưới màn hình tạm ẩn khi nhập liệu trên điện thoại và hiện lại khi rời ô nhập.
 
