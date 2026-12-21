@@ -12,6 +12,11 @@ $style  = bst_choice( $a['style'] ?? 'card', array( 'card', 'bubble', 'minimal' 
 $align  = bst_choice( $a['align'] ?? 'left', array( 'left', 'center' ), 'left' );
 $rating = (int) bst_block_num( $a, 'rating', 5, 0, 5 );
 
+$source = trim( (string) ( $a['reviewUrl'] ?? '' ) );
+$date   = (string) ( $a['reviewDate'] ?? '' );
+$linked = preg_match( '~^https://[^/\s]+~i', $source ) && filter_var( $source, FILTER_VALIDATE_URL );
+$dated  = preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts ) && checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] );
+
 $image = '';
 if ( ! empty( $a['imageId'] ) ) {
 	$image = wp_get_attachment_image( (int) $a['imageId'], 'thumbnail', false, array( 'class' => 'bs-testimonial__img', 'alt' => wp_strip_all_tags( $a['name'] ?? '' ) ) );
@@ -36,6 +41,14 @@ if ( ! empty( $a['imageId'] ) ) {
 			<strong class="bs-testimonial__name"><?php echo wp_kses_post( $a['name'] ?? '' ); ?></strong>
 			<?php if ( ! empty( $a['role'] ) ) : ?>
 				<span class="bs-testimonial__role"><?php echo wp_kses_post( $a['role'] ); ?></span>
+			<?php endif; ?>
+			<?php if ( $linked ) : ?>
+				<span class="bs-testimonial__role">
+					<a href="<?php echo esc_url( $source, array( 'https' ) ); ?>" rel="ugc nofollow"><?php esc_html_e( 'View original review', 'bigspy-ai-theme-wp' ); ?></a>
+					<?php if ( $dated ) : ?>
+						· <time datetime="<?php echo esc_attr( $date ); ?>"><?php echo esc_html( $date ); ?></time>
+					<?php endif; ?>
+				</span>
 			<?php endif; ?>
 		</span>
 	</figcaption>

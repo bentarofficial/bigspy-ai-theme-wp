@@ -2720,6 +2720,14 @@
 	/* ================================================================ Testimonial */
 	register('testimonial', function (props) {
 		var a = props.attributes;
+		var source = (a.reviewUrl || '').trim();
+		var linked = false;
+		if (/^https:\/\/[^/\s]+/i.test(source) && !/[^\x21-\x7e]/.test(source)) {
+			try { linked = !!new URL(source).hostname; } catch (error) { linked = false; }
+		}
+		var date = a.reviewDate || '';
+		var dated = /^\d{4}-\d{2}-\d{2}$/.test(date) && !date.startsWith('0000') &&
+			!isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
 		var bind = B.binder(props);
 		var blockProps = useBlockProps({ className: 'bs-testimonial bs-testimonial--' + a.style + ' bs-testimonial--align-' + a.align });
 		var stars = [];
@@ -2730,6 +2738,9 @@
 			el(Inspector, null,
 				el(Panel, { title: __('Testimonial', 'bigspy-ai-theme-wp') },
 					el(B.MediaPicker, { label: __('Photo', 'bigspy-ai-theme-wp'), id: a.imageId, url: a.imageUrl, onChange: function (m) { props.setAttributes({ imageId: m.id, imageUrl: m.url }); } }),
+					el(c.TextControl, Object.assign({ label: __('Original review URL (HTTPS)', 'bigspy-ai-theme-wp'), type: 'url' }, bind('reviewUrl'))),
+					source && !linked ? el(c.Notice, { status: 'warning', isDismissible: false }, __('Enter a valid HTTPS URL.', 'bigspy-ai-theme-wp')) : null,
+					linked ? el(c.TextControl, Object.assign({ label: __('Review date', 'bigspy-ai-theme-wp'), type: 'date' }, bind('reviewDate'))) : null,
 					el(Range, Object.assign({ label: __('Star rating (0 = hide)', 'bigspy-ai-theme-wp'), max: 5 }, bind('rating'))),
 					el(Select, Object.assign({ label: __('Style', 'bigspy-ai-theme-wp'), options: { card: __('Card', 'bigspy-ai-theme-wp'), bubble: __('Speech bubble', 'bigspy-ai-theme-wp'), minimal: __('Minimal', 'bigspy-ai-theme-wp') } }, bind('style'))),
 					el(Select, Object.assign({ label: __('Align', 'bigspy-ai-theme-wp'), options: { left: __('Left', 'bigspy-ai-theme-wp'), center: __('Center', 'bigspy-ai-theme-wp') } }, bind('align')))
@@ -2742,7 +2753,11 @@
 					a.imageUrl ? el('img', { className: 'bs-testimonial__img', src: a.imageUrl, alt: '' }) : null,
 					el('span', null,
 						el(RichText, { tagName: 'strong', className: 'bs-testimonial__name', value: a.name, placeholder: __('Name', 'bigspy-ai-theme-wp'), onChange: function (v) { props.setAttributes({ name: v }); } }),
-						el(RichText, { tagName: 'span', className: 'bs-testimonial__role', value: a.role, placeholder: __('Position, company', 'bigspy-ai-theme-wp'), onChange: function (v) { props.setAttributes({ role: v }); } })
+						el(RichText, { tagName: 'span', className: 'bs-testimonial__role', value: a.role, placeholder: __('Position, company', 'bigspy-ai-theme-wp'), onChange: function (v) { props.setAttributes({ role: v }); } }),
+						linked ? el('span', { className: 'bs-testimonial__role' },
+							el('a', { href: source, onClick: function (event) { event.preventDefault(); } }, __('View original review', 'bigspy-ai-theme-wp')),
+							dated ? ' · ' + date : null
+						) : null
 					)
 				)
 			)

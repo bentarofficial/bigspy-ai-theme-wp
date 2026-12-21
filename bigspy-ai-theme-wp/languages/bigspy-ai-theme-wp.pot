@@ -14537,3 +14537,15 @@ msgstr ""
 msgid "Remember preset choices in this tab until submission"
 msgstr ""
 
+msgid "Original review URL (HTTPS)"
+msgstr ""
+
+msgid "Enter a valid HTTPS URL."
+msgstr ""
+
+msgid "Review date"
+msgstr ""
+
+msgid "View original review"
+msgstr ""
+

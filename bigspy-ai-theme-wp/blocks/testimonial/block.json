@@ -28,6 +28,14 @@
 			"type": "string",
 			"default": ""
 		},
+		"reviewUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"reviewDate": {
+			"type": "string",
+			"default": ""
+		},
 		"rating": {
 			"type": "number",
 			"default": 5

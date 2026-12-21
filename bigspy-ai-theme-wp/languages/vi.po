@@ -12486,3 +12486,15 @@ msgstr "ID không hợp lệ. Giữ nguyên cài đặt trước cho %s."
 msgid "Remember preset choices in this tab until submission"
 msgstr "Nhớ các lựa chọn có sẵn trong tab này đến khi gửi thành công"
 
+msgid "Original review URL (HTTPS)"
+msgstr "Liên kết đánh giá gốc (HTTPS)"
+
+msgid "Enter a valid HTTPS URL."
+msgstr "Nhập liên kết HTTPS hợp lệ."
+
+msgid "Review date"
+msgstr "Ngày đánh giá"
+
+msgid "View original review"
+msgstr "Xem đánh giá gốc"
+

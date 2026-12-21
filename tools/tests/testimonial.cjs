@@ -9,7 +9,8 @@ function column(style, editor, long, center) {
 		<blockquote class="bs-testimonial__text">${editor ? quote : '<p>' + quote + '</p>'}</blockquote>
 		<figcaption class="bs-testimonial__author"><img class="bs-testimonial__img" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22600%22/%3E">
 		<span><strong class="bs-testimonial__name"><a href="#">${'Name'.repeat(15)}</a></strong>
-		<span class="bs-testimonial__role">Role</span></span></figcaption></figure>`;
+		<span class="bs-testimonial__role">Role</span>
+		${long ? '<span class="bs-testimonial__role"><a href="https://example.org/">View original review</a> · 2026-12-21</span>' : ''}</span></figcaption></figure>`;
 	return '<div class="bs-column">' + (editor ? '<div class="bst-column-inner">' + card + '</div>' : card) + '</div>';
 }
 
@@ -25,7 +26,7 @@ function column(style, editor, long, center) {
 			for (const name of editor ? ['main','blocks','editor'] : ['main','blocks']) {
 				await page.addStyleTag({ path: path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets/css', name + '.css') });
 			}
-			for (const width of [1200, 768, 375]) {
+			for (const width of [320, 375, 549, 550, 768, 1024, 1200, 1920]) {
 				await page.setViewportSize({ width, height: 700 });
 				await page.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); window.scrollTo(0, 0); });
 				const metrics = await page.locator('figure').evaluateAll(cards => cards.map(card => {
