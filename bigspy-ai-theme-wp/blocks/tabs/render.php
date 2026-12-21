@@ -88,6 +88,8 @@ $tab_vars = bst_style_vars(
 		'--bs-tabs-side'        => $pos( 'sideWidth', 600 ),
 		'--bs-tabs-stop'        => ! empty( $a['sticky'] ) ? ( $pos( 'stickyTop', 400 ) ? $pos( 'stickyTop', 400 ) : '' ) : '',
 		'--bs-tabs-ms'          => $pos( 'transitionMs', 3000 ) ? (int) $a['transitionMs'] . 'ms' : '',
+		'--bs-tabs-acc-radius'  => 'accordion' === $mobile ? $px( 'accordionRadius', 0, 32, 0 ) : '',
+		'--bs-tabs-acc-gap'     => 'accordion' === $mobile ? $px( 'accordionGap', 0, 32, 0 ) : '',
 		'--bs-tabs-gap'         => $px( 'navGap', 0, 100 ),
 		'--bs-tabs-padx'        => $px( 'navPadX', 0, 100 ),
 		'--bs-tabs-pady'        => $px( 'navPadY', 0, 60 ),

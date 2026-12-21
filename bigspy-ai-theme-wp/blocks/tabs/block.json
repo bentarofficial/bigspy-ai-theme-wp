@@ -76,6 +76,14 @@
 			"type": "string",
 			"default": ""
 		},
+		"accordionRadius": {
+			"type": "number",
+			"default": 0
+		},
+		"accordionGap": {
+			"type": "number",
+			"default": 0
+		},
 		"defaultTab": {
 			"type": "number",
 			"default": 1

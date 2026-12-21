@@ -1681,6 +1681,8 @@
 				),
 				el(Panel, { title: __('Mobile', T), initialOpen: false },
 					el(Select, Object.assign({ label: __('On phones (under 550px)', T), options: opts([['', __('Wrap tabs (default)', T)], ['scroll', __('Scroll sideways', T)], ['stack', __('Stack tabs', T)], ['accordion', __('Turn into accordion', T)], ['dropdown', __('Drop-down list', T)]]) }, bind('mobile'))),
+					a.mobile === 'accordion' && el(Range, Object.assign({ label: __('Corner radius (px)', T), min: 0, max: 32 }, bind('accordionRadius'))),
+					a.mobile === 'accordion' && el(Range, Object.assign({ label: __('Gap (px)', T), min: 0, max: 32 }, bind('accordionGap'))),
 					el(Toggle, Object.assign({ label: __('Only show icons on phones', T), help: __('Tabs without an icon keep their text.', T) }, bind('iconOnlyMobile', true)))
 				),
 				el(Panel, { title: __('Behaviour', T), initialOpen: false },
