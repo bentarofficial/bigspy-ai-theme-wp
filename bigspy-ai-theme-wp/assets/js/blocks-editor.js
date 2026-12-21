@@ -2723,7 +2723,13 @@
 		var source = (a.reviewUrl || '').trim();
 		var linked = false;
 		if (/^https:\/\/[^/\s]+/i.test(source) && !/[^\x21-\x7e]/.test(source)) {
-			try { linked = !!new URL(source).hostname; } catch (error) { linked = false; }
+			try {
+				// URL accepts host labels that PHP FILTER_VALIDATE_URL rejects.
+				var host = new URL(source).hostname;
+				linked = host.charAt(0) === '[' || host.replace(/\.$/, '').split('.').every(function (label) {
+					return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label);
+				});
+			} catch (error) { linked = false; }
 		}
 		var date = a.reviewDate || '';
 		var dated = /^\d{4}-\d{2}-\d{2}$/.test(date) && !date.startsWith('0000') &&

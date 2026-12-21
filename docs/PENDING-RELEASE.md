@@ -7,6 +7,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 ## Các thay đổi sản phẩm đang chờ
 
 - Testimonial cho phép dẫn đến đánh giá gốc qua HTTPS và hiển thị ngày đánh giá khi có nguồn.
+- Bản xem trước Testimonial ẩn liên kết có tên miền sai định dạng như trang công khai.
 
 - Thanh mua hàng di động đưa người mua đến thuộc tính còn thiếu và chờ WooCommerce cho phép thêm biến thể vào giỏ.
 
