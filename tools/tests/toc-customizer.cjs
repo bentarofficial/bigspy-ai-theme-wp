@@ -45,6 +45,28 @@ const { chromium } = require('../lib/env.cjs').playwright();
 			assert.ok(await toc.evaluate(el => el.scrollWidth <= el.clientWidth &&
 				el.getBoundingClientRect().right <= innerWidth), 'Contents overflow at ' + width);
 		}
+		await page.goto(base + '/wp-admin/post-new.php', options);
+		await page.waitForFunction(() => window.wp?.blocks?.getBlockType('bigspy/toc') && wp.data.select('core/editor').getCurrentPostId());
+		const manual = await page.evaluate(async () => {
+			const create = wp.blocks.createBlock;
+			const blocks = [create('core/heading', { content: 'First' }), create('bigspy/toc'),
+				create('core/heading', { level: 3, content: 'Last' })];
+			wp.data.dispatch('core/block-editor').resetBlocks(blocks);
+			const publish = content => wp.apiFetch({ path: '/wp/v2/posts', method: 'POST',
+				data: { title: 'Inline contents', status: 'publish', content } });
+			const empty = await publish(wp.blocks.serialize([blocks[1]]));
+			const post = await publish(wp.blocks.serialize(blocks));
+			return { empty: empty.content.rendered, link: post.link };
+		});
+		assert.doesNotMatch(manual.empty, /bs-toc|bigspy-toc/);
+		const canvas = page.frameLocator('iframe[name="editor-canvas"]');
+		const previewList = canvas.locator('[data-type="bigspy/toc"] li');
+		await previewList.first().waitFor({ state: 'attached', timeout: 10000 });
+		assert.deepEqual(await previewList.allTextContents(), ['First', 'Last']);
+		await page.goto(manual.link, options);
+		assert.equal(await page.locator('.bs-toc').count(), 1);
+		assert.deepEqual(await page.locator('h2#first + .bs-toc a').evaluateAll(links => links.map(a => a.hash)), ['#first', '#last']);
+		console.log('OK manual contents, editor, empty state and automatic placement override');
 		console.log('OK Customizer contents preview, saved position and widths 320–1920');
 	} finally {
 		await browser.close();

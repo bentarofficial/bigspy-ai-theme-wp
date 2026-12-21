@@ -87,6 +87,7 @@
 		accordion: function () { return frame([__('How long does delivery take?', T), __('Do you offer a warranty?', T), __('How can I pay?', T)].map(function (q, i) { return box('border:1px solid ' + LINE + ';border-radius:8px;margin-bottom:6px;overflow:hidden', box('display:flex;justify-content:space-between;padding:8px 10px;font-size:9px;font-weight:700;color:' + (i === 0 ? A : INK) + ';background:' + (i === 0 ? A + '12' : '#fff'), q + '<span>' + (i === 0 ? '−' : '+') + '</span>') + (i === 0 ? box('padding:2px 10px 8px', lines(2)) : '')); }).join('')); },
 		'accordion-item': function () { return P.accordion(); },
 		posts: function () { return frame(row(rep(3, post))); },
+		'toc': function () { return frame(box('font-weight:700', 'H2 / H3') + lines(4)); },
 		'review-group': function () { return frame(box('font-weight:700;text-align:center', '4.5 / 5') + lines(5)); },
 		testimonial: function () { return frame(box('max-width:300px;margin:0 auto;text-align:center', box('font-size:28px;color:' + A + ';line-height:1', '“') + lines(3) + box('width:30px;height:30px;border-radius:50%;background:' + A + '33;margin:8px auto 4px') + box('font-size:9px;font-weight:700;color:' + INK, __('Customer name', T)) + box('color:#f5a623;font-size:10px', '★★★★★'))); },
 		counter: function () { return frame(row([['15+', __('Years', T)], ['2.500', __('Customers', T)], ['98%', __('Satisfied', T)]].map(function (c) { return card(box('text-align:center;font-size:18px;font-weight:800;color:' + A, c[0]) + box('text-align:center;font-size:8px;color:' + MUTED, c[1])); }))); },
@@ -180,7 +181,7 @@
 		'#2563eb': ['heading', 'title', 'text', 'icon-list', 'table', 'alert', 'code', 'shortcode', 'theme-showcase'], // text
 		'#db2777': ['image', 'gallery', 'banner', 'banner-grid', 'video', 'video-button', 'audio', 'lottie', 'before-after', 'hotspot', 'map'], // media
 		'#7c3aed': ['slider', 'ticker', 'ticker-slide', 'expand-gallery', 'expand-panel', 'marquee', 'marquee-item', 'logos', 'flip-box', 'animated-text', 'scroll-story', 'story-step', 'stack-cards', 'stack-card', 'hover-reveal', 'hover-reveal-item', 'line-draw', 'horizontal-scroll', 'hscroll-panel', 'zoom-hero', 'video-cards', 'video-card', 'bento', 'bento-cell'], // motion
-		'#ea580c': ['tabs', 'tab', 'accordion', 'accordion-item', 'popup', 'button', 'buttons', 'form', 'nav-menu', 'site-search'], // interactive
+		'#ea580c': ['toc', 'tabs', 'tab', 'accordion', 'accordion-item', 'popup', 'button', 'buttons', 'form', 'nav-menu', 'site-search'], // interactive
 		'#16a34a': ['products', 'products-list', 'product-categories', 'product-part', 'payment-icons', 'price-table', 'pricing-toggle', 'countdown'], // shop and pricing
 		'#0891b2': ['icon-box', 'image-box', 'counter', 'progress', 'star-rating', 'timeline', 'team-member', 'review-group', 'testimonial', 'posts', 'social', 'share'], // trust and content cards
 		'#9f1239': ['listing-info', 'listing-sidebar', 'listing-grid', 'category-grid', 'search', 'elements', 'sponsored'] // BIGSPY AI List

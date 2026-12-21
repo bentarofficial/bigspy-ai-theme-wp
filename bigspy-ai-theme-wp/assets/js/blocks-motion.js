@@ -2,6 +2,26 @@
 (function (wp) {
 	'use strict';
 	var el = wp.element.createElement, Fragment = wp.element.Fragment, be = wp.blockEditor, c = wp.components, __ = wp.i18n.__, T = 'bigspy-ai-theme-wp';
+	wp.blocks.registerBlockType('bigspy/toc', {
+		edit: function () {
+			var blocks = wp.data.useSelect(function (select) { return select('core/block-editor').getBlocks(); }, []);
+			var items = [];
+			function collect(block) {
+				var a = block.attributes, level = block.name === 'core/heading' ? a.level : 0;
+				if (block.name === 'bst/title') { level = Number((a.tag || 'h2').slice(1)); }
+				if (level === 2 || level === 3) {
+					var text = wp.richText.create({ html: String(a.content || a.text || '') }).text.trim();
+					if (text) { items.push(el('li', { key: block.clientId, className: 'bs-toc__item bs-toc__item--h' + level }, text)); }
+				}
+				block.innerBlocks.forEach(collect);
+			}
+			blocks.forEach(collect);
+			return el('div', be.useBlockProps({ className: 'bs-toc' }),
+				el('strong', null, __('Contents', T)),
+				items.length ? el('ol', { className: 'bs-toc__list' }, items) : el('p', null, __('Table of contents (from H2 / H3)', T)));
+		},
+		save: function () { return null; }
+	});
 	function control(props, key, label, kind, options) {
 		var settings = { label: label, value: props.attributes[key], onChange: function (v) { var a = {}; a[key] = v; props.setAttributes(a); } };
 		if (kind === 'toggle') { settings.checked = !!props.attributes[key]; return el(c.ToggleControl, settings); }

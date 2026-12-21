@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Khối Mục lục cho phép chọn vị trí trong bài viết hoặc trang, tự lấy H2/H3 và thay thế mục lục tự động.
+
 - Mục lục trong bài và ở thanh bên đánh dấu phần đang đọc khi cuộn hoặc nhảy giữa các tiêu đề. Liên kết dài tự xuống dòng.
 
 - Mục lục dài ở cột phụ tự cuộn để hiện liên kết của phần đang đọc.

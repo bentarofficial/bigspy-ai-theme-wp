@@ -12513,3 +12513,6 @@ msgstr "Đã đặt máy chủ SMTP của BIGSPY. Hãy gửi email thử để k
 msgid "Place the table of contents after the opening paragraph"
 msgstr "Đặt mục lục sau đoạn văn mở đầu"
 
+msgid "Place a linked list of H2 and H3 headings anywhere in a post or page."
+msgstr "Đặt danh sách liên kết đến các tiêu đề H2 và H3 ở bất kỳ vị trí nào trong bài viết hoặc trang."
+

@@ -7,6 +7,8 @@ before writing attributes; never guess a schema. This theme uses the bst/ namesp
 (new blocks are bigspy/ticker, bigspy/ticker-slide, bigspy/expand-gallery and bigspy/expand-panel).
 
 ## Structure and blocks
+Use bigspy/toc once where the reader needs links to H2 and H3 headings. It replaces automatic placement and hides when there are no headings.
+
 Every page stays editable as visual blocks. The server refuses new raw HTML, layout
 HTML inside Text, writes that leave a page under 90% editable, more than 12 Code
 blocks or 40 KB of code (over 8 blocks or 6 KB in one block needs approval), and pages

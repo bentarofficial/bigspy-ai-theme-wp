@@ -14564,3 +14564,6 @@ msgstr ""
 msgid "Place the table of contents after the opening paragraph"
 msgstr ""
 
+msgid "Place a linked list of H2 and H3 headings anywhere in a post or page."
+msgstr ""
+

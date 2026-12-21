@@ -238,6 +238,18 @@ function bst_related_query_args() {
 	return $args;
 }
 
+// Explicit block placement takes precedence over automatic post and listing placement.
+add_filter(
+	'the_content',
+	function ( $content ) {
+		if ( false === strpos( $content, '<!--bigspy-toc-->' ) ) {
+			return $content;
+		}
+		return bst_toc_apply( $content, 1 );
+	},
+	12
+);
+
 /** Table of contents: ids on H2/H3 and a list near the start of the post. */
 add_filter(
 	'the_content',
@@ -297,14 +309,19 @@ function bst_toc_apply( $content, $min = 3, &$items = null, $after_intro = false
 			},
 			$content
 		);
+		$marker = '<!--bigspy-toc-->';
 		if ( $has_toc || count( $items ) < max( 1, (int) $min ) ) {
-			return $content;
+			return str_replace( $marker, '', $content );
 		}
 		$list = '';
 		foreach ( $items as $item ) {
 			$list .= '<li class="bs-toc__item bs-toc__item--h' . $item[0] . '"><a href="#' . esc_attr( $item[1] ) . '">' . esc_html( $item[2] ) . '</a></li>';
 		}
 		$toc = '<details class="bs-toc" open><summary class="bs-toc__title">' . esc_html__( 'Contents', 'bigspy-ai-theme-wp' ) . '</summary><ol class="bs-toc__list">' . $list . '</ol></details>';
+		if ( false !== strpos( $content, $marker ) ) {
+			list( $before, $after ) = explode( $marker, $content, 2 );
+			return $before . $toc . str_replace( $marker, '', $after );
+		}
 		// Only split after a leading paragraph, never inside a group or quote.
 		if ( $after_intro && preg_match( '~^\s*<p(?:\s[^>]*)?>.*?</p\s*>~is', $content, $intro ) ) {
 			return $intro[0] . $toc . substr( $content, strlen( $intro[0] ) );

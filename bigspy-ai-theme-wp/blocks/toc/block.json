@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bigspy/toc",
+	"title": "Table of contents (from H2 / H3)",
+	"category": "bigspy",
+	"icon": "editor-ul",
+	"description": "Place a linked list of H2 and H3 headings anywhere in a post or page.",
+	"textdomain": "bigspy-ai-theme-wp",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"render": "file:./render.php",
+	"editorScript": "bst-motion-editor",
+	"keywords": [
+		"toc",
+		"mục lục"
+	]
+}
