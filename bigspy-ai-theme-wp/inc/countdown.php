@@ -2,7 +2,7 @@
 /** Fixed-date countdown: no visitor-specific resetting or artificial urgency. */
 defined( 'ABSPATH' ) || exit;
 add_action( 'init', function () {
-	register_block_type( 'bst/countdown', array( 'api_version' => 3, 'title' => __( 'Countdown', 'bigspy-ai-theme-wp' ), 'description' => __( 'Countdown timer to a deadline for sales, events and launches. Shows days, hours, minutes and seconds, then a custom message when time is up.', 'bigspy-ai-theme-wp' ), 'category' => 'bigspy', 'icon' => 'clock', 'attributes' => array( 'deadline' => array( 'type' => 'string', 'default' => '' ), 'label' => array( 'type' => 'string', 'default' => 'Thời gian còn lại' ), 'ended' => array( 'type' => 'string', 'default' => 'Đã kết thúc' ) ), 'editor_script' => 'bst-countdown-editor', 'render_callback' => 'bst_countdown_render' ) );
+	register_block_type( 'bst/countdown', array( 'api_version' => 3, 'title' => __( 'Countdown', 'bigspy-ai-theme-wp' ), 'description' => __( 'Countdown timer to a deadline for sales, events and launches. Shows days, hours, minutes and seconds, then a custom message when time is up.', 'bigspy-ai-theme-wp' ), 'category' => 'bigspy', 'icon' => 'clock', 'attributes' => array( 'deadline' => array( 'type' => 'string', 'default' => '' ), 'label' => array( 'type' => 'string', 'default' => 'Thời gian còn lại' ), 'hideExpired' => array( 'type' => 'boolean', 'default' => false ), 'ended' => array( 'type' => 'string', 'default' => 'Đã kết thúc' ) ), 'editor_script' => 'bst-countdown-editor', 'render_callback' => 'bst_countdown_render' ) );
 	wp_register_script( 'bst-countdown-editor', BST_URI . '/assets/js/countdown-editor.js', array( 'bst-block-previews', 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components' ), bst_asset_version( 'assets/js/countdown-editor.js' ), true );
 }, 21 );
 function bst_countdown_render( $a ) {
@@ -11,9 +11,11 @@ function bst_countdown_render( $a ) {
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/', $date ) ) { return ''; }
 	$deadline = strtotime( $date );
 	if ( false === $deadline ) { return ''; }
+	$hide = ! empty( $a['hideExpired'] );
+	if ( $hide && $deadline <= time() ) { return ''; }
 	wp_enqueue_script( 'bst-countdown', BST_URI . '/assets/js/countdown.js', array(), bst_asset_version( 'assets/js/countdown.js' ), true );
 	wp_enqueue_style( 'bst-countdown', BST_URI . '/assets/css/countdown.css', array(), bst_asset_version( 'assets/css/countdown.css' ) );
-	return '<div class="bs-countdown" data-bs-deadline="' . esc_attr( gmdate( 'c', $deadline ) ) . '" data-bs-ended="' . esc_attr( $a['ended'] ?? 'Đã kết thúc' ) . '"><span>' . esc_html( $a['label'] ?? 'Thời gian còn lại' ) . '</span><time datetime="' . esc_attr( gmdate( 'c', $deadline ) ) . '">' . esc_html( wp_date( 'd/m/Y H:i T', $deadline ) ) . '</time></div>';
+	return '<div class="bs-countdown"' . ( $hide ? ' data-bs-hide-expired' : '' ) . ' data-bs-deadline="' . esc_attr( gmdate( 'c', $deadline ) ) . '" data-bs-ended="' . esc_attr( $a['ended'] ?? 'Đã kết thúc' ) . '"><span>' . esc_html( $a['label'] ?? 'Thời gian còn lại' ) . '</span><time datetime="' . esc_attr( gmdate( 'c', $deadline ) ) . '">' . esc_html( wp_date( 'd/m/Y H:i T', $deadline ) ) . '</time></div>';
 }
 add_action( 'init', function () {
 	global $shortcode_tags;

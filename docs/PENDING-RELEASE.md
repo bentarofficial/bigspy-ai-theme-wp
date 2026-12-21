@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Countdown có thể tự ẩn cả khối khi hết hạn. Mặc định vẫn hiện thông báo như trước.
 - Form nhiều bước giữ nguyên bước hiện tại khi nhấn Enter để chọn kết quả trong danh sách tìm kiếm.
 - Form nhiều bước có tùy chọn nhớ lựa chọn trong cùng tab khi tải lại trang, tự xóa khi gửi thành công. Mặc định tắt và không lưu nội dung tự nhập.
 

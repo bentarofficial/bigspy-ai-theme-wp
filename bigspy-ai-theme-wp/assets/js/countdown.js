@@ -7,6 +7,10 @@
 		function tick() {
 			var remaining = end - Date.now();
 			if (remaining <= 0) {
+				if (node.hasAttribute('data-bs-hide-expired')) {
+					node.remove();
+					return;
+				}
 				time.textContent = node.dataset.bsEnded;
 				return;
 			}
