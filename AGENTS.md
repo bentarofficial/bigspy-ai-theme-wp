@@ -22,7 +22,9 @@ Applies to Codex, Claude Code, Gemini, and any other coding agent in this reposi
 
 Bump the version, build a distribution ZIP, tag, create or upload a Release, deploy, or delete old releases. A Git push is not release authorization. Defer About, What is new, README Updates, changelog and release notes until an approved release, unless the owner asked for that content or runtime depends on it.
 
-At the release boundary, ask once whether to package the pending changes. If the answer is no or missing, keep accumulating and do not ask again.
+The owner has authorized one daily BIGSPY theme release after updates finish (Vietnam time). Only the scheduled daily release session may use this standing approval. Development sessions keep recording tested changes and hand off without publishing. Check for active work, pending product changes and an existing release for the day before proceeding. Follow docs/DEV-RULES.md through verified GitHub Release and ZIP upload. No merge to main, deployment or deletion is authorized.
+
+For other releases, ask once whether to package the pending changes. If the answer is no or missing, keep accumulating and do not ask again.
 
 ## Context limits
 
