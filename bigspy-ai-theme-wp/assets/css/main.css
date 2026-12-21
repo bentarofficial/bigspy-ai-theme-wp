@@ -2337,6 +2337,8 @@ a.page-numbers:hover {
 .bs-sbd__cats { margin: 0; padding: 0; list-style: none; }
 .bs-sbd__cats li { display: flex; justify-content: space-between; gap: 8px; }
 .bs-sbd__cats a { color: inherit; text-decoration: none; }
+.bs-toc a, .bs-sbd__toc a { overflow-wrap: anywhere; }
+.bs-toc a[aria-current] { text-decoration: underline; text-underline-offset: .2em; }
 .bs-sbd__toc { margin: 0; padding: 0; list-style: none; max-height: calc(100vh - var(--bs-sticky-h, 0px) - 140px); overflow: auto; }
 .bs-sbd__toc a { display: block; padding: 5px 0 5px 14px; border-left: 2px solid var(--bs-border); color: inherit; font-size: .92em; line-height: 1.4; text-decoration: none; opacity: .8; }
 .bs-sbd__toc .bs-sbd__h3 a { padding-left: 26px; font-size: .86em; }

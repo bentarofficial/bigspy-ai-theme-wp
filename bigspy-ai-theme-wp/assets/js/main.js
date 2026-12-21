@@ -35,6 +35,34 @@
 		fn();
 	}
 
+	// Recompute from heading positions even when a jump skips entire sections.
+	doc.querySelectorAll('.bs-toc__list, .bs-sbd__toc').forEach(function (list) {
+		var entries = [];
+		list.querySelectorAll('a[href^="#"]').forEach(function (link) {
+			var heading = doc.getElementById(link.getAttribute('href').slice(1));
+			if (heading) { entries.push({ link: link, heading: heading }); }
+		});
+		if (!entries.length) { return; }
+		var current = null;
+		function updateSection() {
+			var next = null;
+			var line = window.innerHeight * 0.3;
+			for (var i = 0; i < entries.length; i++) {
+				var heading = entries[i].heading;
+				if (!heading.getClientRects().length) { continue; }
+				if (heading.getBoundingClientRect().top > line) { break; }
+				next = entries[i].link;
+			}
+			if (next === current) { return; }
+			if (current) { current.removeAttribute('aria-current'); }
+			if (next) { next.setAttribute('aria-current', 'location'); }
+			current = next;
+		}
+		onScroll(updateSection);
+		window.addEventListener('resize', updateSection);
+		window.addEventListener('load', updateSection);
+	});
+
 	/* ------------------------------------------------------------ Sticky header */
 	var header = doc.getElementById('masthead');
 	if (header && header.classList.contains('has-sticky')) {

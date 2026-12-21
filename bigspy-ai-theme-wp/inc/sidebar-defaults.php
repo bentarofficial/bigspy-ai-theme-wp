@@ -157,8 +157,6 @@ function bst_sidebar_default_html() {
 			$list .= '<li class="bs-sbd__h' . (int) $item[0] . '"><a href="#' . esc_attr( $item[1] ) . '">' . esc_html( $item[2] ) . '</a></li>';
 		}
 		$out .= '<nav class="widget bs-sbd bs-sbd--toc" aria-label="' . esc_attr__( 'On this page', 'bigspy-ai-theme-wp' ) . '"><h3 class="widget-title">' . esc_html__( 'On this page', 'bigspy-ai-theme-wp' ) . '</h3><ol class="bs-sbd__toc">' . $list . '</ol></nav>';
-		// Highlight the section being read.
-		$out .= "<script>(function(){var l=document.querySelectorAll('.bs-sbd__toc a'),m=new Map();if(!l.length||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m.get(x.target).setAttribute('aria-current','true')}})},{rootMargin:'0px 0px -70% 0px'});l.forEach(function(a){var h=document.getElementById(a.getAttribute('href').slice(1));if(h){m.set(h,a);o.observe(h)}})})();</script>";
 	}
 	return $out;
 }
