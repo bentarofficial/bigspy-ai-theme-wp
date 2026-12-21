@@ -14561,3 +14561,6 @@ msgstr ""
 msgid "BIGSPY SMTP host configured. Send a test email to check delivery."
 msgstr ""
 
+msgid "Place the table of contents after the opening paragraph"
+msgstr ""
+

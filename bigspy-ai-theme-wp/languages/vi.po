@@ -12510,3 +12510,6 @@ msgstr "BIGSPY SMTP và WP Mail SMTP đều đang bật. Hãy kiểm tra công c
 msgid "BIGSPY SMTP host configured. Send a test email to check delivery."
 msgstr "Đã đặt máy chủ SMTP của BIGSPY. Hãy gửi email thử để kiểm tra việc nhận thư."
 
+msgid "Place the table of contents after the opening paragraph"
+msgstr "Đặt mục lục sau đoạn văn mở đầu"
+

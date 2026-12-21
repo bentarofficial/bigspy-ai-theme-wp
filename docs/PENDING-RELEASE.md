@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Bài viết có thể đặt mục lục sau đoạn văn mở đầu trong Customizer. Mặc định vẫn đặt ở đầu bài.
+
 - Mục lục tránh tạo ID trùng với neo có sẵn phía sau, phân biệt các tiêu đề trùng ID và không tự chèn lần hai.
 
 - Review Group có tùy chọn Slider khi có ít nhất hai đánh giá. Người đọc tự chuyển thẻ và có thể tắt hiệu ứng trượt bằng cài đặt giảm chuyển động của thiết bị.

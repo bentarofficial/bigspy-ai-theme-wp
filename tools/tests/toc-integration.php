@@ -4,6 +4,17 @@ require_once '/wordpress/wp-load.php';
 
 $body = '<h2>One</h2><h3 ID = one>Two</h3><h2 id="one">Three</h2><div id="one-2"></div><h2 id="">One</h2>';
 $html = bst_toc_apply( $body, 3, $items );
+$intro = "\n<p class=\"lead\">Đầu <strong>bài</strong></p>";
+$rest = '<p>Second</p>' . $body;
+$top = bst_toc_apply( $rest );
+if ( $intro . $top !== bst_toc_apply( $intro . $rest, 3, $placed, true ) || $placed !== $items ) {
+	throw new RuntimeException( 'Intro placement changed the paragraph or heading links' );
+}
+foreach ( array( '', '<blockquote>' . $intro . '</blockquote>', '<pre>Code</pre>' ) as $prefix ) {
+	if ( bst_toc_apply( $prefix . $body ) !== bst_toc_apply( $prefix . $body, 3, $fallback, true ) ) {
+		throw new RuntimeException( 'Missing opening paragraph should use the default position' );
+	}
+}
 if ( array( 'one-3', 'one', 'one-4', 'one-5' ) !== array_column( $items, 1 ) ) {
 	throw new RuntimeException( 'Heading anchors collided' );
 }

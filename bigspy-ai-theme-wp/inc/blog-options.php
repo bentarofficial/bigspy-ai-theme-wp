@@ -52,6 +52,7 @@ add_filter(
 				'single_meta_comments'  => true,
 				'single_toc'            => false,
 				'single_toc_min'        => 3,
+				'single_toc_after_intro' => false,
 				'single_dropcap'        => false,
 				'single_tags'           => true,
 				'single_comments'       => true,
@@ -102,6 +103,7 @@ add_filter(
 
 		$f[] = array( 'id' => 'bst_g_single_body', 'section' => $s, 'type' => 'heading', 'label' => __( 'Content', 'bigspy-ai-theme-wp' ) );
 		$f[] = array( 'id' => 'single_toc', 'section' => $s, 'type' => 'checkbox', 'label' => __( 'Table of contents (from H2 / H3)', 'bigspy-ai-theme-wp' ) );
+		$f[] = array( 'id' => 'single_toc_after_intro', 'section' => $s, 'type' => 'checkbox', 'label' => __( 'Place the table of contents after the opening paragraph', 'bigspy-ai-theme-wp' ) );
 		$f[] = array( 'id' => 'single_toc_min', 'section' => $s, 'type' => 'number', 'label' => __( 'Show it from this many headings', 'bigspy-ai-theme-wp' ), 'input_attrs' => array( 'min' => 1, 'max' => 20 ) );
 		$f[] = array( 'id' => 'single_dropcap', 'section' => $s, 'type' => 'checkbox', 'label' => __( 'Large first letter (drop cap)', 'bigspy-ai-theme-wp' ) );
 		$f[] = array( 'id' => 'single_tags', 'section' => $s, 'type' => 'checkbox', 'label' => __( 'Show tags', 'bigspy-ai-theme-wp' ) );
@@ -236,20 +238,20 @@ function bst_related_query_args() {
 	return $args;
 }
 
-/** Table of contents: ids on H2/H3 and a list at the top of the post. */
+/** Table of contents: ids on H2/H3 and a list near the start of the post. */
 add_filter(
 	'the_content',
 	function ( $content ) {
 		if ( ! bst_mod( 'single_toc' ) || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
 			return $content;
 		}
-		return bst_toc_apply( $content, (int) bst_mod( 'single_toc_min' ) );
+		return bst_toc_apply( $content, (int) bst_mod( 'single_toc_min' ), $items, bst_mod( 'single_toc_after_intro' ) );
 	},
 	20
 );
 
-/** Add ids to H2/H3 and put a "Contents" list on top when there are at least $min headings. Also used by listing pages. */
-function bst_toc_apply( $content, $min = 3, &$items = null ) {
+/** Add ids to H2/H3 and a list when there are at least $min headings. Also used by listing pages. */
+function bst_toc_apply( $content, $min = 3, &$items = null, $after_intro = false ) {
 		$items = array();
 		$used  = array();
 		// Reserve authored anchors before generating any, including later non-headings.
@@ -303,5 +305,9 @@ function bst_toc_apply( $content, $min = 3, &$items = null ) {
 			$list .= '<li class="bs-toc__item bs-toc__item--h' . $item[0] . '"><a href="#' . esc_attr( $item[1] ) . '">' . esc_html( $item[2] ) . '</a></li>';
 		}
 		$toc = '<details class="bs-toc" open><summary class="bs-toc__title">' . esc_html__( 'Contents', 'bigspy-ai-theme-wp' ) . '</summary><ol class="bs-toc__list">' . $list . '</ol></details>';
+		// Only split after a leading paragraph, never inside a group or quote.
+		if ( $after_intro && preg_match( '~^\s*<p(?:\s[^>]*)?>.*?</p\s*>~is', $content, $intro ) ) {
+			return $intro[0] . $toc . substr( $content, strlen( $intro[0] ) );
+		}
 		return $toc . $content;
 }
