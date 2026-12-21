@@ -57,6 +57,16 @@
 			if (current) { current.removeAttribute('aria-current'); }
 			if (next) { next.setAttribute('aria-current', 'location'); }
 			current = next;
+			// Move only the sidebar list. scrollIntoView could also move the article.
+			if (next && list.classList.contains('bs-sbd__toc') && list.scrollHeight > list.clientHeight) {
+				var box = list.getBoundingClientRect();
+				var item = next.getBoundingClientRect();
+				if (item.top < box.top || item.height > box.height) {
+					list.scrollTop += item.top - box.top;
+				} else if (item.bottom > box.bottom) {
+					list.scrollTop += item.bottom - box.bottom;
+				}
+			}
 		}
 		onScroll(updateSection);
 		window.addEventListener('resize', updateSection);

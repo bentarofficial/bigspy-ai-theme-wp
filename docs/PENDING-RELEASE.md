@@ -8,6 +8,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 - Mục lục trong bài và ở thanh bên đánh dấu phần đang đọc khi cuộn hoặc nhảy giữa các tiêu đề. Liên kết dài tự xuống dòng.
 
+- Mục lục dài ở cột phụ tự cuộn để hiện liên kết của phần đang đọc.
 - Bài viết có thể đặt mục lục sau đoạn văn mở đầu trong Customizer. Mặc định vẫn đặt ở đầu bài.
 
 - Mục lục tránh tạo ID trùng với neo có sẵn phía sau, phân biệt các tiêu đề trùng ID và không tự chèn lần hai.
