@@ -2750,6 +2750,11 @@
 			return true;
 		});
 		return el('div', useBlockProps({ className: 'bs-review-group' }),
+			el(Inspector, null,
+				el(Panel, { title: __('Layout', 'bigspy-ai-theme-wp') },
+					el(Toggle, Object.assign({ label: __('Slider', 'bigspy-ai-theme-wp') }, B.binder(props)('slider', true)))
+				)
+			),
 			ready ? el('details', null,
 				el('summary', null, (Math.round(total * 10 / cards.length) / 10).toFixed(1) + ' / 5 · ' + wp.i18n.sprintf(wp.i18n._n('%d review', '%d reviews', cards.length, 'bigspy-ai-theme-wp'), cards.length)),
 				[5, 4, 3, 2, 1].map(function (n) {

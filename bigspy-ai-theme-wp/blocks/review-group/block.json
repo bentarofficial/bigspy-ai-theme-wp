@@ -8,7 +8,9 @@
 	"description": "Group testimonials with HTTPS sources and show their average and star distribution.",
 	"editorScript": "bst-blocks-editor",
 	"textdomain": "bigspy-ai-theme-wp",
-	"attributes": {},
+	"attributes": {
+		"slider": { "type": "boolean", "default": false }
+	},
 	"supports": {
 		"anchor": true,
 		"html": false

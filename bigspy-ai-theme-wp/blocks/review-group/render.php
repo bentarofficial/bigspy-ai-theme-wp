@@ -24,6 +24,10 @@ foreach ( $block->inner_blocks as $card ) {
 	++$counts[ (int) $rating ];
 	$total += $rating;
 }
+
+if ( $count > 1 && ! empty( $attributes['slider'] ) ) {
+	$content = bst_slider_markup( $content, array( 'arrows' => false ) );
+}
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'bs-review-group' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<details>
