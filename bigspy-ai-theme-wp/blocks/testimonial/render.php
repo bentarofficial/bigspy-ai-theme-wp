@@ -14,7 +14,7 @@ $rating = (int) bst_block_num( $a, 'rating', 5, 0, 5 );
 
 $source = trim( (string) ( $a['reviewUrl'] ?? '' ) );
 $date   = (string) ( $a['reviewDate'] ?? '' );
-$linked = preg_match( '~^https://[^/\s]+~i', $source ) && filter_var( $source, FILTER_VALIDATE_URL );
+$linked = bst_valid_review_source( $source );
 $dated  = preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts ) && checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] );
 
 $image = '';

@@ -2718,9 +2718,7 @@
 	});
 
 	/* ================================================================ Testimonial */
-	register('testimonial', function (props) {
-		var a = props.attributes;
-		var source = (a.reviewUrl || '').trim();
+	function validReviewSource(source) {
 		var linked = false;
 		if (/^https:\/\/[^/\s]+/i.test(source) && !/[^\x21-\x7e]/.test(source)) {
 			try {
@@ -2731,6 +2729,39 @@
 				});
 			} catch (error) { linked = false; }
 		}
+		return linked;
+	}
+
+	register('review-group', function (props) {
+		var cards = useSelect(function (select) {
+			return select('core/block-editor').getBlocks(props.clientId);
+		}, [props.clientId]);
+		var counts = [0, 0, 0, 0, 0, 0];
+		var total = 0;
+		var ready = cards.length && cards.every(function (card) {
+			var a = card.attributes;
+			if (card.name !== 'bst/testimonial' || !validReviewSource((a.reviewUrl || '').trim()) ||
+				!Number.isInteger(a.rating) || a.rating < 1 || a.rating > 5) return false;
+			counts[a.rating]++;
+			total += a.rating;
+			return true;
+		});
+		return el('div', useBlockProps({ className: 'bs-review-group' }),
+			ready ? el('details', null,
+				el('summary', null, (Math.round(total * 10 / cards.length) / 10).toFixed(1) + ' / 5 · ' + wp.i18n.sprintf(wp.i18n._n('%d review', '%d reviews', cards.length, 'bigspy-ai-theme-wp'), cards.length)),
+				[5, 4, 3, 2, 1].map(function (n) {
+					return el('div', { key: n }, n + ' ★ ', el('meter', { max: cards.length, value: counts[n] }), ' ' + counts[n]);
+				})
+			) : el(c.Notice, { status: 'warning', isDismissible: false },
+				__('This group stays hidden until every testimonial has an HTTPS source and a 1–5 star rating.', 'bigspy-ai-theme-wp')),
+			el(InnerBlocks, { allowedBlocks: ['bst/testimonial'], template: [['bst/testimonial']] })
+		);
+	}, saveInner);
+
+	register('testimonial', function (props) {
+		var a = props.attributes;
+		var source = (a.reviewUrl || '').trim();
+		var linked = validReviewSource(source);
 		var date = a.reviewDate || '';
 		var dated = /^\d{4}-\d{2}-\d{2}$/.test(date) && !date.startsWith('0000') &&
 			!isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;

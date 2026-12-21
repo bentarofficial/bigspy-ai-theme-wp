@@ -22,16 +22,33 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		];
 		const id = await page.evaluate(async cases => {
 			const blocks = cases.map(attrs => wp.blocks.createBlock('bst/testimonial', { text: 'Review', name: 'Author', ...attrs }));
+			const group = attrs => wp.blocks.createBlock('bst/review-group', {}, attrs.map(a =>
+				wp.blocks.createBlock('bst/testimonial', { text: 'Grouped', ...a })));
+			blocks.push(group([cases[1], { reviewUrl: 'https://example.org/second', rating: 2 }]),
+				group([cases[1], {}]), group([{ ...cases[1], rating: 0 }]));
 			const post = await wp.apiFetch({ path: '/wp/v2/pages', method: 'POST',
 				data: { title: 'Reviews', status: 'publish', content: wp.blocks.serialize(blocks) } });
 			return post.id;
 		}, cases);
 		await go('/wp-admin/post.php?post=' + id + '&action=edit');
-		const cards = page.frameLocator('iframe[name="editor-canvas"]').locator('.bs-testimonial__author');
+		const cards = page.frameLocator('iframe[name="editor-canvas"]').locator('.bs-testimonial:not(.bs-review-group *) .bs-testimonial__author');
 		await cards.nth(cases.length - 1).waitFor({ state: 'attached', timeout: 15000 });
 		const preview = await cards.evaluateAll(nodes => nodes.map(n => n.querySelector('a')?.href || null));
+		const editor = page.frameLocator('iframe[name="editor-canvas"]');
+		await editor.locator('.bs-review-group .components-notice').nth(1).waitFor({ state: 'attached' });
+		assert.match(await editor.locator('.bs-review-group summary').innerText(), /3[.]5 .*2/);
 		await go('/?page_id=' + id);
-		const output = await page.locator('.bs-testimonial__author').evaluateAll(nodes => nodes.map(n => [
+		const group = page.locator('.bs-review-group');
+		assert.equal(await group.count(), 1);
+		assert.equal(await group.locator('.bs-testimonial').count(), 2);
+		assert.match(await group.locator('summary').innerText(), /3[.]5 .*2/);
+		await group.locator('summary').click();
+		assert.deepEqual(await group.locator('meter').evaluateAll(ms => ms.map(m => m.value)), [1, 0, 0, 1, 0]);
+		for (const width of [320, 375, 480, 768, 1024, 1280, 1440, 1920]) {
+			await page.setViewportSize({ width, height: 840 });
+			assert.ok(await group.evaluate(g => g.scrollWidth <= g.clientWidth + 1 && g.getBoundingClientRect().right <= innerWidth + 1), String(width));
+		}
+		const output = await page.locator('.bs-testimonial:not(.bs-review-group *) .bs-testimonial__author').evaluateAll(nodes => nodes.map(n => [
 			n.querySelector('a[rel~="ugc"][rel~="nofollow"]')?.href || null, n.querySelector('time')?.dateTime || null
 		]));
 		assert.deepEqual(output, [[null, null], [source, '2024-02-29'], [source, null], [null, null], [null, null]]);

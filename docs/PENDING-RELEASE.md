@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Review Group tính điểm trung bình và phân bố sao từ các Testimonial có nguồn HTTPS. Nhóm chỉ hiển thị khi mọi thẻ có nguồn và điểm từ 1 đến 5.
 - Testimonial cho phép dẫn đến đánh giá gốc qua HTTPS và hiển thị ngày đánh giá khi có nguồn.
 - Bản xem trước Testimonial ẩn liên kết có tên miền sai định dạng như trang công khai.
 
