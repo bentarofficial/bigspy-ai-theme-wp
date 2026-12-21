@@ -1859,7 +1859,7 @@ document.addEventListener('click', function (e) {
 });
 // Enter in a text box moves to the next step instead of sending a half-filled form.
 document.addEventListener('keydown', function (e) {
-	if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="file"])')) {
+	if (e.defaultPrevented || e.key !== 'Enter' || !e.target.matches || !e.target.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="file"])')) {
 		return;
 	}
 	var step = e.target.closest('[data-bs-step]');

@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form nhiều bước giữ nguyên bước hiện tại khi nhấn Enter để chọn kết quả trong danh sách tìm kiếm.
 - Form nhiều bước có tùy chọn nhớ lựa chọn trong cùng tab khi tải lại trang, tự xóa khi gửi thành công. Mặc định tắt và không lưu nội dung tự nhập.
 
 - Form nhiều bước trở về bước đầu sau khi gửi thành công và vẫn hiển thị thông báo xác nhận.
