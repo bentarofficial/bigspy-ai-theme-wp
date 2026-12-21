@@ -1,0 +1,43 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require('../lib/env.cjs').playwright();
+
+(async () => {
+	const browser = await chromium.launch({ executablePath: process.env.BST_CHROME || undefined });
+	try {
+		for (const touch of [true, false]) {
+			const page = await browser.newPage({ hasTouch: touch, reducedMotion: 'reduce' });
+			await page.setContent(`<!doctype html><body class="bs-has-mobile-bar" style="margin:0">
+				<main style="height:150vh"></main>
+				<footer><input type="tel"><textarea></textarea><div contenteditable>Text</div>
+				<input readonly><input type="checkbox"><button>Send</button></footer>
+				<div class="bs-fc bs-fc--m-bar bs-fc--d-stack"><div class="bs-fc__list">
+				<a class="bs-fc__btn" href="tel:123">Call</a></div></div>`);
+			await page.addStyleTag({ path: path.resolve(__dirname, '../../bigspy-ai-theme-wp/assets/css/float-contact.css') });
+			const bar = page.locator('.bs-fc');
+			const cdp = await page.context().newCDPSession(page);
+			await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: 24 } });
+			for (const width of [320, 375, 414, 549, 550, 768, 1280, 1920]) {
+				await page.setViewportSize({ width, height: 640 });
+				await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+				if (width < 550) {
+					const footer = await page.locator('footer').boundingBox();
+					const box = await bar.boundingBox();
+					assert.equal(box.height, 84);
+					assert.ok(footer.y + footer.height <= box.y, 'footer clears bar');
+				}
+				for (const field of ['[type=tel]', 'textarea', '[contenteditable]', '[readonly]', '[type=checkbox]', 'button']) {
+					await page.locator(field).focus();
+					const editing = ['[type=tel]', 'textarea', '[contenteditable]'].includes(field);
+					assert.equal(await bar.isVisible(), !(touch && width < 550 && editing), `${touch} ${width} ${field}`);
+				}
+				await page.keyboard.press('Tab');
+				assert.equal(await page.evaluate(() => document.activeElement.tagName), 'A');
+			}
+			await page.close();
+		}
+		console.log('Mobile bar: touch and mouse, 320–1920, footer, safe area and keyboard OK');
+	} finally {
+		await browser.close();
+	}
+})().catch(error => { console.error(error); process.exitCode = 1; });

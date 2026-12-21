@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Thanh liên hệ dưới màn hình tạm ẩn khi nhập liệu trên điện thoại và hiện lại khi rời ô nhập.
+
 - Tabs → Mobile cho phép chỉnh độ bo góc và khoảng cách giữa các nút accordion trên điện thoại.
 
 - Countdown thêm kiểu ô số và thanh ngang, giữ kiểu chữ mặc định. Kiểu ô số giữ chỗ trước khi JavaScript chạy. Có thể tự ẩn cả khối khi hết hạn. Mặc định hiện thông báo kể cả khi tải trang sau hạn và tắt JavaScript.

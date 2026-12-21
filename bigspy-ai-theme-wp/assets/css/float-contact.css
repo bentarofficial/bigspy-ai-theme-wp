@@ -229,6 +229,10 @@
 	.bs-has-mobile-bar { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
 	.bs-has-mobile-bar .bs-back-to-top { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
+/* Keep the footer clearance stable while the on-screen keyboard may be open. */
+@media (max-width: 549px) and (pointer: coarse) {
+	.bs-has-mobile-bar:has(:focus:read-write) .bs-fc--m-bar { display: none; }
+}
 @keyframes bs-fc-bar-in { from { transform: translateY(100%); } to { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
