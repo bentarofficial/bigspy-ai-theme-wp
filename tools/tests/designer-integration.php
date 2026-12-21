@@ -474,6 +474,31 @@ if ( function_exists( 'wp_register_ability' ) ) {
 	bst_feature_set( 'abilities', false );
 	$GLOBALS['bst_aid_task_id'] = $saved_task;
 }
+// Disposable Playground only. Intercept all mail before a transport can run.
+$attempts = 0;
+$intercept = static function () use ( &$attempts ) {
+	++$attempts;
+	return true;
+};
+add_filter( 'pre_wp_mail', $intercept );
+bst_test( ! bst_form_mail_status()['smtp'], 'Fresh install has no SMTP provider' );
+require_once get_template_directory() . '/inc/features/smtp.php';
+$config = array( 'host' => '  ' );
+$mock_settings = static function () use ( &$config ) {
+	return $config;
+};
+add_filter( 'pre_option_bst_feature_smtp', $mock_settings );
+bst_test( ! bst_smtp_send_test() && 0 === $attempts && ! bst_form_mail_status()['mailer'], 'Blank SMTP host blocks fallback mail' );
+$config = array( 'host' => 'smtp.example.org', 'from' => 'sender@example.org', 'password' => 'hidden-test-value' );
+$status = bst_form_mail_status();
+bst_test( 'smtp' === $status['mailer'] && 'sender@example.org' === $status['from'] && strpos( $status['test'], '#bst-smtp-test' ) && false === strpos( wp_json_encode( $status ), 'hidden-test-value' ), 'Form links to BIGSPY SMTP without exposing credentials' );
+bst_test( bst_smtp_send_test() && 1 === $attempts, 'Configured test requests one intercepted email' );
+define( 'WPMS_PLUGIN_VER', 'test' );
+bst_test( ! bst_form_mail_status()['mailer'] && ! empty( bst_form_mail_status()['notice'] ), 'Two SMTP providers show a warning' );
+$config = array();
+bst_test( strpos( bst_form_mail_status()['settings'], 'page=wp-mail-smtp' ), 'Plugin keeps its settings link when BIGSPY host is empty' );
+remove_filter( 'pre_option_bst_feature_smtp', $mock_settings );
+remove_filter( 'pre_wp_mail', $intercept );
 update_option( 'bst_test_checks', $checks );
 $uploads = wp_upload_dir();
 file_put_contents( $uploads['basedir'] . '/bst-verification.json', wp_json_encode( array( 'passed' => count( $checks ), 'checks' => $checks ), JSON_PRETTY_PRINT ) );

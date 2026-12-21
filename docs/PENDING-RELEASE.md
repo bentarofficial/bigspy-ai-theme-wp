@@ -6,6 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Form nhận diện SMTP tích hợp, mở đúng cài đặt và cảnh báo khi WP Mail SMTP cũng bật. Nút gửi thử yêu cầu lưu máy chủ SMTP trước.
 - Review Group có nút thêm trực tiếp Testimonial trong trình sửa, tính điểm trung bình và phân bố sao từ các Testimonial có nguồn HTTPS. Nhóm chỉ hiển thị khi mọi thẻ có nguồn và điểm từ 1 đến 5.
 - Testimonial cho phép dẫn đến đánh giá gốc qua HTTPS và hiển thị ngày đánh giá khi có nguồn.
 - Bản xem trước Testimonial ẩn liên kết có tên miền sai định dạng như trang công khai.

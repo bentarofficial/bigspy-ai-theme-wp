@@ -3975,7 +3975,7 @@
 			el('div', { className: 'bst-nf-tabs', role: 'tablist' }, TABS.map(function (t) { return el('button', { key: t[0], type: 'button', role: 'tab', 'aria-selected': tab[0] === t[0], className: 'bst-nf-tab' + (tab[0] === t[0] ? ' is-active' : ''), onClick: function () { tab[1](t[0]); } }, t[1]); })),
 			body,
 			el('div', { className: 'bst-form-send__smtp ' + (smtpOk ? 'is-ok' : 'is-warn'), style: { marginTop: 14 } },
-				el('strong', null, smtpOk ? __('Emails go through WP Mail SMTP', T) : __('Install / set up WP Mail SMTP so emails are delivered', T)),
+				el('strong', null, mail.notice || (smtpOk ? __('Emails go through WP Mail SMTP', T) : __('Install / set up WP Mail SMTP so emails are delivered', T))),
 				mail.smtp ? el('span', { className: 'bst-form-send__links' }, el(c.ExternalLink, { href: mail.settings }, __('SMTP settings', T)), ' · ', el(c.ExternalLink, { href: mail.test }, __('Send a test email', T))) : el(c.ExternalLink, { href: mail.install }, __('Install WP Mail SMTP', T))
 			)
 		);
@@ -4051,8 +4051,8 @@
 			) : (a.formId ? el(c.ExternalLink, { href: B.formNewUrl }, __('Edit this form in WPForms', T)) : null),
 			el('p', { className: 'bst-form-send__label' }, __('Email delivery (SMTP)', T)),
 			el('div', { className: 'bst-form-send__smtp ' + (smtpOk ? 'is-ok' : 'is-warn') },
-				el('strong', null, smtpOk ? __('Sending through WP Mail SMTP', T) : (mail.smtp ? __('WP Mail SMTP is active but not set up', T) : __('No SMTP plugin', T))),
-				el('span', null, __('Mailer:', T) + ' ' + (mailerNames[mail.mailer] || mail.mailer || 'mail') + (mail.from ? ' · ' + __('From:', T) + ' ' + mail.from : '')),
+				el('strong', null, mail.notice || (smtpOk ? __('Sending through WP Mail SMTP', T) : (mail.smtp ? __('WP Mail SMTP is active but not set up', T) : __('No SMTP plugin', T)))),
+				mail.mailer && el('span', null, __('Mailer:', T) + ' ' + (mailerNames[mail.mailer] || mail.mailer) + (mail.from ? ' · ' + __('From:', T) + ' ' + mail.from : '')),
 				mail.smtp ? el('span', { className: 'bst-form-send__links' }, el(c.ExternalLink, { href: mail.settings }, __('SMTP settings', T)), ' · ', el(c.ExternalLink, { href: mail.test }, __('Send a test email', T)))
 					: el(c.ExternalLink, { href: mail.install }, __('Install WP Mail SMTP (recommended)', T))
 			)

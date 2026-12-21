@@ -9,8 +9,12 @@ function bst_smtp_password() {
 	return defined( 'BST_SMTP_PASS' ) ? (string) BST_SMTP_PASS : bst_feature_decrypt( bst_feature_get( 'smtp', 'password' ) );
 }
 
+function bst_smtp_host() {
+	return trim( (string) bst_feature_get( 'smtp', 'host' ) );
+}
+
 function bst_smtp_configure( $mailer ) {
-	$host = bst_feature_get( 'smtp', 'host' );
+	$host = bst_smtp_host();
 	if ( ! $host ) {
 		return;
 	}
@@ -58,12 +62,16 @@ add_filter(
 /** Send a test email to the current admin; the mail error stays in a short per-user transient. */
 function bst_smtp_send_test() {
 	$user  = wp_get_current_user();
+	if ( ! bst_smtp_host() ) {
+		set_transient( 'bst_smtp_error_' . $user->ID, __( 'Save an SMTP host before sending a test email.', 'bigspy-ai-theme-wp' ), 300 );
+		return false;
+	}
 	$error = '';
 	$catch = function ( $wp_error ) use ( &$error ) {
 		$error = $wp_error->get_error_message();
 	};
 	add_action( 'wp_mail_failed', $catch );
-	$sent = wp_mail( $user->user_email, __( 'SMTP test email', 'bigspy-ai-theme-wp' ), __( 'Your SMTP settings work.', 'bigspy-ai-theme-wp' ) );
+	$sent = wp_mail( $user->user_email, __( 'SMTP test email', 'bigspy-ai-theme-wp' ), __( 'This is a test email from BIGSPY.', 'bigspy-ai-theme-wp' ) );
 	remove_action( 'wp_mail_failed', $catch );
 	if ( ! $sent ) {
 		set_transient( 'bst_smtp_error_' . $user->ID, $error, 300 );
@@ -98,7 +106,7 @@ add_action(
 add_action(
 	'bst_features_after_form',
 	function () {
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		echo '<form id="bst-smtp-test" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'bst_smtp_test' );
 		echo '<input type="hidden" name="action" value="bst_smtp_test">';
 		submit_button( __( 'Send a test email to me', 'bigspy-ai-theme-wp' ), 'secondary', 'submit', false );

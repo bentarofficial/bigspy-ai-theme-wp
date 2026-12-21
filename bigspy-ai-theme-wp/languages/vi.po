@@ -12498,3 +12498,15 @@ msgstr "Ngày đánh giá"
 msgid "View original review"
 msgstr "Xem đánh giá gốc"
 
+msgid "Save an SMTP host before sending a test email."
+msgstr "Hãy lưu máy chủ SMTP trước khi gửi email thử."
+
+msgid "This is a test email from BIGSPY."
+msgstr "Đây là email thử từ BIGSPY."
+
+msgid "BIGSPY SMTP and WP Mail SMTP are both active. Check which one handles email."
+msgstr "BIGSPY SMTP và WP Mail SMTP đều đang bật. Hãy kiểm tra công cụ nào thực sự gửi thư."
+
+msgid "BIGSPY SMTP host configured. Send a test email to check delivery."
+msgstr "Đã đặt máy chủ SMTP của BIGSPY. Hãy gửi email thử để kiểm tra việc nhận thư."
+
