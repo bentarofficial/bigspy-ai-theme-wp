@@ -15,6 +15,7 @@ const { runCLI } = require(path.join(base, '@wp-playground/cli'));
 (async () => {
   const repo = path.resolve(__dirname, '..');
   const woo = arg('woo');
+  const cf7 = arg('cf7');
   const mount = [
     { hostPath: path.join(repo, 'bigspy-ai-theme-wp'), vfsPath: '/wordpress/wp-content/themes/bigspy-ai-theme-wp' },
     { hostPath: path.join(__dirname, 'playground/mu-autologin.php'), vfsPath: '/wordpress/wp-content/mu-plugins/bst-autologin.php' },
@@ -25,6 +26,10 @@ const { runCLI } = require(path.join(base, '@wp-playground/cli'));
   });
   if (woo) mount.push({ hostPath: woo, vfsPath: '/wordpress/wp-content/plugins/woocommerce' });
   const steps = [{ step: 'activateTheme', themeFolderName: 'bigspy-ai-theme-wp' }];
+  if (cf7) {
+    mount.push({ hostPath: path.resolve(cf7), vfsPath: '/wordpress/wp-content/plugins/contact-form-7' });
+    steps.push({ step: 'activatePlugin', pluginPath: 'contact-form-7/wp-contact-form-7.php' });
+  }
   if (woo) steps.push({ step: 'activatePlugin', pluginPath: 'woocommerce/woocommerce.php' });
   const server = await runCLI({ command: 'server', port: Number(arg('port')) || 9418, php: '8.3', wp: process.env.BST_TEST_WP || '7.1.3', workers: 2,
     mount, blueprint: { steps }, skipBrowser: true, verbosity: 'quiet' });
