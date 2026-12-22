@@ -268,6 +268,9 @@ function bst_features_page() {
 	foreach ( bst_feature_catalog() as $id => $info ) {
 		echo '<h2 id="bst-feature-' . esc_attr( $id ) . '"><label><input type="checkbox" name="bst_on[]" value="' . esc_attr( $id ) . '"' . checked( bst_feature_on( $id ), true, false ) . '> ' . esc_html( $info[0] ) . '</label></h2>';
 		echo '<p>' . esc_html( $info[1] ) . '</p>';
+		if ( 'inline-related' === $id && false !== has_filter( 'the_content', 'irp_the_content' ) ) {
+			echo '<p class="notice notice-warning inline">' . esc_html__( 'Inline Related Posts is active. If it inserts links automatically, enable only one source to avoid duplicate suggestions.', 'bigspy-ai-theme-wp' ) . '</p>';
+		}
 		if ( ! empty( $fields[ $id ] ) ) {
 			echo '<table class="form-table" role="presentation">';
 			foreach ( $fields[ $id ] as $key => $field ) {

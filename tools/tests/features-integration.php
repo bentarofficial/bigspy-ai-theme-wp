@@ -203,6 +203,7 @@ function bst_t_related() {
 	$b   = wp_insert_post( array( 'post_title' => 'Bài chính', 'post_content' => $p, 'post_status' => 'publish', 'post_category' => array( $cat ) ) );
 	$out = bst_view( $b );
 	bst_test( 1 === substr_count( $out, 'bst-inline-related"' ) && false !== strpos( $out, 'Bài liên quan' ), 'list inserted once' );
+	bst_test( $out === bst_ir_insert( $out ), 'second filter pass preserves related links' );
 	$pos = strpos( $out, '<aside' );
 	bst_test( substr_count( substr( $out, 0, $pos ), '<p>Đoạn</p>' ) === 3 && false === strpos( substr( $out, 0, $pos ), 'Trích' ), 'placed after the middle top-level paragraph' );
 	bst_test( false === strpos( $out, 'Bài chính</a>' ), 'current post not linked' );

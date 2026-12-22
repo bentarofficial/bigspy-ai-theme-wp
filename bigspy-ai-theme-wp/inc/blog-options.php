@@ -274,7 +274,8 @@ function bst_toc_apply( $content, $min = 3, &$items = null, $after_intro = false
 			if ( is_string( $id ) && '' !== $id ) {
 				$used[ $id ] = true;
 			}
-			if ( 'DETAILS' === $tags->get_tag() && $tags->has_class( 'bs-toc' ) ) {
+			if ( 'ez-toc-container' === $id || $tags->has_class( 'wp-block-rank-math-toc-block' )
+				|| ( 'DETAILS' === $tags->get_tag() && $tags->has_class( 'bs-toc' ) ) ) {
 				$has_toc = true;
 			}
 		}

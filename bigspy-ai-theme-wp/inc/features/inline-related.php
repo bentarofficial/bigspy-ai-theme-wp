@@ -43,6 +43,12 @@ function bst_ir_insert( $content ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || is_feed() ) {
 		return $content;
 	}
+	if ( false !== strpos( $content, 'bst-inline-related' ) ) {
+		$tags = new WP_HTML_Tag_Processor( $content );
+		if ( $tags->next_tag( array( 'tag_name' => 'ASIDE', 'class_name' => 'bst-inline-related' ) ) ) {
+			return $content;
+		}
+	}
 	$ends = bst_ir_paragraph_ends( $content );
 	$all  = count( $ends );
 	if ( $all < 2 || $all < (int) bst_feature_get( 'inline-related', 'min', 6 ) ) {

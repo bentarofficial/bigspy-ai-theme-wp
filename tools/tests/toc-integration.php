@@ -27,6 +27,11 @@ if ( $html !== bst_toc_apply( $html, 3, $again ) || $items !== $again ) {
 	throw new RuntimeException( 'Second pass changed links or inserted another list' );
 }
 $sidebar = bst_toc_apply( $body, PHP_INT_MAX, $side_items );
+foreach ( array( '<div id="ez-toc-container"></div>', '<nav class="extra wp-block-rank-math-toc-block"></nav>' ) as $existing ) {
+	if ( $existing . $sidebar !== bst_toc_apply( $existing . '<!--bigspy-toc-->' . $body, 3, $external ) || $external !== $items ) {
+		throw new RuntimeException( 'External contents duplicated or sidebar anchors changed' );
+	}
+}
 if ( $items !== $side_items || false !== strpos( $sidebar, '<details' ) || false === strpos( $sidebar, 'ID = one' ) ) {
 	throw new RuntimeException( 'Sidebar anchors or authored markup changed' );
 }
