@@ -60,6 +60,20 @@ function bst_author_custom_mode() {
 	return 'custom' === bst_mod( 'author_source' );
 }
 
+/** Non-empty overrides shared by the author box and article schema. */
+function bst_author_overrides() {
+	$data = array();
+	if ( bst_author_custom_mode() ) {
+		foreach ( array( 'name' => 'author_custom_name', 'url' => 'author_custom_url', 'bio' => 'author_custom_bio', 'avatar_url' => 'author_custom_avatar' ) as $key => $mod ) {
+			$value = trim( (string) bst_mod( $mod ) );
+			if ( '' !== $value ) {
+				$data[ $key ] = $value;
+			}
+		}
+	}
+	return $data;
+}
+
 /**
  * Author details for the current post: name, url, bio, avatar_url, avatar (HTML).
  */
@@ -71,14 +85,7 @@ function bst_author_data() {
 		'bio'        => (string) get_the_author_meta( 'description', $id ),
 		'avatar_url' => (string) get_avatar_url( $id, array( 'size' => 160 ) ),
 	);
-	if ( bst_author_custom_mode() ) {
-		foreach ( array( 'name' => 'author_custom_name', 'url' => 'author_custom_url', 'bio' => 'author_custom_bio', 'avatar_url' => 'author_custom_avatar' ) as $key => $mod ) {
-			$value = trim( (string) bst_mod( $mod ) );
-			if ( '' !== $value ) {
-				$data[ $key ] = $value;
-			}
-		}
-	}
+	$data = bst_author_overrides() + $data;
 	$data['avatar'] = $data['avatar_url'] ? '<img class="bs-author-box__avatar" src="' . esc_url( $data['avatar_url'] ) . '" alt="' . esc_attr( $data['name'] ) . '" width="80" height="80" loading="lazy" decoding="async">' : '';
 	return $data;
 }

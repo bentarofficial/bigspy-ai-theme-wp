@@ -1025,6 +1025,21 @@ bst_test( bst_seo_fallback_on() && false !== strpos( $bst_h, '<meta name="descri
 preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $bst_h, $bst_m );
 $bst_types = $bst_m ? wp_list_pluck( (array) ( json_decode( $bst_m[1], true )['@graph'] ?? array() ), '@type' ) : array();
 bst_test( ! array_diff( array( 'Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'Person', 'BlogPosting' ), $bst_types ), 'seo: JSON-LD graph with breadcrumb, author and article ' . implode( ',', $bst_types ) );
+// Custom bylines should identify the same author in the theme's JSON-LD.
+$bst_profile = array_column( bst_seo_graph(), null, '@type' )['Person'];
+set_theme_mod( 'author_source', 'custom' );
+bst_test( $bst_profile === array_column( bst_seo_graph(), null, '@type' )['Person'], 'seo: empty custom fields keep the profile' );
+set_theme_mod( 'author_custom_name', 'Guest writer' );
+set_theme_mod( 'author_custom_url', 'https://example.org/writer/' );
+set_theme_mod( 'author_custom_bio', '<strong>Guest</strong> bio' );
+set_theme_mod( 'author_custom_avatar', 'https://example.org/avatar.jpg' );
+$bst_graph = array_column( bst_seo_graph(), null, '@type' );
+$bst_writer = $bst_graph['Person'];
+bst_test( 'Guest writer' === $bst_writer['name'] && get_the_author() === $bst_writer['name'] && 'Guest bio' === ( $bst_writer['description'] ?? '' ) && bst_author_data()['url'] === $bst_writer['url'] && ! isset( $bst_writer['sameAs'] ) && $bst_graph['BlogPosting']['author']['@id'] === $bst_writer['@id'] && $bst_writer['@id'] !== $bst_profile['@id'], 'seo: custom byline, author box and article agree' );
+bst_test( 'https://example.org/avatar.jpg' === ( $bst_writer['image'] ?? '' ), 'seo: custom author image' );
+foreach ( array( 'author_source', 'author_custom_name', 'author_custom_url', 'author_custom_bio', 'author_custom_avatar' ) as $bst_key ) {
+	remove_theme_mod( $bst_key );
+}
 bst_test( ! in_array( 'updated', bst_blog_meta_selected( 'blog' ), true ) && ! in_array( 'updated', bst_blog_meta_selected( 'single' ), true ), 'updated: off by default' );
 set_theme_mod( 'single_meta_updated', true );
 bst_test( in_array( 'updated', bst_blog_meta_selected( 'single' ), true ) && ! in_array( 'updated', bst_blog_meta_selected( 'blog' ), true ), 'updated: independent single setting' );

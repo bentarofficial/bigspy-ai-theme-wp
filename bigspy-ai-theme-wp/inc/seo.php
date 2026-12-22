@@ -312,13 +312,22 @@ function bst_seo_graph() {
 	if ( is_singular( 'post' ) ) {
 		$p      = get_queried_object();
 		$author = (int) $p->post_author;
-		$person = array( '@type' => 'Person', '@id' => $home . '#/person/' . $author, 'name' => get_the_author_meta( 'display_name', $author ), 'url' => get_author_posts_url( $author ) );
-		$bio    = get_the_author_meta( 'description', $author );
+		$custom = bst_author_overrides();
+		$site_url = get_the_author_meta( 'user_url', $author );
+		$person = array(
+			'@type' => 'Person',
+			'@id'   => $home . '#/person/' . ( isset( $custom['name'] ) ? 'custom' : $author ),
+			'name'  => $custom['name'] ?? get_the_author_meta( 'display_name', $author ),
+			'url'   => $custom['url'] ?? ( $custom && $site_url ? $site_url : get_author_posts_url( $author ) ),
+		);
+		$bio = $custom['bio'] ?? get_the_author_meta( 'description', $author );
 		if ( $bio ) {
 			$person['description'] = bst_seo_clip( $bio, 300 );
 		}
-		$site_url = get_the_author_meta( 'user_url', $author );
-		if ( $site_url ) {
+		if ( isset( $custom['avatar_url'] ) ) {
+			$person['image'] = esc_url_raw( $custom['avatar_url'] );
+		}
+		if ( $site_url && ! $custom ) {
 			$person['sameAs'] = array( esc_url_raw( $site_url ) );
 		}
 		$article = array(

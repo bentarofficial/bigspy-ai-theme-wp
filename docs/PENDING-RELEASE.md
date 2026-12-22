@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- JSON-LD bài viết của theme dùng tên, liên kết, tiểu sử và ảnh tác giả tùy chỉnh giống khung tác giả. Khi các trường đều trống, theme giữ dữ liệu hồ sơ WordPress.
+
 - Khi bật ngày cập nhật trên thẻ bài hoặc bài viết, theme hiện ngày sửa nếu đã sang ngày mới theo múi giờ WordPress, kể cả khi chưa đủ 24 giờ.
 
 - Mục lục trong trình soạn thảo nhận cả khối Heading của BIGSPY và hiển thị số thứ tự, nhãn phụ cách tiêu đề như ngoài trang.
