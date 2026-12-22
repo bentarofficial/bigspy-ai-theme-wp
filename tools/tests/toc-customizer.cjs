@@ -63,6 +63,32 @@ const { chromium } = require('../lib/env.cjs').playwright();
 		const previewList = canvas.locator('[data-type="bigspy/toc"] li');
 		await previewList.first().waitFor({ state: 'attached', timeout: 10000 });
 		assert.deepEqual(await previewList.allTextContents(), ['First', 'Last']);
+		const nested = await page.evaluate(async () => {
+			const create = wp.blocks.createBlock;
+			const group = create('core/group', {}, [
+				create('bigspy/toc'),
+				create('bst/title', { number: '01', text: '<strong>Overview</strong>' }),
+				create('bst/heading', { tag: 'h3', kicker: 'Guide', text: 'Setup &amp; use' }),
+				create('bst/heading', { tag: 'h4', text: 'Skipped' })
+			]);
+			wp.data.dispatch('core/block-editor').resetBlocks([group]);
+			const result = await wp.apiFetch({ path: '/wp/v2/pages', method: 'POST',
+				data: { title: 'Nested contents', status: 'publish', content: wp.blocks.serialize([group]) } });
+			return result.link;
+		});
+		const labels = ['01 Overview', 'Guide Setup & use'];
+		await canvas.locator('[data-type="core/group"] [data-type="bigspy/toc"] li').first().waitFor({ state: 'attached' });
+		assert.deepEqual(await previewList.allTextContents(), labels);
+		await page.goto(nested, options);
+		const contents = page.locator('.wp-block-group .bs-toc');
+		assert.deepEqual(await contents.locator('a').allTextContents(), labels);
+		assert.deepEqual(await contents.locator('a').evaluateAll(links =>
+			links.map(a => document.getElementById(a.hash.slice(1))?.tagName)), ['H2', 'H3']);
+		for (const width of [320, 375, 480, 768, 1024, 1280, 1440, 1920]) {
+			await page.setViewportSize({ width, height: 850 });
+			assert.ok(await contents.evaluate(el => parseFloat(getComputedStyle(el).paddingLeft) > 0 &&
+				el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth), 'Nested contents at ' + width);
+		}
 		await page.goto(manual.link, options);
 		assert.equal(await page.locator('.bs-toc').count(), 1);
 		assert.deepEqual(await page.locator('h2#first + .bs-toc a').evaluateAll(links => links.map(a => a.hash)), ['#first', '#last']);

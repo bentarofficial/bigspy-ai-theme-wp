@@ -304,7 +304,9 @@ function bst_toc_apply( $content, $min = 3, &$items = null, $after_intro = false
 				}
 				$seen[ $slug ] = true;
 				$used[ $slug ] = true;
-				$items[]       = array( (int) $m[1], $slug, $text );
+				// Keep existing slugs, but separate visual prefixes in the plain-text label.
+				$label = preg_replace( '~(<span class="bs-(?:title__num|heading__kicker)">[^<]*</span>)~', '$1 ', $m[3] );
+				$items[] = array( (int) $m[1], $slug, trim( wp_strip_all_tags( $label ) ) );
 				return $heading->get_updated_html();
 			},
 			$content

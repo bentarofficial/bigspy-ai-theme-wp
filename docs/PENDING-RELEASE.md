@@ -6,6 +6,8 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
+- Mục lục trong trình soạn thảo nhận cả khối Heading của BIGSPY và hiển thị số thứ tự, nhãn phụ cách tiêu đề như ngoài trang.
+
 - Khối Mục lục cho phép chọn vị trí trong bài viết hoặc trang, tự lấy H2/H3 và thay thế mục lục tự động.
 
 - Mục lục trong bài và ở thanh bên đánh dấu phần đang đọc khi cuộn hoặc nhảy giữa các tiêu đề. Liên kết dài tự xuống dòng.

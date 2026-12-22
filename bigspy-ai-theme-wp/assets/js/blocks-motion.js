@@ -8,9 +8,12 @@
 			var items = [];
 			function collect(block) {
 				var a = block.attributes, level = block.name === 'core/heading' ? a.level : 0;
-				if (block.name === 'bst/title') { level = Number((a.tag || 'h2').slice(1)); }
+				if (block.name === 'bst/title' || block.name === 'bst/heading') { level = Number((a.tag || 'h2').slice(1)); }
 				if (level === 2 || level === 3) {
 					var text = wp.richText.create({ html: String(a.content || a.text || '') }).text.trim();
+					var prefix = block.name === 'bst/title' ? Array.from((a.number || '').trim()).slice(0, 6).join('') :
+						(block.name === 'bst/heading' ? (a.kicker || '').trim() : '');
+					if (text && prefix) { text = prefix + ' ' + text; }
 					if (text) { items.push(el('li', { key: block.clientId, className: 'bs-toc__item bs-toc__item--h' + level }, text)); }
 				}
 				block.innerBlocks.forEach(collect);
