@@ -238,9 +238,9 @@ function bst_post_meta( $parts = array( 'date', 'author', 'comments' ) ) {
 				$out[] = '<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time>';
 				break;
 			case 'updated':
-				$published = get_post_time( 'U', true );
-				$modified  = get_post_modified_time( 'U', true );
-				if ( $published && $modified && $modified - $published >= DAY_IN_SECONDS ) {
+				$published = get_post_datetime();
+				$modified  = get_post_datetime( null, 'modified' );
+				if ( $published && $modified && $modified->format( 'Y-m-d' ) > $published->format( 'Y-m-d' ) ) {
 					$time = '<time datetime="' . esc_attr( get_the_modified_date( DATE_W3C ) ) . '">' . esc_html( get_the_modified_date() ) . '</time>';
 					/* translators: %s: last modification date. */
 					$out[] = '<span class="bs-meta__updated">' . sprintf( esc_html__( 'Updated %s', 'bigspy-ai-theme-wp' ), $time ) . '</span>';
