@@ -222,31 +222,6 @@ function bst_ad_rest_action( WP_REST_Request $request ) {
 	return is_wp_error( $result ) ? $result : rest_ensure_response( bst_ad_public_state( $id ) );
 }
 
-// AI Designer reads the latest reports; any fix still goes through its approval cards.
-add_filter(
-	'bst_aid_tools',
-	function ( $tools ) {
-		$tools['auto_detect_results'] = array(
-			'description' => 'Read the latest Auto detect reports: duplicate focus keywords, H1 tags, unused media, images missing alt text, broken links, security, empty categories and tags. Read-only. Use it to propose fixes.',
-			'parameters'  => array( 'type' => 'object', 'properties' => array( 'check' => array( 'type' => 'string', 'enum' => array_keys( bst_ad_modules() ) ) ), 'required' => array() ),
-			'cap'         => 'manage_options',
-			'callback'    => 'bst_aid_tool_auto_detect_results',
-		);
-		return $tools;
-	}
-);
-
-function bst_aid_tool_auto_detect_results( $a ) {
-	$out = array();
-	foreach ( array_keys( bst_ad_modules() ) as $id ) {
-		if ( empty( $a['check'] ) || $a['check'] === $id ) {
-			$state      = bst_ad_state( $id );
-			$out[ $id ] = array( 'status' => $state['status'], 'finished' => $state['finished'] ? gmdate( 'c', $state['finished'] ) : null, 'items' => array_slice( bst_ad_visible_items( $id ), 0, 100 ) );
-		}
-	}
-	return $out;
-}
-
 add_action(
 	'admin_menu',
 	function () {

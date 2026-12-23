@@ -1,5 +1,6 @@
 # Thay đổi chờ phát hành
 
+- Gỡ AI Designer, Media ATND và cầu nối MCP phụ thuộc, giữ trình sửa block và đọc dữ liệu Site Insights trực tiếp trong quản trị listing. Ẩn danh sách, tab và liên kết tự động Popular/Featured khi trống, giữ các trang có nội dung riêng.
 - Bài viết tránh chèn thêm mục lục khi đã có Easy TOC hoặc khối Rank Math, giữ một danh sách liên quan khi lọc lại và cảnh báo khi Inline Related Posts cùng tham gia.
 
 Theo quy tắc trong [DEV-RULES.md](DEV-RULES.md), đây là ghi chú nội bộ ngắn cho các thay đổi đã triển khai. Nội dung này chưa phải changelog hoặc thông báo tính năng đã phát hành.

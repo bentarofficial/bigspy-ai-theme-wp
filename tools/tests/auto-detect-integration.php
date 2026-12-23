@@ -23,7 +23,7 @@ function bst_body( $code, $body = '' ) {
 }
 try {
 	wp_set_current_user( 1 );
-	$tests = array( 'keywords', 'h1', 'media', 'links', 'security', 'terms', 'designer' );
+	$tests = array( 'keywords', 'h1', 'media', 'links', 'security', 'terms' );
 	foreach ( $tests as $test ) {
 		$fn   = 'bst_t_' . $test;
 		if ( function_exists( $fn ) ) {
@@ -158,36 +158,6 @@ function bst_t_media() {
 	$request->set_param( 'ids', array( $free ) );
 	bst_ad_media_action( $request );
 	bst_test( ! get_post( $free ), 'media: purge deletes a trashed file' );
-	bst_t_atnd();
-}
-
-function bst_t_atnd() {
-	$bare = bst_att( 'bare' );
-	update_post_meta( $bare, '_wp_attachment_image_alt', 'Old' );
-	bst_test( ! isset( bst_ad_modules()['atnd'] ), 'atnd: not an auto detect module' );
-	bst_test( is_wp_error( bst_atnd_generate( $bare, 'sofa', '', 'English', '' ) ), 'atnd: refused without a connection' );
-	bst_test( false !== strpos( bst_atnd_panel( $bare ), 'page=bigspy-ai-designer' ), 'atnd: panel asks to connect' );
-	$atts = array();
-	update_option( 'bst_aid_settings', array_merge( bst_aid_settings(), array( 'connected' => true, 'text_model' => 'test-model' ) ), false );
-	update_option( 'bst_aid_key', bst_aid_encrypt( 'test-key-not-real' ), false );
-	bst_mock(
-		function ( $pre, $args, $url ) use ( &$atts ) {
-			if ( ! empty( $args['body'] ) ) {
-				$atts[] = $args['body'];
-			}
-			return bst_body( 200, wp_json_encode( array( 'choices' => array( array( 'message' => array( 'content' => '```json' . "\n" . '{"alt":"Sofa xanh","title":"Sofa","caption":"Cap","description":"Mo ta"}' . "\n```" ) ) ) ) ) );
-		}
-	);
-	bst_test( false !== strpos( bst_atnd_panel( $bare ), 'bst-atnd-go' ), 'atnd: panel shows Generate when connected' );
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	bst_test( isset( get_attachment_fields_to_edit( get_post( $bare ) )['bst_atnd'] ), 'atnd: panel is in the media details' );
-	bst_test( is_wp_error( bst_atnd_generate( $bare, '', 'desc', 'English', '' ) ) && ! $atts, 'atnd: keyword required, no API call' );
-	$saved = bst_atnd_generate( $bare, 'sofa', 'sofa xanh trong phong khach', 'Japanese', 'not-listed' );
-	bst_test( ! is_wp_error( $saved ) && 'Sofa xanh' === get_post_meta( $bare, '_wp_attachment_image_alt', true ) && 'Mo ta' === get_post_field( 'post_content', $bare ) && 'Cap' === get_post_field( 'post_excerpt', $bare ), 'atnd: all four fields written' );
-	$sent = json_decode( (string) ( $atts[0] ?? '' ), true );
-	bst_test( false !== strpos( (string) ( $atts[0] ?? '' ), 'image_url' ) && false !== strpos( (string) ( $atts[0] ?? '' ), 'Japanese' ) && false !== strpos( (string) ( $atts[0] ?? '' ), 'sofa xanh' ), 'atnd: image, language and description sent' );
-	bst_test( 'test-model' === ( $sent['model'] ?? '' ), 'atnd: unknown model falls back to the default' );
-	bst_test( 'sofa' === get_post_meta( $bare, '_bst_atnd_keyword', true ), 'atnd: keyword remembered' );
 }
 
 function bst_t_links() {
@@ -257,14 +227,6 @@ function bst_t_security() {
 	require_once ABSPATH . 'wp-admin/includes/user.php';
 	wp_delete_user( $rogue );
 	wp_delete_user( $other );
-}
-
-function bst_t_designer() {
-	$tools = bst_aid_tools();
-	bst_test( isset( $tools['auto_detect_results'] ), 'designer: tool registered' );
-	$r = bst_aid_run_tool( 'auto_detect_results', array( 'check' => 'links' ) );
-	bst_test( isset( $r['links']['items'] ) && ! isset( $r['media'] ), 'designer: reads one report ' . substr( wp_json_encode( $r ), 0, 120 ) );
-	bst_test( 1 === bst_aid_tool_policy( 'auto_detect_results', array() )['level'], 'designer: read level, no approval card' );
 }
 
 function bst_t_terms() {

@@ -396,13 +396,12 @@ function bst_render_listing_elements( $a ) {
 			$tax[] = bst_featured_filter();
 		}
 		if ( 'popular' === $type ) {
-			$query = array_merge( $query, array( 'orderby' => 'date', 'order' => 'DESC' ) );
-			$query = function_exists( 'bigspy_popular_query_args' ) ? bigspy_popular_query_args( $query ) : $query;
-			// Ranking source, read by BIGSPY AI List Suite: clicks on this site, the tool website's traffic (Site Insights) or both.
-			$source                         = bst_le_pick( $a, 'popularSource', array( 'site', 'clicks', 'traffic', 'blend' ), 'site' );
-			$query['bigspy_popular_source'] = 'site' === $source ? bst_popular_source_default() : $source;
+			$query = bst_listing_ranked_query( $query, $a['popularSource'] ?? 'site' );
+			if ( ! $query ) {
+				return '';
+			}
 		} else {
-			$query['orderby'] = in_array( $a['orderBy'] ?? 'date', array( 'date', 'title', 'modified', 'comment_count', 'rand' ), true ) ? $a['orderBy'] : 'date';
+			$query['orderby'] = in_array( $a['orderBy'] ?? 'date', array( 'date', 'title', 'modified', 'comment_count', 'rand' ), true ) ? ( $a['orderBy'] ?? 'date' ) : 'date';
 			$query['order']   = 'ASC' === strtoupper( $a['order'] ?? 'DESC' ) ? 'ASC' : 'DESC';
 		}
 		if ( 'related' === $type ) {

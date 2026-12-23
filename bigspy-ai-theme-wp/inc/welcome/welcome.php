@@ -3,7 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function bst_welcome_data( $kind = 'theme' ) {
-	$file = 'designer' === $kind ? BST_DIR . '/ai-designer/welcome/data.php' : __DIR__ . '/data.php';
+	$file = __DIR__ . '/data.php';
 	return is_readable( $file ) ? include $file : array();
 }
 
@@ -18,14 +18,12 @@ function bst_welcome_label( $kind ) {
 
 add_action( 'admin_menu', function () {
 	global $submenu;
-	// About goes first in the theme menu, right after Workspace in AI Designer.
-	foreach ( array( 'bigspy-ai-theme-wp' => array( 'bigspy-about', 0 ), 'bst-ai-designer' => array( 'bst-ai-about', 1 ) ) as $parent => list( $slug, $pos ) ) {
-		foreach ( $submenu[ $parent ] ?? array() as $i => $item ) {
-			if ( $slug === $item[2] ) {
-				unset( $submenu[ $parent ][ $i ] );
-				array_splice( $submenu[ $parent ], $pos, 0, array( $item ) );
-				break;
-			}
+	$parent = 'bigspy-ai-theme-wp';
+	foreach ( $submenu[ $parent ] ?? array() as $i => $item ) {
+		if ( 'bigspy-about' === $item[2] ) {
+			unset( $submenu[ $parent ][ $i ] );
+			array_unshift( $submenu[ $parent ], $item );
+			break;
 		}
 	}
 }, 99 );
@@ -47,7 +45,7 @@ add_action( 'admin_init', function () {
 
 add_action( 'admin_enqueue_scripts', function () {
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( in_array( $page, array( 'bigspy-about', 'bst-ai-about' ), true ) ) {
+	if ( 'bigspy-about' === $page ) {
 		wp_enqueue_style( 'bst-welcome', BST_URI . '/inc/welcome/welcome.css', array( 'dashicons' ), BST_VERSION );
 		wp_enqueue_script( 'bst-welcome', BST_URI . '/inc/welcome/welcome.js', array(), BST_VERSION, true );
 	}
@@ -64,14 +62,8 @@ function bst_welcome_screen( $kind = 'theme' ) {
 		echo '<img src="' . esc_url( BST_URI . '/screenshot.webp' ) . '" alt="' . esc_attr__( 'BIGSPY AI theme preview', 'bigspy-ai-theme-wp' ) . '" width="600" height="450">';
 	}
 	echo '</header>';
-	if ( 'theme' === $kind ) {
-		bst_welcome_checklist();
-		bst_welcome_updates();
-	} else {
-		$s = bst_aid_settings();
-		$balance = get_transient( 'bst_aid_balance' );
-		echo '<section class="bst-welcome__status"><h2>' . esc_html__( 'Your AI workspace', 'bigspy-ai-theme-wp' ) . '</h2><p>' . esc_html( bst_aid_ready() ? __( 'Connected', 'bigspy-ai-theme-wp' ) : __( 'Not connected', 'bigspy-ai-theme-wp' ) ) . ' · ' . esc_html( $s['text_model'] ?: __( 'No model selected', 'bigspy-ai-theme-wp' ) ) . '</p><p>' . esc_html( is_array( $balance ) && isset( $balance['balance'] ) ? sprintf( __( 'Last known balance: $%s. Refresh it in Settings.', 'bigspy-ai-theme-wp' ), number_format_i18n( $balance['balance'], 2 ) ) : __( 'Balance has not been checked. Open Settings to refresh it.', 'bigspy-ai-theme-wp' ) ) . '</p><a class="button button-primary" href="' . esc_url( admin_url( 'admin.php?page=bst-ai-designer' ) ) . '">' . esc_html__( 'Open Workspace', 'bigspy-ai-theme-wp' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=bst-ai-settings' ) ) . '">' . esc_html__( 'Open Settings', 'bigspy-ai-theme-wp' ) . '</a></section>';
-	}
+	bst_welcome_checklist();
+	bst_welcome_updates();
 	echo '<section class="bst-welcome__news"><h2>' . esc_html__( 'What is new', 'bigspy-ai-theme-wp' ) . '</h2><ul>';
 	foreach ( $data['news'] as $news ) { echo '<li>' . esc_html( $news ) . '</li>'; }
 	echo '</ul></section><label class="bst-welcome__search">' . esc_html__( 'Search guides', 'bigspy-ai-theme-wp' ) . '<input type="search" data-bst-welcome-search placeholder="' . esc_attr__( 'Try footer, menu, images, or budget…', 'bigspy-ai-theme-wp' ) . '"></label><p class="bst-welcome__results" aria-live="polite" data-bst-welcome-results data-label="' . esc_attr__( 'Guides found: ', 'bigspy-ai-theme-wp' ) . '"></p><div class="bst-welcome__grid">';
@@ -80,9 +72,6 @@ function bst_welcome_screen( $kind = 'theme' ) {
 		foreach ( $item['steps'] as $step ) { echo '<li>' . esc_html( $step ) . '</li>'; }
 		echo '</ol><h3>' . esc_html__( 'Tips and troubleshooting', 'bigspy-ai-theme-wp' ) . '</h3><p>' . esc_html( $item['tips'] ) . '</p>';
 		if ( $item['screen'] ) { echo '<p><a class="button" href="' . esc_url( admin_url( $item['screen'] ) ) . '">' . esc_html__( 'Open', 'bigspy-ai-theme-wp' ) . '</a></p>'; }
-		foreach ( $item['prompts'] ?? array() as $prompt ) {
-			echo '<blockquote>' . esc_html( $prompt ) . '</blockquote><a class="button" href="' . esc_url( add_query_arg( array( 'bst_prompt' => $prompt, 'bst_mode' => $item['task_mode'] ?? 'design' ), admin_url( 'admin.php?page=bst-ai-designer' ) ) ) . '">' . esc_html__( 'Use this prompt', 'bigspy-ai-theme-wp' ) . '</a>';
-		}
 		echo '</div></details>';
 	}
 	echo '</div><section class="bst-welcome__roadmap"><h2>' . esc_html__( 'Coming soon', 'bigspy-ai-theme-wp' ) . '</h2><p>' . esc_html( $data['roadmap'] ) . '</p></section><section class="bst-welcome__support"><h2>' . esc_html__( 'Support and community', 'bigspy-ai-theme-wp' ) . '</h2>';
@@ -98,7 +87,6 @@ function bst_welcome_screen( $kind = 'theme' ) {
 		$links[] = '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( $label ) . '</a>';
 	}
 	echo '<p>' . implode( ' · ', $links ) . '</p><p><a class="button" href="https://github.com/bentarofficial/bigspy-ai-theme-wp" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Give a star on GitHub', 'bigspy-ai-theme-wp' ) . '</a></p>';
-	if ( 'theme' === $kind && function_exists( 'bst_aid_about_page' ) ) { echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=bst-ai-about' ) ) . '">' . esc_html__( 'Explore BIGSPY AI Designer', 'bigspy-ai-theme-wp' ) . '</a></p>'; }
 	echo '</section></div>';
 }
 

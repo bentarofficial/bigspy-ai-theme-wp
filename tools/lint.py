@@ -40,7 +40,7 @@ def problems():
 	if not node:
 		out.append('node not found: cannot check JS files')
 	else:
-		js = list((THEME / 'assets' / 'js').glob('*.js')) + list((THEME / 'ai-designer' / 'assets').glob('*.js'))
+		js = list((THEME / 'assets' / 'js').glob('*.js'))
 		for f in sorted(js):
 			r = subprocess.run([node, '--check', str(f)], capture_output=True, text=True)
 			if r.returncode:

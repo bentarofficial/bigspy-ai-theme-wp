@@ -2,7 +2,7 @@
 /**
  * Public AI profile: tells any AI tool or coding agent that visits the site how to build pages
  * with this theme. Served as /llms.txt, as JSON at /wp-json/bigspy/v1/ai-profile, and linked
- * from <head>. Same source as AI Designer (ai-designer/knowledge), so both stay in step.
+ * from <head>. Uses the local block guide.
  * Turn off with add_filter( 'bst_ai_profile_enabled', '__return_false' ).
  */
 defined( 'ABSPATH' ) || exit;
@@ -11,9 +11,9 @@ function bst_ai_profile_enabled() {
 	return (bool) apply_filters( 'bst_ai_profile_enabled', true );
 }
 
-/** Block profiles (name => row) from the AI Designer knowledge, limited to registered blocks. */
+/** Block profiles (name => row) from the block guide, limited to registered blocks. */
 function bst_ai_profile_blocks() {
-	$file = BST_DIR . '/ai-designer/knowledge/blocks.php';
+	$file = BST_DIR . '/inc/block-guide/blocks.php';
 	$all  = file_exists( $file ) ? (array) include $file : array();
 	$reg  = WP_Block_Type_Registry::get_instance();
 	$out  = array();
@@ -52,7 +52,7 @@ function bst_ai_profile_rules() {
 }
 
 function bst_ai_profile_data() {
-	$guide = BST_DIR . '/ai-designer/knowledge/theme.md';
+	$guide = BST_DIR . '/inc/block-guide/theme.md';
 	return array(
 		'theme'         => 'BIGSPY AI THEME WP',
 		'version'       => BST_VERSION,

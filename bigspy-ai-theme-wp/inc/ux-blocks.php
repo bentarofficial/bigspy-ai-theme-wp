@@ -1,6 +1,6 @@
 <?php
 /**
- * UX Blocks post type: reusable content for the footer, AI Designer and Flatsome sites.
+ * UX Blocks post type: reusable content for the footer and Flatsome sites.
  * Always loaded; the Flatsome compatibility feature only adds the old shortcodes and styles.
  *
  * @package BigSpyAITheme

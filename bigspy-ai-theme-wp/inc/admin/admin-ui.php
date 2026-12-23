@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** True on a screen the theme adds: its menu pages, AI Designer, and its own post types. */
+/** True on a screen the theme adds: its menu pages and its own post types. */
 function bst_is_theme_admin_screen() {
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen ) {
@@ -16,7 +16,7 @@ function bst_is_theme_admin_screen() {
 	if ( in_array( (string) $screen->post_type, array( 'bst_popup', 'bst_form_entry', 'blocks', 'bst_layout', 'bst_project' ), true ) && 'post' !== $screen->base ) {
 		return true; // List screens; the block editor keeps its own look.
 	}
-	return (bool) preg_match( '/bigspy|bst-ai|bst-popup/', (string) $screen->id );
+	return (bool) preg_match( '/bigspy|bst-popup/', (string) $screen->id );
 }
 
 add_action(

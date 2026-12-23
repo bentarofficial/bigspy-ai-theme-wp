@@ -39,6 +39,10 @@ foreach ( (array) ( $block->parsed_block['innerBlocks'] ?? array() ) as $inner )
 	}
 }
 
+if ( ! $titles && '' === trim( $content ) ) {
+	return;
+}
+
 $nav_pos  = bst_choice( $a['navPosition'] ?? '', array( '', 'top', 'bottom', 'left', 'right' ), '' );
 $mobile   = bst_choice( $a['mobile'] ?? '', array( '', 'scroll', 'accordion', 'dropdown', 'stack' ), '' );
 $trans    = bst_choice( $a['transition'] ?? '', array( '', 'slide', 'zoom', 'none' ), '' );

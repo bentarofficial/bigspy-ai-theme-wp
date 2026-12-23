@@ -471,7 +471,7 @@ function bst_panel_settings_page() {
 	if ( current_user_can( 'manage_options' ) && function_exists( 'bst_feature_on' ) ) {
 		$woo = class_exists( 'WooCommerce' );
 		echo '<h2>' . esc_html__( 'BIGSPY AI List mode', 'bigspy-ai-theme-wp' ) . '</h2>';
-		echo '<p class="description">' . esc_html__( 'Turn WooCommerce products into directory listings with listing blocks, Sponsored slots and directory patterns. AI Designer uses the listing blocks only while this is on.', 'bigspy-ai-theme-wp' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Turn WooCommerce products into directory listings with listing blocks, Sponsored slots and directory patterns.', 'bigspy-ai-theme-wp' ) . '</p>';
 		echo '<table class="form-table" role="presentation"><tbody><tr><th scope="row">' . esc_html__( 'BIGSPY AI List mode', 'bigspy-ai-theme-wp' ) . '</th><td>';
 		echo '<input type="hidden" name="bst_listing_mode_shown" value="1"><label><input type="checkbox" name="bst_listing_mode" value="1"' . checked( bst_feature_on( 'listing' ), true, false ) . '> ' . esc_html__( 'Turn on BIGSPY AI List mode', 'bigspy-ai-theme-wp' ) . '</label>';
 		if ( ! $woo ) {

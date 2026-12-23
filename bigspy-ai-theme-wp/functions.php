@@ -75,7 +75,6 @@ $bst_includes = array(
 	'inc/patterns.php',
 	'inc/pattern-studio.php',
 	'inc/auto-detect.php',
-	'inc/media-atnd.php',
 	'inc/ux-blocks.php',
 	'inc/features.php',
 	'inc/ai-profile.php',
@@ -92,9 +91,4 @@ foreach ( $bst_includes as $bst_file ) {
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once BST_DIR . '/inc/woocommerce.php';
 	require_once BST_DIR . '/inc/shop-archive.php';
-}
-
-// BIGSPY AI Designer: optional, self-contained. Delete the ai-designer folder to remove it.
-if ( file_exists( BST_DIR . '/ai-designer/ai-designer.php' ) ) {
-	require_once BST_DIR . '/ai-designer/ai-designer.php';
 }

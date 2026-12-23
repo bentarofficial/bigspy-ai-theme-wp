@@ -96,7 +96,7 @@ $a = $attributes;
 	print("  3. Add a preview and icon color in assets/js/block-previews.js.")
 	print('  4. Add .%s rules to blocks.css, then run: python tools/split-blocks-css.py' % args.prefix)
 	print('  5. Add strings: python tools/add-strings.py strings.json')
-	print('  6. Add the block to ai-designer/knowledge/theme.md.')
+	print('  6. Add the block to inc/block-guide/theme.md.')
 
 
 if __name__ == '__main__':

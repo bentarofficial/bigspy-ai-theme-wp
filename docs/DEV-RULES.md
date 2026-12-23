@@ -57,7 +57,7 @@ Ma trận là hướng dẫn theo tác động, không phải giới hạn cứn
 
 #### Dùng đúng các script hiện có
 
-- `tools/playground-check.cjs` hiện luôn chạy `tools/tests/designer-integration.php`. `--welcome` **thêm** `welcome-integration.php`, không chạy riêng Giới thiệu. Khi cần fixture này, chạy gộp một lần và ghi đúng phạm vi; không chạy hai lần do tưởng các nhóm độc lập.
+- `tools/playground-check.cjs` chạy `tools/tests/theme-integration.php`. Dùng thêm `--welcome` cho trang Giới thiệu và `--suite` cho WooCommerce và AI List Suite.
 - `--serve` giữ máy chủ Playground cho kiểm tra trình duyệt. Tái sử dụng máy chủ còn hợp lệ trong cùng đợt; kết thúc tiến trình mình tạo khi xong, không đóng tiến trình người khác hoặc giữ nhiều máy chủ dư thừa.
 - `tools/updater-playground-check.cjs` sao chép theme và tạo ZIP fixture cục bộ. Chỉ chạy khi liên quan updater/gói hoặc cần kiểm tra phát hành. Fixture không phải ZIP phân phối, không được upload hay làm tăng phiên bản sản phẩm. Kiểm tra cô lập không chứng minh site thật đã cập nhật.
 - `tools/build-theme.py` và `build.ps1` tạo gói phân phối, không phải lệnh lint/test mặc định: chỉ chạy khi đóng gói đã được duyệt. `build.ps1` còn dọn ZIP phiên bản khác trong `releases`; phải hiểu tác động trước khi chạy.

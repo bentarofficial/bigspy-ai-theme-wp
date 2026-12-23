@@ -21,6 +21,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once BST_DIR . '/inc/listing/collections.php';
 	require_once BST_DIR . '/inc/listing/schema.php';
 	require_once BST_DIR . '/inc/listing/blocks.php';
+	require_once BST_DIR . '/inc/listing/availability.php';
 	require_once BST_DIR . '/inc/listing/templates.php';
 }
 

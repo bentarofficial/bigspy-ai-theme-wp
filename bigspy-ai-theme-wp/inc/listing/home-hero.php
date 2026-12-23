@@ -34,6 +34,11 @@ function bst_legacy_home_destinations() {
 	foreach ( $saved as $item ) {
 		$label = is_array( $item ) ? sanitize_text_field( $item['label'] ?? '' ) : '';
 		$url   = is_array( $item ) ? esc_url( $item['url'] ?? '', array( 'http', 'https' ) ) : '';
+		foreach ( array( 'popular', 'featured' ) as $type ) {
+			if ( untrailingslashit( $url ) === untrailingslashit( home_url( '/' . $type . '/' ) ) && ! bst_listing_available( $type ) ) {
+				continue 2;
+			}
+		}
 		if ( '' !== $label && '' !== $url ) {
 			$html .= '<a class="bigspy-home-hero-destinations__button" href="' . $url . '">' . esc_html( $label ) . '</a>';
 		}

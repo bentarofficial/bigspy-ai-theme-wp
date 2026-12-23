@@ -17,11 +17,9 @@ Theme root: `bigspy-ai-theme-wp/`. Paths below are relative to it unless they st
 - Topic options: `inc/{blog,shop,product,sidebar}-options.php`, `inc/header-*.php`, `inc/footer-design.php`.
 - CSS output: `inc/dynamic-css.php`. Panel JS: `assets/js/customizer-controls.js`, `customizer-preview.js`.
 
-## AI Designer (`ai-designer/`)
-- Entry: `ai-designer.php`; loaded by one line in `functions.php`.
-- `includes/`: `client.php` Kyma API, `prompt.php` system prompt, `tasks.php` task loop and REST, `tools.php` tool registry, `tools-site.php`, `tools-design.php`, `tools-images.php`, `permissions.php` approval cards, `clean.php` output cleaning, `settings.php`, `guidelines.php`, `workspace.php`.
-- UI: `assets/`; knowledge: `knowledge/`; About page: `welcome/`.
-- Form tools (G-59): `includes/tools-form.php` (`form_get`, `form_configure` with dry run, diff, sample quote); policy in `permissions.php`. Test inside WordPress: `tools/tests/form-ai-integration.php` (load after wp-load.php, prints ok/FAIL).
+## Block guide
+- The native WordPress block editor is the editing surface. See `inc/ai-profile.php` and `inc/block-guide/` for the read-only block reference. The bundled AI Designer, its MCP bridge and Media ATND have been removed.
+- Run `node tools/playground-check.cjs --welcome` for WordPress regression checks. Add `--suite` for sibling `plugin-suite` and `env/woocommerce` fixtures.
 
 ## Translations
 - Source: `languages/vi.po` (never read whole). Add with `python tools/add-strings.py strings.json`, where the JSON maps English to Vietnamese. It skips existing strings and compiles.
