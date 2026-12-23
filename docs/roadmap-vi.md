@@ -1,5 +1,14 @@
 # Roadmap BIGSPY AI Theme WP
 
+## 23/12/2026 · Đa dạng thiết kế và tương tác trên toàn theme
+
+**Chờ owner giao việc.** Áp dụng cho tính năng hiện có và các cập nhật sau này, từ chi tiết nhỏ đến toàn bộ mẫu website. Ưu tiên những lựa chọn tạo khác biệt thực tế, có thể chỉnh trực quan và giữ giao diện cũ khi nâng cấp.
+
+- [Kế hoạch DA-00–15, bằng chứng mã nguồn, thứ tự và tiêu chí nghiệm thu](design-audit-vi.md)
+- [Sổ kiểm kê 86 block và liên kết schema](design-blocks-vi.md)
+
+Khi được giao audit, bắt đầu với DA-00. Đối chiếu các mục G cũ trước khi tạo việc mới. Việc triển khai cần yêu cầu riêng của owner.
+
 Quy tắc phát triển, phát hành và ma trận kiểm tra: xem [DEV-RULES.md](DEV-RULES.md).
 
 ## Mã G → trạng thái (11-11-2026)
