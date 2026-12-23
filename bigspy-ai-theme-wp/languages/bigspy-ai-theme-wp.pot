@@ -14567,3 +14567,9 @@ msgstr ""
 msgid "Place a linked list of H2 and H3 headings anywhere in a post or page."
 msgstr ""
 
+msgid "Build your site with one integrated theme: editable blocks, reusable layouts and responsive design controls."
+msgstr ""
+
+msgid "2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin."
+msgstr ""
+

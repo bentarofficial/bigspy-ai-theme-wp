@@ -1,6 +1,6 @@
 # BIGSPY AI Theme WP — Theme guide
 
-[← Overview](../README.md) · [AI Designer](README-AI-DESIGNER.md) · [Updates](README-UPDATES.md)
+[← Overview](../README.md) · [Updates](README-UPDATES.md)
 
 ## Build your first homepage
 
@@ -22,7 +22,6 @@ Which step was missing? [Suggest a documentation fix](https://github.com/bentaro
 
 - WordPress 6.5 or later, PHP 7.4 or later.
 - No plugins required. WooCommerce, Rank Math and Yoast SEO are supported when installed.
-- AI Designer needs a [Kyma API](https://kymaapi.com/?aff=BIGSPY-AI-Connect) key (pay as you go).
 
 ## Features
 
@@ -34,7 +33,6 @@ Which step was missing? [Suggest a documentation fix](https://github.com/bentaro
 - **Speed:** CSS is loaded only for the blocks used on a page, generated CSS is cached, fonts are local.
 - **Motion:** Animated Text, Scroll Story, Stacking Cards, Infinity Flow, Spotlight Panels, Hover Reveal List, Line Draw, Horizontal Scroll, Zoom Hero, Video Hover Cards and Bento Grid blocks; advanced motion on existing blocks; count-up numbers inside any heading or text; site-wide motion intensity and style, optional page transitions and custom cursor. Reduced-motion settings are always respected.
 - **Floating contact buttons** (phone, Zalo, Messenger and others).
-- **BIGSPY AI Designer** (see below).
 - Theme text defaults to English. In **BIGSPY AI Theme → Settings → Theme language**, users can independently choose English, Vietnamese, or **Same as WordPress** for the admin/Customizer and visitor-facing website.
 
 ## Installation
@@ -49,7 +47,7 @@ From 1.73.3, **Dashboard → Updates → Check again** and **BIGSPY AI Theme →
 
 ## Using the theme
 
-Start at **BIGSPY AI Theme → About** for the setup checklist, searchable feature guides, current/latest version and update check. **BIGSPY AI Designer → About** explains the workflow, permissions, costs and undo limits. Sample prompts open a new Workspace task with text filled in; they are never sent automatically. Both About pages appear first in their menus and mark unseen major updates.
+Start at **BIGSPY AI Theme → About** for the setup checklist, searchable feature guides, current/latest version and update check. Open the block guide for block settings and examples.
 
 1. **Set up the brand:** **Appearance → Customize** to set the logo, colors, fonts, buttons and layout.
 2. **Build the header and footer:** in the Customizer, drag elements (logo, menu, search, cart, buttons) into header rows. For a custom footer, design it as a page with blocks and select it as the footer.

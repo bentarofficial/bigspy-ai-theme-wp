@@ -12516,3 +12516,9 @@ msgstr "Đặt mục lục sau đoạn văn mở đầu"
 msgid "Place a linked list of H2 and H3 headings anywhere in a post or page."
 msgstr "Đặt danh sách liên kết đến các tiêu đề H2 và H3 ở bất kỳ vị trí nào trong bài viết hoặc trang."
 
+msgid "Build your site with one integrated theme: editable blocks, reusable layouts and responsive design controls."
+msgstr "Xây dựng website với các khối chỉnh sửa trực quan, bố cục tái sử dụng và tùy chỉnh theo thiết bị."
+
+msgid "2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin."
+msgstr "2.0.0: Sử dụng trình soạn thảo khối của WordPress và hướng dẫn khối. Phiên bản này gỡ AI Designer, Media ATND và cầu nối MCP, đồng thời thêm khối Mục lục, bảng giá đặt chỗ có thể chọn và lối mở Site Insights ngay trong trang quản trị listing."
+

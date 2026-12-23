@@ -3,7 +3,7 @@ Contributors: bentar
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.117.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,13 @@ Multipurpose, fully customizable theme with a drag & drop header builder and a l
 See README.md in the source repository for the full feature list and the site-building workflow.
 
 == Changelog ==
+
+= 2.0.0 =
+* The native WordPress block editor and block guide remain available. This release removes the bundled AI Designer, Media ATND and its MCP bridge.
+* Use the Table of Contents block or automatic contents with active heading tracking. Article author details and updated dates work with the theme schema and display options.
+* The Review Group block supports manual slides and sourced ratings. Countdown has two additional layouts and an option to hide after expiry.
+* Booking forms can use selectable route fare tables. Multi-step validation, mobile purchase and contact controls, and listing schema have been improved.
+* Listing editors can open Site Insights directly. Popular and Featured sections are hidden when they have no entries.
 
 = 1.117.0 =
 * Forms: suggest addresses with Photon, clear stale distance results, explain routing failures and protect address fields used by distance calculations. Add a distance delivery quote preset that reuses configured Photon and OSRM services.

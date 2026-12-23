@@ -1,5 +1,7 @@
 # BIGSPY AI Designer — Guide
 
+> This guide covers the bundled AI Designer through version 1.117.0. Version 2.0.0 uses the native block editor and the theme block guide.
+
 [← Overview](../README.md) · [Theme](README-THEME.md) · [Updates](README-UPDATES.md)
 
 ## BIGSPY AI Designer

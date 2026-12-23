@@ -1,8 +1,16 @@
 # BIGSPY AI Theme WP — Updates
 
-[← Overview](../README.md) · [Theme](README-THEME.md) · [AI Designer](README-AI-DESIGNER.md)
+[← Overview](../README.md) · [Theme](README-THEME.md)
 
 ## Updates
+
+### 2.0.0 — Native block editing and listing improvements
+
+- The native WordPress block editor and block guide remain available. This release removes the bundled AI Designer, Media ATND and its MCP bridge.
+- Use the Table of Contents block or automatic contents with active heading tracking. Article author details and updated dates work with the theme schema and display options.
+- The Review Group block supports manual slides and sourced ratings. Countdown has two additional layouts and an option to hide after expiry.
+- Booking forms can use selectable route fare tables. Multi-step validation, mobile purchase and contact controls, and listing schema have been improved.
+- Listing editors can open Site Insights directly. Popular and Featured sections are hidden when they have no entries.
 
 ### 1.117.0 — Distance forms, responsive design and SEO
 

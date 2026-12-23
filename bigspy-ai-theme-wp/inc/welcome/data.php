@@ -1,10 +1,11 @@
 <?php
-/** Product documentation shared by welcome screens and AI knowledge. */
+/** Product documentation for the theme welcome screen. */
 defined( 'ABSPATH' ) || exit;
 return array('title' => __('BIGSPY AI Theme WP', 'bigspy-ai-theme-wp'),
-'lead' => __('Build your site with one integrated theme: editable blocks, reusable layouts and a built-in AI workspace.', 'bigspy-ai-theme-wp'),
-'news_version' => '1.117.0',
-'news' => array(__("1.117.0 — Forms suggest addresses with Photon, keep distance quotes current and offer a delivery preset using your configured servers. Build responsive layouts with two-color Banner overlays, device-specific Button widths and linked headings and tabs. Refine llms.txt, publisher schema, listing facts and optional last-updated dates in the Customizer.", 'bigspy-ai-theme-wp'),
+'lead' => __('Build your site with one integrated theme: editable blocks, reusable layouts and responsive design controls.', 'bigspy-ai-theme-wp'),
+'news_version' => '2.0.0',
+'news' => array(__('2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin.', 'bigspy-ai-theme-wp'),
+__("1.117.0 — Forms suggest addresses with Photon, keep distance quotes current and offer a delivery preset using your configured servers. Build responsive layouts with two-color Banner overlays, device-specific Button widths and linked headings and tabs. Refine llms.txt, publisher schema, listing facts and optional last-updated dates in the Customizer.", 'bigspy-ai-theme-wp'),
 __('1.116.0 — Create an editable Web design studio draft in BIGSPY AI Studio. On pages with at least two supported sections, unassigned menus link to Services, How it works, FAQ and Contact in page order. Assigned menus take priority.', 'bigspy-ai-theme-wp'),
 __('1.111.0: Add blocks anywhere on the page. Move the mouse over any block in the editor: a blue line with a round + appears on the edge closest to the pointer, with the block name. Side-by-side blocks (columns, cards, buttons) get it on the left or right edge, stacked blocks on the top or bottom edge. Every + in the editor, including the toolbar + and the + inside blocks, now opens the same large block library in the middle of the screen.', 'bigspy-ai-theme-wp'),
 __('1.110.0: Multi-step forms and faster block adding. In the built-in Form block open a field and tick Start a new step here: the form shows one step at a time with a progress bar, Next and Back buttons, and checks required fields before moving on. In the editor, a round + sits on the line between sections, and every + button (in the canvas and in the List View) opens a large block library in the middle of the screen and adds the block exactly there.', 'bigspy-ai-theme-wp'),
