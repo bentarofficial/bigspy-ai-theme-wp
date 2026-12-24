@@ -1975,7 +1975,16 @@
 					el(Select, Object.assign({ label: __('Tablet image display', 'bigspy-ai-theme-wp'), options: { '': __('Use site setting', 'bigspy-ai-theme-wp'), 'default': __('Follow larger screen', 'bigspy-ai-theme-wp'), 'contain': __('Show whole image', 'bigspy-ai-theme-wp'), 'cover': __('Fill frame', 'bigspy-ai-theme-wp'), 'scale-down': __('Only shrink', 'bigspy-ai-theme-wp') } }, bind('imageFitTablet'))),
 					el(Select, Object.assign({ label: __('Mobile image display', 'bigspy-ai-theme-wp'), options: { '': __('Use site setting', 'bigspy-ai-theme-wp'), 'default': __('Follow larger screen', 'bigspy-ai-theme-wp'), 'contain': __('Show whole image', 'bigspy-ai-theme-wp'), 'cover': __('Fill frame', 'bigspy-ai-theme-wp'), 'scale-down': __('Only shrink', 'bigspy-ai-theme-wp') } }, bind('imageFitMobile'))),
 					sliderChoice(props, __('Image hover', 'bigspy-ai-theme-wp'), 'imageHover', [['zoom', __('Zoom', 'bigspy-ai-theme-wp')], ['lift', __('Lift card', 'bigspy-ai-theme-wp')], ['grayscale', __('Gray → color', 'bigspy-ai-theme-wp')], ['none', __('None', 'bigspy-ai-theme-wp')]]),
-					sliderChoice(props, __('Text align', 'bigspy-ai-theme-wp'), 'align', [['left', __('Left', 'bigspy-ai-theme-wp')], ['center', __('Center', 'bigspy-ai-theme-wp')]]),
+					el(Select, {
+						label: __('Text align', 'bigspy-ai-theme-wp'),
+						options: { left: __('Left', 'bigspy-ai-theme-wp'), center: __('Center', 'bigspy-ai-theme-wp'), right: __('Right', 'bigspy-ai-theme-wp') },
+						value: a.cardTextAlign || (['center', 'right'].includes(a.align) ? a.align : 'left'),
+						onChange: function (value) {
+							var change = { cardTextAlign: value };
+							if (['left', 'center', 'right'].includes(a.align)) change.align = undefined;
+							props.setAttributes(change);
+						}
+					}),
 					el(Toggle, Object.assign({ label: __('Date badge on the image', 'bigspy-ai-theme-wp') }, bind('dateBadge', true))),
 					el(Toggle, Object.assign({ label: __('Category badge on the image', 'bigspy-ai-theme-wp') }, bind('catBadge', true)))
 				),

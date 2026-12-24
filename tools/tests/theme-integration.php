@@ -53,6 +53,15 @@ bst_test( str_contains( render_block( $block ), 'cover-720x480.jpg' ), 'Posts in
 $block['attrs'] = array( 'imageFit' => 'contain', 'imagePosition' => 'left top', 'imageRatio' => '191-100', 'imageFitMobile' => 'scale-down' );
 $markup = render_block( $block );
 bst_test( str_contains( $markup, 'cover-768x403.jpg' ) && str_contains( $markup, 'bs-ratio--191-100' ) && str_contains( $markup, '--bs-image-position:left top' ) && str_contains( $markup, '--bs-fit-mobile:scale-down' ), 'Posts overrides site image display' );
+$block['attrs'] = array();
+bst_test( ! str_contains( render_block( $block ), 'alignleft' ), 'Posts default has no media float' );
+$block['attrs'] = array( 'align' => 'center' );
+bst_test( str_contains( render_block( $block ), 'bs-posts--center' ), 'Posts preserves legacy centered text' );
+foreach ( array( 'wide', 'full' ) as $width ) {
+	$block['attrs'] = array( 'align' => $width, 'cardTextAlign' => 'right' );
+	$html = render_block( $block );
+	bst_test( str_contains( $html, 'align' . $width ) && str_contains( $html, 'bs-posts--right' ), 'Independent Posts text and layout ' . $width );
+}
 remove_theme_mod( 'blog_image_fit' );
 wp_delete_post( $article, true );
 wp_delete_attachment( $attachment, true );

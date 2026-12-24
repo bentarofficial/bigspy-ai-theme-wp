@@ -90,8 +90,10 @@ if ( 'slider' === $layout ) {
 }
 ?>
 <?php
+// Older Posts blocks stored text alignment in WordPress's layout attribute.
+$text_align = bst_choice( ! empty( $a['cardTextAlign'] ) ? $a['cardTextAlign'] : ( $a['align'] ?? '' ), array( 'left', 'center', 'right' ), 'left' );
 $wrap_class = 'bs-posts-block bs-posts-hover--' . bst_choice( $a['imageHover'] ?? 'zoom', array( 'zoom', 'none', 'grayscale', 'lift' ), 'zoom' )
-	. ( 'center' === ( $a['align'] ?? '' ) ? ' bs-posts--center' : '' ) . ( ! empty( $a['titleLines'] ) ? ' bs-posts--clamp' : '' );
+	. ' bs-posts--' . $text_align . ( ! empty( $a['titleLines'] ) ? ' bs-posts--clamp' : '' );
 $wrap_vars  = bst_style_vars(
 	array(
 		'--bs-post-title'   => ! empty( $a['titleSize'] ) ? bst_block_num( $a, 'titleSize', 20, 12, 48 ) . 'px' : '',

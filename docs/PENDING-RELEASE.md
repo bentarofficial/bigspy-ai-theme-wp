@@ -6,7 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
-Không có thay đổi đang chờ.
+- Blog Posts tách căn chữ khỏi chiều rộng khối, bỏ lề nổi ngoài ý muốn của cấu hình cũ. Playground 24/24, Chrome mô phỏng HTML Blog từ 320 đến 1440 px. Khi phát hành ghi rõ không cần lưu lại trang. Theo dõi DA-00: Nav Menu, Payment Icons và Social cũng mặc định align left cùng hỗ trợ wide/full, cần kiểm tra hiển thị riêng.
 
 ## Lịch sử phát hành
 

@@ -137,8 +137,11 @@
 			"default": "zoom"
 		},
 		"align": {
+			"type": "string"
+		},
+		"cardTextAlign": {
 			"type": "string",
-			"default": "left"
+			"default": ""
 		},
 		"gap": {
 			"type": "number",

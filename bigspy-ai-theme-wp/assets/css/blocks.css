@@ -2971,6 +2971,11 @@ p.bs-price {
 .bs-posts-block .bs-card--plain, .bs-posts-block .bs-card--minimal { background: var(--bs-post-bg, transparent); }
 .bs-posts-block[style*="--bs-post-title"] .bs-card__title { font-size: var(--bs-post-title); }
 .bs-posts--clamp .bs-card__title a { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--bs-post-lines, 2); }
+/* Old Posts markup can carry WordPress media floats on the whole grid. */
+.bs-posts-block:is(.alignleft, .alignright) { float: none; margin-inline: 0; }
+.bs-posts--left .bs-card__body { text-align: left; }
+.bs-posts--right .bs-card__body { align-items: flex-end; text-align: right; }
+.bs-posts--right .bs-meta { justify-content: flex-end; }
 .bs-posts--center .bs-card__body { align-items: center; text-align: center; }
 .bs-posts--center .bs-meta { justify-content: center; }
 .bs-posts-block .bs-meta__cat, .bs-posts-block .bs-card__more { color: var(--bs-post-accent, var(--bs-primary)); }
