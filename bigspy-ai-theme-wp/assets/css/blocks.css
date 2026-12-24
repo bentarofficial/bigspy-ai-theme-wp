@@ -1485,7 +1485,26 @@ p.bs-price {
 }
 
 .bs-card:hover .bs-card__media img {
-	transform: scale(1.05);
+	transform: var(--bs-zoom-desktop, scale(1.05));
+}
+
+/* Keep text and logos visible in uncropped post images, including on hover. */
+.bs-card__media.bs-ratio--191-100 { aspect-ratio: 191 / 100; }
+.bs-card__media.bs-ratio--21-9 { aspect-ratio: 21 / 9; }
+.bs-card__media.bs-ratio--9-16 { aspect-ratio: 9 / 16; }
+.bs-card__media.bs-ratio--3-4 { aspect-ratio: 3 / 4; }
+.bs-card__media.bs-ratio img {
+	display: block;
+	object-fit: var(--bs-fit, cover);
+	object-position: var(--bs-image-position, center);
+}
+@media (max-width: 1024px) {
+	.bs-card__media.bs-ratio img { object-fit: var(--bs-fit-tablet, cover); }
+	.bs-card:hover .bs-card__media img { transform: var(--bs-zoom-tablet, scale(1.05)); }
+}
+@media (max-width: 767px) {
+	.bs-card__media.bs-ratio img { object-fit: var(--bs-fit-mobile, cover); }
+	.bs-card:hover .bs-card__media img { transform: var(--bs-zoom-mobile, scale(1.05)); }
 }
 
 .bs-card__body {

@@ -14573,3 +14573,45 @@ msgstr ""
 msgid "2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin."
 msgstr ""
 
+msgid "Image display"
+msgstr ""
+
+msgid "Show whole image"
+msgstr ""
+
+msgid "Fill frame"
+msgstr ""
+
+msgid "Only shrink"
+msgstr ""
+
+msgid "Legacy crop (720 × 480)"
+msgstr ""
+
+msgid "Top center"
+msgstr ""
+
+msgid "Center left"
+msgstr ""
+
+msgid "Center right"
+msgstr ""
+
+msgid "Bottom center"
+msgstr ""
+
+msgid "Tablet image display"
+msgstr ""
+
+msgid "Mobile image display"
+msgstr ""
+
+msgid "Follow larger screen"
+msgstr ""
+
+msgid "Use site setting"
+msgstr ""
+
+msgid "2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing."
+msgstr ""
+

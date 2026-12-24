@@ -44,6 +44,22 @@
 			"type": "string",
 			"default": ""
 		},
+		"imageFit": {
+			"type": "string",
+			"default": ""
+		},
+		"imagePosition": {
+			"type": "string",
+			"default": ""
+		},
+		"imageFitTablet": {
+			"type": "string",
+			"default": ""
+		},
+		"imageFitMobile": {
+			"type": "string",
+			"default": ""
+		},
 		"imageRatio": {
 			"type": "string",
 			"default": "16-9"

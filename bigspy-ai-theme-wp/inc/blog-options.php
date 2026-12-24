@@ -26,6 +26,10 @@ add_filter(
 			$d,
 			array(
 				'blog_text_align'       => 'left',
+				'blog_image_fit' => 'contain',
+				'blog_image_position' => 'center',
+				'blog_image_fit_tablet' => 'default',
+				'blog_image_fit_mobile' => 'default',
 				'blog_hover'            => 'zoom',
 				'blog_gap'              => 0,
 				'blog_radius'           => -1,
@@ -75,6 +79,10 @@ add_filter(
 
 		$f[] = array( 'id' => 'bst_g_blog_look', 'section' => $a, 'type' => 'heading', 'label' => __( 'Card details', 'bigspy-ai-theme-wp' ) );
 		$f[] = array( 'id' => 'blog_text_align', 'section' => $a, 'type' => 'select', 'label' => __( 'Text alignment', 'bigspy-ai-theme-wp' ), 'choices' => array( 'left' => __( 'Left', 'bigspy-ai-theme-wp' ), 'center' => __( 'Center', 'bigspy-ai-theme-wp' ) ) );
+		$f[] = array( 'id' => 'blog_image_fit', 'section' => $a, 'type' => 'select', 'label' => __('Image display', 'bigspy-ai-theme-wp'), 'choices' => array( 'contain' => __('Show whole image', 'bigspy-ai-theme-wp'), 'cover' => __('Fill frame', 'bigspy-ai-theme-wp'), 'scale-down' => __('Only shrink', 'bigspy-ai-theme-wp'), 'legacy' => __('Legacy crop (720 × 480)', 'bigspy-ai-theme-wp') ) );
+		$f[] = array( 'id' => 'blog_image_position', 'section' => $a, 'type' => 'select', 'label' => __('Image position', 'bigspy-ai-theme-wp'), 'choices' => array( 'left top' => __('Top left', 'bigspy-ai-theme-wp'), 'center top' => __('Top center', 'bigspy-ai-theme-wp'), 'right top' => __('Top right', 'bigspy-ai-theme-wp'), 'left center' => __('Center left', 'bigspy-ai-theme-wp'), 'center' => __('Center', 'bigspy-ai-theme-wp'), 'right center' => __('Center right', 'bigspy-ai-theme-wp'), 'left bottom' => __('Bottom left', 'bigspy-ai-theme-wp'), 'center bottom' => __('Bottom center', 'bigspy-ai-theme-wp'), 'right bottom' => __('Bottom right', 'bigspy-ai-theme-wp') ) );
+		$f[] = array( 'id' => 'blog_image_fit_tablet', 'section' => $a, 'type' => 'select', 'label' => __('Tablet image display', 'bigspy-ai-theme-wp'), 'choices' => array( 'default' => __('Follow larger screen', 'bigspy-ai-theme-wp'), 'contain' => __('Show whole image', 'bigspy-ai-theme-wp'), 'cover' => __('Fill frame', 'bigspy-ai-theme-wp'), 'scale-down' => __('Only shrink', 'bigspy-ai-theme-wp') ) );
+		$f[] = array( 'id' => 'blog_image_fit_mobile', 'section' => $a, 'type' => 'select', 'label' => __('Mobile image display', 'bigspy-ai-theme-wp'), 'choices' => array( 'default' => __('Follow larger screen', 'bigspy-ai-theme-wp'), 'contain' => __('Show whole image', 'bigspy-ai-theme-wp'), 'cover' => __('Fill frame', 'bigspy-ai-theme-wp'), 'scale-down' => __('Only shrink', 'bigspy-ai-theme-wp') ) );
 		$f[] = array( 'id' => 'blog_hover', 'section' => $a, 'type' => 'select', 'label' => __( 'Hover effect', 'bigspy-ai-theme-wp' ), 'choices' => array( 'zoom' => __( 'Zoom image', 'bigspy-ai-theme-wp' ), 'lift' => __( 'Lift card', 'bigspy-ai-theme-wp' ), 'grayscale' => __( 'Grayscale to color', 'bigspy-ai-theme-wp' ), 'none' => __( 'None', 'bigspy-ai-theme-wp' ) ) );
 		$f[] = array( 'id' => 'blog_gap', 'section' => $a, 'type' => 'number', 'label' => __( 'Space between posts (px, 0 = default)', 'bigspy-ai-theme-wp' ), 'input_attrs' => array( 'min' => 0, 'max' => 80 ) );
 		$f[] = array( 'id' => 'blog_radius', 'section' => $a, 'type' => 'number', 'label' => __( 'Card corner radius (px, -1 = default)', 'bigspy-ai-theme-wp' ), 'input_attrs' => array( 'min' => -1, 'max' => 40 ) );

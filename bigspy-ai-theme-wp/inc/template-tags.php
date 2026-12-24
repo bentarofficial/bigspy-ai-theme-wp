@@ -284,6 +284,10 @@ function bst_post_card( $args = array() ) {
 		array(
 			'style'   => bst_mod( 'blog_card_style' ),
 			'ratio'   => bst_mod( 'blog_image_ratio' ),
+			'blog_image_fit' => bst_mod( 'blog_image_fit' ),
+			'blog_image_position' => bst_mod( 'blog_image_position' ),
+			'blog_image_fit_tablet' => bst_mod( 'blog_image_fit_tablet' ),
+			'blog_image_fit_mobile' => bst_mod( 'blog_image_fit_mobile' ),
 			'meta'    => bst_mod( 'blog_show_meta' ),
 			'excerpt' => bst_mod( 'blog_show_excerpt' ),
 			'more'    => bst_mod( 'blog_read_more' ),
@@ -305,8 +309,23 @@ function bst_post_card( $args = array() ) {
 	<?php do_action( 'bst_before_post_card', $args ); ?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'bs-card bs-card--' . sanitize_html_class( $args['style'] ) ); ?>>
 		<?php if ( $args['image'] && has_post_thumbnail() ) : ?>
-			<a class="bs-card__media bs-ratio bs-ratio--<?php echo esc_attr( $args['ratio'] ); ?>" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-				<?php the_post_thumbnail( 'bst-card', array( 'alt' => '' ) ); ?>
+			<?php
+			// Start with an uncropped source. CSS cannot restore pixels lost in bst-card.
+			$fits     = array( 'contain', 'cover', 'scale-down' );
+			$fit      = bst_choice( $args['blog_image_fit'], array_merge( $fits, array( 'legacy' ) ), 'contain' );
+			$legacy   = 'legacy' === $fit;
+			$desktop  = $legacy ? 'cover' : $fit;
+			$tablet   = bst_choice( $args['blog_image_fit_tablet'], $fits, $desktop );
+			$mobile   = bst_choice( $args['blog_image_fit_mobile'], $fits, $tablet );
+			$position = bst_choice( $args['blog_image_position'], array( 'left top', 'center top', 'right top', 'left center', 'center', 'right center', 'left bottom', 'center bottom', 'right bottom' ), 'center' );
+			$vars     = "--bs-fit:{$desktop};--bs-fit-tablet:{$tablet};--bs-fit-mobile:{$mobile};--bs-image-position:{$position}";
+			foreach ( array( 'desktop' => $desktop, 'tablet' => $tablet, 'mobile' => $mobile ) as $device => $mode ) {
+				$vars .= ';--bs-zoom-' . $device . ':' . ( 'cover' === $mode ? 'scale(1.05)' : 'none' );
+			}
+			$size     = $legacy ? 'bst-card' : 'medium_large';
+			?>
+			<a style="<?php echo esc_attr( $vars ); ?>" class="bs-card__media bs-ratio bs-ratio--<?php echo esc_attr( $args['ratio'] ); ?>" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+				<?php the_post_thumbnail( $size, array( 'alt' => '' ) ); ?>
 				<?php if ( $args['date_badge'] ) : ?>
 					<span class="bs-card__date-badge"><b><?php echo esc_html( get_the_date( 'd' ) ); ?></b><?php echo esc_html( get_the_date( 'M' ) ); ?></span>
 				<?php endif; ?>

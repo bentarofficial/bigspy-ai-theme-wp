@@ -12522,3 +12522,48 @@ msgstr "Xây dựng website với các khối chỉnh sửa trực quan, bố c�
 msgid "2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin."
 msgstr "2.0.0: Sử dụng trình soạn thảo khối của WordPress và hướng dẫn khối. Phiên bản này gỡ AI Designer, Media ATND và cầu nối MCP, đồng thời thêm khối Mục lục, bảng giá đặt chỗ có thể chọn và lối mở Site Insights ngay trong trang quản trị listing."
 
+msgid "Image display"
+msgstr "Cách hiển thị ảnh"
+
+msgid "Show whole image"
+msgstr "Hiện toàn bộ ảnh"
+
+msgid "Fill frame"
+msgstr "Lấp đầy khung"
+
+msgid "Only shrink"
+msgstr "Chỉ thu nhỏ"
+
+msgid "Legacy crop (720 × 480)"
+msgstr "Cắt theo kiểu cũ (720 × 480)"
+
+msgid "Image position"
+msgstr "Vị trí ảnh"
+
+msgid "Top center"
+msgstr "Trên giữa"
+
+msgid "Center left"
+msgstr "Giữa trái"
+
+msgid "Center right"
+msgstr "Giữa phải"
+
+msgid "Bottom center"
+msgstr "Dưới giữa"
+
+msgid "Tablet image display"
+msgstr "Hiển thị ảnh trên máy tính bảng"
+
+msgid "Mobile image display"
+msgstr "Hiển thị ảnh trên điện thoại"
+
+msgid "Follow larger screen"
+msgstr "Theo màn hình lớn hơn"
+
+msgid "Use site setting"
+msgstr "Theo thiết lập website"
+
+msgid "2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing."
+msgstr "2.1.0: Thẻ bài viết mặc định hiển thị toàn bộ ảnh đại diện. Chọn cách hiển thị, vị trí và chế độ di động trong kho lưu trữ blog hoặc khối bài viết. Chọn kiểu cắt cũ để khôi phục khung hình trước đây."
+

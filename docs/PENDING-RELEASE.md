@@ -10,6 +10,10 @@ Không có thay đổi đang chờ.
 
 ## Lịch sử phát hành
 
+### [2.1.0](https://github.com/bentarofficial/bigspy-ai-theme-wp/releases/tag/v2.1.0)
+
+Thẻ blog mặc định giữ trọn ảnh, hỗ trợ vị trí, tỷ lệ, kiểu cắt cũ và tùy chỉnh theo thiết bị trong Customizer và Posts. WordPress Playground 20/20, Chrome kiểm tra CSS ở 1440, 900 và 390 px. Chưa triển khai trên site thật.
+
 ### [2.0.0](https://github.com/bentarofficial/bigspy-ai-theme-wp/releases/tag/v2.0.0)
 
 Đã phát hành từ commit c83513f. GitHub Latest, ZIP và SHA-256 đã được xác minh. WordPress Playground đạt 25 kiểm tra tích hợp với WooCommerce và List Suite, cùng 17 kiểm tra updater theme với gói thử cục bộ.

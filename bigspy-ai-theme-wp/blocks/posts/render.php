@@ -47,7 +47,11 @@ if ( ! $query->have_posts() ) {
 }
 
 $card_args = array(
-	'ratio'   => bst_choice( $a['imageRatio'] ?? '16-9', array( '16-9', '4-3', '3-2', '1-1', 'auto' ), '16-9' ),
+	'blog_image_fit' => ! empty( $a['imageFit'] ) ? $a['imageFit'] : bst_mod( 'blog_image_fit' ),
+	'blog_image_position' => ! empty( $a['imagePosition'] ) ? $a['imagePosition'] : bst_mod( 'blog_image_position' ),
+	'blog_image_fit_tablet' => ! empty( $a['imageFitTablet'] ) ? $a['imageFitTablet'] : bst_mod( 'blog_image_fit_tablet' ),
+	'blog_image_fit_mobile' => ! empty( $a['imageFitMobile'] ) ? $a['imageFitMobile'] : bst_mod( 'blog_image_fit_mobile' ),
+	'ratio'   => bst_choice( $a['imageRatio'] ?? '16-9', array( '191-100', '21-9', '9-16', '3-4', '16-9', '4-3', '3-2', '1-1', 'auto' ), '16-9' ),
 	'meta'    => ! empty( $a['showMeta'] ),
 	'show'    => ! empty( $a['showMeta'] ) ? array_keys( array_filter( array( 'category' => ( $a['showCategory'] ?? true ) && empty( $a['catBadge'] ), 'date' => ( $a['showDate'] ?? true ) && empty( $a['dateBadge'] ), 'author' => ! empty( $a['showAuthor'] ), 'readtime' => ! empty( $a['showReadTime'] ) ) ) ) : array(),
 	'date_badge'  => ! empty( $a['dateBadge'] ),

@@ -4,6 +4,11 @@
 
 ## Updates
 
+### 2.1.0 — Full images on blog cards
+
+- Blog, category, related posts and Blog Posts cards now use an uncropped responsive source by default. Contain and scale-down keep text visible on hover. Existing 16:9 frames may show space around the image. Choose Original for the natural aspect ratio.
+- In Blog archive or Blog Posts, choose the fit on desktop, tablet and phone, nine positions and four extra ratios. Legacy crop uses the old 720 × 480 thumbnail. Device settings change fit within the selected source.
+
 ### 2.0.0 — Native block editing and listing improvements
 
 - The native WordPress block editor and block guide remain available. This release removes the bundled AI Designer, Media ATND and its MCP bridge.
