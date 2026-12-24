@@ -17,6 +17,16 @@ add_filter(
 			'intro'  => __( 'Searches content, blocks, shortcodes, featured images, galleries, widgets, theme settings, plugin settings and all metadata, in every image size and WebP copy. Files hard-coded in templates may still be listed, so check the thumbnails before deleting.', 'bigspy-ai-theme-wp' ),
 			'step'   => 'bst_ad_media_step',
 			'action' => 'bst_ad_media_action',
+			'i18n'   => array(
+				'libraryUrl' => admin_url( 'upload.php?mode=grid' ),
+				'unusedUrl'  => admin_url( 'upload.php?mode=list&bst_usage=unused' ),
+				'library'    => __( 'View in Media Library', 'bigspy-ai-theme-wp' ),
+				'unused'     => __( 'View unused media', 'bigspy-ai-theme-wp' ),
+				'usedLabel'  => __( 'In use', 'bigspy-ai-theme-wp' ),
+				'unusedLabel' => __( 'Unused', 'bigspy-ai-theme-wp' ),
+				'unknownLabel' => __( 'Not classified', 'bigspy-ai-theme-wp' ),
+				'snapshot'   => __( 'Results reflect the last scan. Scan again after changing content or settings. Unused files are checked again before moving to trash.', 'bigspy-ai-theme-wp' ),
+			),
 		);
 		return $modules;
 	}
@@ -265,7 +275,23 @@ function bst_ad_media_trashed() {
 add_filter(
 	'bst_ad_public_extra',
 	function ( $extra, $id ) {
-		return 'media' === $id ? array( 'trashed' => bst_ad_media_trashed() ) : $extra;
+		if ( 'media' !== $id ) {
+			return $extra;
+		}
+		global $wpdb;
+		$extra['trashed'] = bst_ad_media_trashed();
+		$state = bst_ad_state( $id );
+		if ( 'running' !== $state['status'] ) {
+			// Count the library rather than the scan list, which excludes ignored items.
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT COALESCE(status.usage_status, '') AS usage_status, COUNT(*) AS quantity FROM {$wpdb->posts} p LEFT JOIN (SELECT post_id, MAX(meta_value) AS usage_status FROM {$wpdb->postmeta} WHERE meta_key = %s GROUP BY post_id) status ON status.post_id = p.ID WHERE p.post_type = 'attachment' AND p.post_status <> 'trash' GROUP BY status.usage_status", BST_AD_MEDIA_META ) );
+			$counts = array( 'used' => 0, 'unused' => 0, 'unknown' => 0 );
+			foreach ( $rows as $row ) {
+				$key = in_array( $row->usage_status, array( 'used', 'unused' ), true ) ? $row->usage_status : 'unknown';
+				$counts[ $key ] += (int) $row->quantity;
+			}
+			$extra['usage'] = $counts;
+		}
+		return $extra;
 	},
 	10,
 	2

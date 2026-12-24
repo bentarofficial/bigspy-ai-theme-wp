@@ -88,6 +88,18 @@
 		if (!running && s.finished && !s.items.length) { box.list.appendChild(node('li', { textContent: t.clean })); }
 		box.bulk.textContent = '';
 		var extra = s.extra || {};
+		box.library.textContent = '';
+		if (id === 'media') {
+			box.library.appendChild(node('a', { className: 'button', href: mt.libraryUrl, textContent: mt.library }));
+			box.library.appendChild(node('a', { className: 'button', style: 'margin-inline-start:6px', href: mt.unusedUrl, textContent: mt.unused }));
+			if (extra.usage) {
+				var counts = extra.usage;
+				box.library.appendChild(node('p', { textContent: [mt.usedLabel + ' ' + counts.used, mt.unusedLabel + ' ' + counts.unused, mt.unknownLabel + ' ' + counts.unknown].join(' · ') }));
+			}
+			if (!running && s.finished) {
+				box.library.appendChild(node('p', { className: 'description', textContent: mt.snapshot }));
+			}
+		}
 		if (s.items.some(function (i) { return i.select; })) {
 			box.bulk.appendChild(selectAll(box.list));
 			box.bulk.appendChild(node('button', { type: 'button', className: 'button', style: 'margin-left:6px', textContent: mt.deleteBtn, onclick: function () {
@@ -129,6 +141,7 @@
 			var m = cfg.modules[id], box = {
 				status: node('span', { style: 'margin-left:10px' }),
 				note: node('p', { className: 'description' }),
+				library: node('div', {}),
 				list: node('ul', {}),
 				bulk: node('p', {}),
 				trash: node('div', {})
@@ -137,7 +150,7 @@
 				api(id + '/start', {}).then(function (s) { render(id, s); }).catch(fail);
 			} });
 			panels[id] = box;
-			root.appendChild(node('div', { className: 'card', style: 'max-width:none' }, [node('h2', { textContent: m.label }), node('p', { textContent: m.intro }), box.button, box.status, box.note, box.list, box.bulk, box.trash]));
+			root.appendChild(node('div', { className: 'card', style: 'max-width:none' }, [node('h2', { textContent: m.label }), node('p', { textContent: m.intro }), box.button, box.status, box.note, box.library, box.list, box.bulk, box.trash]));
 			render(id, state.modules[id]);
 		});
 	}).catch(fail);

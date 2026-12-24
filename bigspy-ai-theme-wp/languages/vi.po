@@ -12567,3 +12567,18 @@ msgstr "Theo thiết lập website"
 msgid "2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing."
 msgstr "2.1.0: Thẻ bài viết mặc định hiển thị toàn bộ ảnh đại diện. Chọn cách hiển thị, vị trí và chế độ di động trong kho lưu trữ blog hoặc khối bài viết. Chọn kiểu cắt cũ để khôi phục khung hình trước đây."
 
+msgid "View in Media Library"
+msgstr "Mở Thư viện Media"
+
+msgid "View unused media"
+msgstr "Xem tệp chưa dùng"
+
+msgid "Not classified"
+msgstr "Chưa phân loại"
+
+msgid "Results reflect the last scan. Scan again after changing content or settings. Unused files are checked again before moving to trash."
+msgstr "Kết quả phản ánh lần quét gần nhất. Hãy quét lại sau khi đổi nội dung hoặc thiết lập. Công cụ kiểm tra lại trước khi chuyển tệp vào thùng rác."
+
+msgid "2.1.1: Open the Media Library from Unused media, review usage totals, and see a balanced Blog Posts layout on mobile."
+msgstr "2.1.1: Mở Thư viện Media từ công cụ tệp chưa dùng, xem thống kê sử dụng và hiển thị Blog cân đối trên điện thoại."
+

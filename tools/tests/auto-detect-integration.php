@@ -146,6 +146,8 @@ function bst_t_media() {
 	bst_test( 'trash' === get_post_status( $old ), 'media: unused file trashed' );
 	$extra = bst_ad_public_state( 'media' )['extra']['trashed'];
 	bst_test( in_array( $old, wp_list_pluck( $extra, 'id' ) ), 'media: trash is listed' );
+	$usage = bst_ad_public_state( 'media' )['extra']['usage'];
+	bst_test( $usage['used'] > 0 && $usage['unused'] > 0 && $usage['unknown'] > 0, 'media: library totals include all three usage statuses' );
 	$request->set_param( 'op', 'purge' );
 	$request->set_param( 'ids', array( $tag ) );
 	bst_ad_media_action( $request );

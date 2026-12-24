@@ -4,6 +4,11 @@
 
 ## Updates
 
+### 2.1.1 — Media review and Blog alignment
+
+- Unused media links to the library and the filtered list, with usage counts and the last scan time.
+- Blog Posts separates text alignment from block width and fixes uneven margins.
+
 ### 2.1.0 — Full images on blog cards
 
 - Blog, category, related posts and Blog Posts cards now use an uncropped responsive source by default. Contain and scale-down keep text visible on hover. Existing 16:9 frames may show space around the image. Choose Original for the natural aspect ratio.

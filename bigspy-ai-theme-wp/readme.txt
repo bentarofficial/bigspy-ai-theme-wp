@@ -3,7 +3,7 @@ Contributors: bentar
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,9 @@ Multipurpose, fully customizable theme with a drag & drop header builder and a l
 See README.md in the source repository for the full feature list and the site-building workflow.
 
 == Changelog ==
+
+= 2.1.1 =
+* Open the Media Library from Unused media, review usage totals, and see a balanced Blog Posts layout on mobile.
 
 = 2.1.0 =
 * Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing.

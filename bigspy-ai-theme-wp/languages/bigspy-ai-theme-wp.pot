@@ -14615,3 +14615,18 @@ msgstr ""
 msgid "2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing."
 msgstr ""
 
+msgid "View in Media Library"
+msgstr ""
+
+msgid "View unused media"
+msgstr ""
+
+msgid "Not classified"
+msgstr ""
+
+msgid "Results reflect the last scan. Scan again after changing content or settings. Unused files are checked again before moving to trash."
+msgstr ""
+
+msgid "2.1.1: Open the Media Library from Unused media, review usage totals, and see a balanced Blog Posts layout on mobile."
+msgstr ""
+

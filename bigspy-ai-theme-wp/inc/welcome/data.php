@@ -3,8 +3,9 @@
 defined( 'ABSPATH' ) || exit;
 return array('title' => __('BIGSPY AI Theme WP', 'bigspy-ai-theme-wp'),
 'lead' => __('Build your site with one integrated theme: editable blocks, reusable layouts and responsive design controls.', 'bigspy-ai-theme-wp'),
-'news_version' => '2.1.0',
-'news' => array(__('2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing.', 'bigspy-ai-theme-wp'),
+'news_version' => '2.1.1',
+'news' => array(__('2.1.1: Open the Media Library from Unused media, review usage totals, and see a balanced Blog Posts layout on mobile.', 'bigspy-ai-theme-wp'),
+__('2.1.0: Blog cards show the whole featured image by default. Choose the fit, position and mobile display in Blog archive or the Blog Posts block. Legacy crop restores the old framing.', 'bigspy-ai-theme-wp'),
 __('2.0.0: Use the native block editor and block guide. This release retires AI Designer, Media ATND and the MCP bridge. It adds a Table of Contents block, selectable booking fare tables and direct access to Site Insights in listing admin.', 'bigspy-ai-theme-wp'),
 __("1.117.0 — Forms suggest addresses with Photon, keep distance quotes current and offer a delivery preset using your configured servers. Build responsive layouts with two-color Banner overlays, device-specific Button widths and linked headings and tabs. Refine llms.txt, publisher schema, listing facts and optional last-updated dates in the Customizer.", 'bigspy-ai-theme-wp'),
 __('1.116.0 — Create an editable Web design studio draft in BIGSPY AI Studio. On pages with at least two supported sections, unassigned menus link to Services, How it works, FAQ and Contact in page order. Assigned menus take priority.', 'bigspy-ai-theme-wp'),

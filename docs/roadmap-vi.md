@@ -1,5 +1,12 @@
 # Roadmap BIGSPY AI Theme WP
 
+## Unused Media
+
+- [x] Thêm lối mở Thư viện Media và mở danh sách đã lọc các tệp chưa dùng.
+- [x] Hiển thị số đang dùng, chưa dùng, chưa phân loại và thời điểm quét.
+- [x] Làm rõ kết quả là ảnh chụp tại lần quét gần nhất và giữ kiểm tra lại trước khi chuyển vào thùng rác.
+- [ ] Ghi vị trí tham chiếu ảnh theo bài viết, trang hoặc thiết lập và kiểm thử độ chính xác.
+
 ## 23/12/2026 · Đa dạng thiết kế và tương tác trên toàn theme
 
 **Chờ owner giao việc.** Áp dụng cho tính năng hiện có và các cập nhật sau này, từ chi tiết nhỏ đến toàn bộ mẫu website. Ưu tiên những lựa chọn tạo khác biệt thực tế, có thể chỉnh trực quan và giữ giao diện cũ khi nâng cấp.
