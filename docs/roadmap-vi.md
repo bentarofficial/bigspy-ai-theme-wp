@@ -1,5 +1,14 @@
 # Roadmap BIGSPY AI Theme WP
 
+## DA-17 · Khoảng trắng, căn chỉnh và bố cục đáp ứng
+
+- [ ] **DA-17.1** Sửa khoảng cách nhóm trong menu mobile và vùng đầu menu khi có thanh quản trị.
+- [ ] **DA-17.2** Rà lại Blog Posts trên site qua URL chính, gồm cache sau nâng cấp.
+- [ ] **DA-17.3** Rà hệ thống khoảng cách và căn chỉnh trên toàn theme, gồm 86 block đã kiểm kê.
+- [ ] **DA-17.4** Chuẩn hóa những quy tắc dùng chung và nghiệm thu các biến thể bố cục.
+
+[Bằng chứng mã nguồn, phạm vi và hướng dẫn bàn giao Claude](layout-audit-vi.md)
+
 ## Unused Media
 
 - [x] Thêm lối mở Thư viện Media và mở danh sách đã lọc các tệp chưa dùng.
