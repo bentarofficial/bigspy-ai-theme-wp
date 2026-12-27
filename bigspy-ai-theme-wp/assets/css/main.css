@@ -950,7 +950,7 @@ body.bs-layout-boxed {
 	right: 0;
 	bottom: auto;
 	width: 100%;
-	max-height: 85vh;
+	max-height: min(85vh, 100%);
 	transform: translateY(-16px);
 	opacity: 0;
 	transition: transform .25s ease, opacity .25s ease;
@@ -963,6 +963,7 @@ body.bs-layout-boxed {
 }
 
 .bs-offcanvas__head {
+	flex-shrink: 0;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -979,6 +980,7 @@ body.bs-layout-boxed {
 .bs-offcanvas__body {
 	flex: 1;
 	overflow-y: auto;
+	overscroll-behavior: contain;
 	padding: 16px 20px 30px;
 }
 
@@ -1071,6 +1073,10 @@ li.is-open > .bs-submenu-toggle svg {
 
 .bs-offcanvas__widgets {
 	margin-top: 20px;
+}
+
+.bs-offcanvas__body > :is(nav, .bs-offcanvas-menu, .bs-offcanvas__widgets) + .bs-social {
+	margin-top: 16px;
 }
 
 .bs-offcanvas .bs-social__link {

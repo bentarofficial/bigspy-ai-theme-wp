@@ -142,6 +142,13 @@
 		});
 	}
 
+	function syncOffcanvasTop() {
+		// On small screens the WordPress toolbar scrolls out of view.
+		var bar = doc.getElementById('wpadminbar');
+		var rect = bar && bar.getBoundingClientRect();
+		offcanvas.style.top = rect && rect.top <= 0 && rect.bottom > 0 ? rect.bottom + 'px' : '';
+	}
+
 	function openOffcanvas(trigger) {
 		if (!offcanvas) {
 			return;
@@ -152,6 +159,9 @@
 			offcanvas.classList.add('is-open');
 		});
 		body.classList.add('bs-no-scroll');
+		syncOffcanvasTop();
+		window.addEventListener('resize', syncOffcanvasTop);
+		window.addEventListener('scroll', syncOffcanvasTop, { passive: true });
 		setExpanded('[data-bs-offcanvas-open]', true);
 		untrapOffcanvas = window.bstTrapFocus(offcanvas);
 		var close = offcanvas.querySelector('[data-bs-offcanvas-close].bs-icon-btn');
@@ -165,6 +175,8 @@
 			return;
 		}
 		offcanvas.classList.remove('is-open');
+		window.removeEventListener('resize', syncOffcanvasTop);
+		window.removeEventListener('scroll', syncOffcanvasTop);
 		body.classList.remove('bs-no-scroll');
 		setExpanded('[data-bs-offcanvas-open]', false);
 		if (untrapOffcanvas) {

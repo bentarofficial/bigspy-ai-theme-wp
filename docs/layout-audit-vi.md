@@ -4,6 +4,12 @@
 
 Đầu vào bàn giao là nhánh `feature/g-197-blog-customizer`, mốc sản phẩm v2.1.1. Phân tích ban đầu dựa trên ảnh owner gửi, HTML Blog và các điểm dùng chung trong mã. Các nhóm chưa đo thực tế giữ trạng thái chờ.
 
+## Kết quả ngày 27/12/2026
+
+- DA-17.1 · Chrome cục bộ với HTML mô phỏng, CSS và JS của theme. Menu trái, phải, toàn màn hình và thả xuống ở 640 × 240 px với danh sách dài. Khi cuộn 0, 20, 80 px dưới thanh quản trị cao 46 px, mép trên panel lần lượt là 46, 26, 0 px. Cả 12 ca có khoảng cách 16 px sau nav, đáy panel trong màn hình, focus vào nút đóng và trở về nút mở khi nhấn Escape. Quy tắc chỉ áp dụng khi nhóm social có mặt ngay sau menu hoặc widget. Nhóm liên hệ giữ lề riêng.
+- DA-17.2 · [Blog chính](https://bigspyai.com/blog/) trả HTML có bs-posts--left, không còn alignleft trên khối. Sau khi tải trang trong Chrome, .bs-posts-block và .bs-posts--grid đều có lề trái/phải 15/15 px tại 320, 375, 390, 430, 768, 1024 và 1440 px. Không xóa cache.
+- Tiếp theo trong DA-17.3 kiểm tra các biến thể chưa đo bên dưới, gồm RTL, widget, menu nhiều cấp, social tắt, các kiểu Posts ngoài Grid và ba block dùng align. Kiểm tra menu trên site sau triển khai.
+
 ## DA-17.1 Menu mobile
 
 - [header-builder.php](../bigspy-ai-theme-wp/inc/header-builder.php) xuất nhóm mạng xã hội trực tiếp sau menu, hoặc sau widget nếu được bật. [main.css](../bigspy-ai-theme-wp/assets/css/main.css) có khoảng cách riêng cho widget và menu phụ. Quy tắc social bên trong panel chỉ đặt nền cho icon. Ảnh owner cho thấy các icon nằm sát đường phân cách cuối mục Blog. Tạo khoảng giữa hai nhóm khi cả hai hiện diện, dùng 12–16 px làm mốc thử. Khi tắt social hoặc không cấu hình liên kết, kiểm tra không còn khoảng trống dư. Giữ khoảng cách ngang giữa icon độc lập với khoảng cách giữa nhóm.

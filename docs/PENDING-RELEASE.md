@@ -6,7 +6,7 @@ Chỉ khi owner đồng ý đóng gói và phát hành mới tổng hợp các m
 
 ## Các thay đổi sản phẩm đang chờ
 
-Không có thay đổi đang chờ.
+- DA-17.1 · Menu mobile chừa chỗ theo phần thanh quản trị còn nhìn thấy và cách nhóm mạng xã hội 16 px sau menu hoặc widget. [Kết quả kiểm thử](layout-audit-vi.md).
 
 ## Lịch sử phát hành
 
